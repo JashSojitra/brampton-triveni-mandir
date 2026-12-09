@@ -1,0 +1,38 @@
+# Brampton Triveni Mandir website
+
+Next.js (App Router) + Tailwind v4 + GSAP/ScrollTrigger + Motion + Lenis + React Three Fiber.
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
+
+## Where things live
+
+| Path | What |
+| --- | --- |
+| `src/content/site.ts` | All text, prices, programs, events, halls, services. Shaped like the planned Sanity documents, so moving to Sanity means swapping these exports for GROQ queries. |
+| `src/components/home/Opening.tsx` | The approach: aerial photo split into back / mandir / foreground layers, giant TRIVENI behind the shikharas, scroll flies through the Lakshmi window into the mandir. |
+| `public/img/approach/` | The parallax layers cut from the aerial photo (`back.webp` has the mandir painted out, `mandir.webp` is the cut-out, `fore.webp` the lawn) plus mural textures for the 3D world. |
+| `src/components/RiverThread.tsx` | The three river lines that run down the page and braid at every `data-sangam` heading. |
+| `src/components/three/SangamWorld.tsx` | The `/world` 3D scene. Hotspot positions are in `three/hotspots.ts`. |
+| `src/lib/facebook.ts` | Gallery feed from the mandir's Facebook Page. |
+
+## Facebook gallery (no double uploading)
+
+The gallery pulls the latest photos posted to the Facebook Page and refreshes every hour. Until it's configured it shows local photos.
+
+1. A Page admin creates an app at developers.facebook.com (type: Business) and adds the Pages API.
+2. Generate a **long-lived Page access token** with `pages_read_engagement` and `pages_show_list`.
+3. In Vercel → Project → Settings → Environment Variables add:
+   - `FB_PAGE_ID` – the Page's numeric id
+   - `FB_PAGE_TOKEN` – the long-lived Page token
+4. Redeploy. Images from Facebook are plain `<img>` tags, so no image domain config is needed.
+
+## Still to fill in (from the office)
+
+- Bhajan jamming schedule
+- Hall capacities, prices and rules
+- Class schedules, teachers and fees
+- 2027 festival dates

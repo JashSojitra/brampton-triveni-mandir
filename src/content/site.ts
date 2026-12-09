@@ -1,0 +1,257 @@
+// All site content lives here for now, shaped like the planned Sanity documents
+// (siteSettings, weeklyProgram, service, hall, event, project, sponsorshipTier, person).
+// When Sanity is added, each export becomes a GROQ query returning the same shape.
+
+export const settings = {
+  name: "Brampton Triveni Mandir",
+  fullName: "Brampton Triveni Mandir and Community Centre",
+  devanagari: "त्रिवेणी मंदिर",
+  address: "20 Daviselm Drive, Brampton, Ontario L6X 0E6",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=20+Daviselm+Drive+Brampton+ON+L6X+0E6",
+  phone: "905-450-3451",
+  phoneHref: "tel:+19054503451",
+  email: "info@trivenimandir.ca",
+  volunteerEmail: "volunteers@trivenimandir.ca",
+  donationsEmail: "donations@trivenimandir.ca",
+  hours: { open: "8:00 am", close: "9:00 pm", label: "Open every day, 8 am to 9 pm" },
+  aarti: [
+    { h: 8, m: 0, label: "Morning aarti" },
+    { h: 12, m: 0, label: "Midday aarti" },
+    { h: 19, m: 0, label: "Evening aarti" },
+  ],
+  hallBookingForm: "https://forms.gle/E4Gf3jBABxBFvazJ8",
+  sundarkandWhatsapp: "https://chat.whatsapp.com/EMikK6kbCOY6xQDQV2SalV",
+  sundarkandLyrics: "https://drive.google.com/file/d/1_Miym6Z-jY3-5Fz7hrNEh101MIJNcSK2/view?usp=sharing",
+  social: {
+    youtube: "https://www.youtube.com/@bramptontrivenimandir",
+    instagram: "https://www.instagram.com/triveni_mandir/",
+    facebook: "https://www.facebook.com/bramptontrivenimandir",
+    whatsapp: "https://whatsapp.com/channel/0029VaOqZUA47Xe5YdFSX70y",
+    whatsappVolunteers: "https://whatsapp.com/channel/0029VbAmIKn9MF8zflrWkU2W",
+  },
+  stats: [
+    { value: 100000, suffix: "+", label: "devotees a year" },
+    { value: 1500, suffix: "+", label: "volunteers" },
+    { value: 450, suffix: "+", label: "students in Triveni Vidya" },
+  ],
+};
+
+export const nav = [
+  { label: "Visit", href: "/#visit", hint: "Hours, aarti times, directions" },
+  { label: "Events", href: "/#events", hint: "Sundarkand, bhajans, festivals" },
+  { label: "Services", href: "/#services", hint: "Halls, pujas, jyotish, classes" },
+  { label: "Learn", href: "/#learn", hint: "Music, dance, language, yoga" },
+  { label: "Get involved", href: "/#give", hint: "Donate, sponsor, volunteer" },
+  { label: "Our story", href: "/#story", hint: "The three sangams" },
+];
+
+export type Program = {
+  day: string;
+  time: string;
+  title: string;
+  devanagari: string;
+  detail: string;
+  image: string;
+  river: "ganga" | "yamuna" | "saraswati";
+};
+
+export const weeklyPrograms: Program[] = [
+  {
+    day: "Sunday",
+    time: "9:30 to 11:30 am",
+    title: "Sunday satsang",
+    devanagari: "रविवार सत्संग",
+    detail: "Puja, kirtan, pravachan, bhog and aarti, then bhojan together.",
+    image: "/img/festival-crowd-2.webp",
+    river: "saraswati",
+  },
+  {
+    day: "Monday",
+    time: "6:30 to 7:45 pm",
+    title: "Shiva puja",
+    devanagari: "शिव पूजा",
+    detail: "Puja to Bhagwan Shiva, kirtan and Maha Shiv Puran katha, aarti and bhojan.",
+    image: "/img/aarti-murtis.webp",
+    river: "ganga",
+  },
+  {
+    day: "Tuesday",
+    time: "6:30 to 7:45 pm",
+    title: "Hanuman puja",
+    devanagari: "हनुमान पूजा",
+    detail: "Hanuman Swami puja, Hanuman Chalisa and Sundar Kaand, aarti and bhojan.",
+    image: "/img/katha-crowd.webp",
+    river: "yamuna",
+  },
+  {
+    day: "Saturday",
+    time: "10:00 to 10:30 am",
+    title: "Navgraha puja",
+    devanagari: "नवग्रह पूजा",
+    detail: "A group puja for families. $40, booked by calling the mandir.",
+    image: "/img/puja-closeup.webp",
+    river: "saraswati",
+  },
+  {
+    day: "Purnima",
+    time: "6:30 to 7:45 pm",
+    title: "Full moon program",
+    devanagari: "पूर्णिमा",
+    detail: "Puja, kirtan, pravachan, bhog and aarti on every full moon, then bhojan.",
+    image: "/img/dancers-murtis.webp",
+    river: "ganga",
+  },
+];
+
+export const halls = [
+  {
+    name: "Hall Kailash",
+    devanagari: "कैलाश",
+    summary: "A bright, open hall for weddings, receptions and large dinners, with its own stage and projector screens.",
+    images: ["/img/kailash-mandap.webp", "/img/kailash-dinner.webp", "/img/kailash-roses.webp"],
+  },
+  {
+    name: "Hall Vaikunth",
+    devanagari: "वैकुण्ठ",
+    summary: "Our lower-level hall with a full stage, made for mandaps, cultural shows and celebrations of every size.",
+    images: ["/img/vaikunth-wedding.webp", "/img/hall-flower-arch.webp", "/img/vaikunth-stage.webp"],
+  },
+];
+
+export const hallAmenities = [
+  "Catering",
+  "Sound system",
+  "Projector screens",
+  "Dressing rooms",
+  "Elevator access",
+  "Shoe and coat room",
+  "Panditji for your puja",
+];
+
+export const occasions = [
+  { label: "Weddings and Vivah Sanskar", image: "/img/vaikunth-mandap.webp" },
+  { label: "Receptions", image: "/img/hall-reception.webp" },
+  { label: "Birthdays and baby showers", image: "/img/hall-green-arch.webp" },
+  { label: "Cultural shows", image: "/img/hall-audience.webp" },
+  { label: "Community dinners", image: "/img/hall-dining.webp" },
+];
+
+export const services = [
+  { name: "Vivah Sanskar", note: "Hindu wedding ceremony by Panditji", price: "Wedding or engagement puja $250" },
+  { name: "Ganesh Ji or Devta puja", note: "At the mandir or your home", price: "$100, or $150 for 150+ guests" },
+  { name: "Navgraha puja", note: "Saturdays at 10 am, group puja", price: "$40" },
+  { name: "Vehicle puja", note: "Blessing for a new car", price: "$30" },
+  { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan", price: "Call to book" },
+  { name: "Sundarkand path", note: "Group recitation for families", price: "Call to book" },
+  { name: "Rudra Abhishek and Shanti Path", note: "Puja for blessings and peace", price: "Call to book" },
+  { name: "Jyotish", note: "Birth chart reading with Dr. Yudhishthir Dhanrajh", price: "Call to book" },
+];
+
+// Festivals and special events, taken from the events on the current site.
+export const festivals = [
+  { name: "Makar Sankranti", devanagari: "मकर संक्रांति", season: "January", line: "Puja to welcome the sun on its journey north.", image: "/img/prayag-sunrise.webp", river: "saraswati" },
+  { name: "Vasant Panchami", devanagari: "वसंत पंचमी", season: "Late winter", line: "Saraswati puja for students, musicians and teachers.", image: "/img/music-night.webp", river: "saraswati" },
+  { name: "Maagh Purnima", devanagari: "माघ पूर्णिमा", season: "Late winter", line: "The holiest full moon of Kalpvaas at Prayag.", image: "/img/prayag-sunset.webp", river: "ganga" },
+  { name: "Maha Shivratri", devanagari: "महाशिवरात्रि", season: "Late winter", line: "A full night of prahar pujas, abhishek and katha for Bhagwan Shiva.", image: "/img/aarti-murtis.webp", river: "ganga" },
+  { name: "Holi Mela", devanagari: "होली मेला", season: "Spring", line: "Colour, food stalls and student performances for the whole family.", image: "/img/festival-crowd.webp", river: "saraswati" },
+  { name: "Shri Raam Katha", devanagari: "श्री राम कथा", season: "Through the year", line: "Pravachan by Dr. Yudhishthir Dhanrajh with bhajan and sankirtan.", image: "/img/katha-crowd.webp", river: "yamuna" },
+  { name: "Navratri", devanagari: "नवरात्रि", season: "Spring", line: "Nine nights of puja, kirtan and Ramayan katha, ending with Ramnavmi.", image: "/img/sundarkand-crowd.webp", river: "yamuna" },
+  { name: "Akshaya Tritiya", devanagari: "अक्षय तृतीया", season: "Spring", line: "A day for new beginnings and lasting blessings.", image: "/img/puja-closeup.webp", river: "saraswati" },
+  { name: "Mata Ganga Saptami", devanagari: "गंगा सप्तमी", season: "Spring", line: "Honouring Ganga Mata, who gives Triveni its name.", image: "/img/bartica-river.webp", river: "ganga" },
+  { name: "Mata Sita Jayanti", devanagari: "सीता जयंती", season: "Spring", line: "Maa Sita puja, bhajan, pravachan and aarti.", image: "/img/dancers-murtis.webp", river: "yamuna" },
+  { name: "Ganga Dussehra", devanagari: "गंगा दशहरा", season: "Early summer", line: "Remembering Ganga Mata's descent to earth.", image: "/img/prayag-sunrise.webp", river: "ganga" },
+  { name: "Shani Dev Jayanti", devanagari: "शनि जयंती", season: "Early summer", line: "Puja for Shani Dev.", image: "/img/sundarkand-hall.webp", river: "saraswati" },
+];
+
+// The two programs the mandir wants to feature most.
+export const highlights = [
+  {
+    key: "sundarkand",
+    name: "Sundarkand Path",
+    devanagari: "सुंदरकांड पाठ",
+    when: "Every month",
+    body: "The whole hall chants Sundarkand together for the blessings of Shri Hanuman Ji. Families sponsor the path and sit with Panditji for the puja, and bhojan is served to everyone afterwards.",
+    image: "/img/sundarkand-hanuman.webp",
+    extra: ["/img/sundarkand-crowd-2.webp", "/img/sundarkand-hall.webp"],
+    actions: [
+      { label: "Join the Sundarkand group", href: settings.sundarkandWhatsapp },
+      { label: "Read the full path", href: settings.sundarkandLyrics },
+    ],
+  },
+  {
+    key: "bhajan",
+    name: "Bhajan jamming",
+    devanagari: "भजन संध्या",
+    when: "Dates on the WhatsApp channel",
+    body: "An open night of bhajans with harmonium, dholak and tabla. Sing along, bring an instrument, or just sit back and soak it in.",
+    image: "/img/bhajan-musicians.webp",
+    extra: ["/img/bhajan-crowd.webp"],
+    actions: [{ label: "Get the next date", href: settings.social.whatsapp }],
+  },
+];
+
+export const monthly = [
+  { name: "Purnima", note: "Every full moon, 6:30 to 7:45 pm" },
+  { name: "Monthly Shivratri", note: "Laghu Shivratri puja for Bhagwan Shiva" },
+  { name: "Sundarkand Path", note: "Monthly, with bhojan for all" },
+  { name: "Mata Ji Chowki", note: "Bhajans, dance and aarti for Mata Rani" },
+  { name: "Student satsang", note: "Triveni Vidya students lead the program" },
+];
+
+export const community = [
+  { name: "Annadaanam", note: "Volunteers cook and serve free meals to all.", image: "/img/sewa-volunteers.webp" },
+  { name: "Student shows", note: "Singing, tabla, Kathak, Bollywood and Bharatanatyam on stage.", image: "/img/music-night.webp" },
+  { name: "Garbhsanskar workshop", note: "Meditation, music and guidance for expecting parents.", image: "/img/hall-event.webp" },
+  { name: "Seniors movie night", note: "Films and snacks with the seniors group.", image: "/img/hall-audience.webp" },
+];
+
+// The services hub links out to each service's home.
+export const serviceLinks = [
+  { name: "Book a hall", note: "Hall Kailash and Hall Vaikunth for weddings and celebrations", href: "/#halls", image: "/img/hall-flower-arch.webp", size: "lg" },
+  { name: "Classes", note: "Music, dance, language, yoga and STEAM at Triveni Vidya", href: "/#learn", image: "/img/dancers-murtis.webp", size: "md" },
+  { name: "Jyotish", note: "Birth chart readings with Dr. Yudhishthir Dhanrajh", href: settings.phoneHref, image: "/img/dr-yudhishthir.webp", size: "sm" },
+  { name: "Pujas and sanskars", note: "At the mandir or at home, from $30", href: "/#pujas", image: "/img/puja-closeup.webp", size: "md" },
+  { name: "Vivah Sanskar", note: "Your Hindu wedding ceremony with Panditji", href: "/#pujas", image: "/img/vaikunth-mandap.webp", size: "sm" },
+  { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan", href: settings.phoneHref, image: "/img/festival-crowd-2.webp", size: "sm" },
+  { name: "Sponsor a program", note: "Mark a birthday, anniversary or memory, from $101", href: "/#give", image: "/img/sundarkand-crowd.webp", size: "sm" },
+];
+
+export const classes = [
+  { group: "Music", items: ["Singing and harmonium", "Saraswati Mandali", "Tabla and dholak"] },
+  { group: "Dance", items: ["Kathak", "Bharatanatyam", "Bollywood"] },
+  { group: "Language", items: ["Hindi", "Sanskrit", "English"] },
+  { group: "Dharma", items: ["Bal Shiksha", "Bhagavad Gita"] },
+  { group: "Wellbeing and STEAM", items: ["Yoga and meditation", "STEAM"] },
+];
+
+export const sponsorship = [
+  { name: "Monthly program", price: 101, detail: "Purnima, Shivratri, Navratri, Sundarkand path or Mata Ji Chowki." },
+  { name: "Weekly program, shared", price: 300, detail: "Sponsor with up to two other families." },
+  { name: "Weekly program, full", price: 750, detail: "Your family sponsors the whole program." },
+];
+
+export const shivaJourney = [
+  { year: "2017", text: "Pandit Munesh Dhanrajh visits Haridwar, sees a towering Shiva murti, and resolves to build one in Essequibo." },
+  { year: "2021", text: "The design goes to artisans in India. The murti is made in sections while Panditji refines the face, eyes, hands and feet." },
+  { year: "2023", text: "The murti arrives at Badrinaath Ashram in Spring Garden, Essequibo Coast." },
+  { year: "2024", text: "Local Essequibo contractors begin raising it." },
+  { year: "2025", text: "Grand inauguration on Magh Purnima, then a six-session Maha Shiv Puran Yajna led by Dr. Yudhishthir Dhanrajh." },
+];
+
+export const leaders = [
+  { name: "Pandit Munesh Dhanrajh", role: "Founder and spiritual leader", image: "/img/pandit-munesh.webp" },
+  { name: "Dr. Yudhishthir Dhanrajh", role: "Spiritual leader and jyotishi", image: "/img/dr-yudhishthir.webp" },
+];
+
+export const fallbackGallery = [
+  "/img/festival-crowd.webp",
+  "/img/dancers-murtis.webp",
+  "/img/music-night.webp",
+  "/img/sewa-volunteers.webp",
+  "/img/katha-crowd.webp",
+  "/img/hall-flower-arch.webp",
+  "/img/puja-closeup.webp",
+  "/img/hall-event.webp",
+  "/img/aarti-murtis.webp",
+  "/img/festival-crowd-2.webp",
+];

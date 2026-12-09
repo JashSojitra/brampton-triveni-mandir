@@ -1,0 +1,70 @@
+import SectionHead from "../ui/SectionHead";
+import { wrapCls } from "@/lib/ui";
+import { settings, sponsorship } from "@/content/site";
+import { Bell } from "../Header";
+
+export default function Give() {
+  return (
+    <section aria-labelledby="give" className="relative overflow-hidden bg-sand py-28 md:py-36">
+      <div className={wrapCls}>
+        <SectionHead
+          id="give"
+          deva="दान और सेवा"
+          title="Keep the diyas burning"
+          lede="The mandir runs on the generosity and seva of its community. Give, sponsor a program for someone you love, or join more than 1,500 volunteers."
+        />
+
+        <div className="mt-16 grid gap-6 lg:grid-cols-12">
+          {/* Donate */}
+          <div className="rounded-[2rem] bg-night p-8 text-ivory md:p-10 lg:col-span-5 on-night">
+            <Bell className="h-9 w-9 text-gold" />
+            <h3 className="font-display t-2 mt-6">Donate</h3>
+            <p className="mt-3 text-ivory/80">Send an Interac e-Transfer to the donations inbox, or give in person at reception to receive a tax receipt.</p>
+            <p className="mt-6 rounded-xl bg-white/8 px-4 py-3 font-semibold text-gold-soft ring-1 ring-ivory/15">{settings.donationsEmail}</p>
+            <a href={`mailto:${settings.donationsEmail}?subject=Donation%20to%20Brampton%20Triveni%20Mandir`} className="btn btn-gold mt-6">
+              Email the donations team
+            </a>
+          </div>
+
+          {/* Sponsor */}
+          <div className="rounded-[2rem] bg-ivory p-8 md:p-10 lg:col-span-7">
+            <h3 className="font-display t-2">Sponsor a program</h3>
+            <p className="mt-3 max-w-lg text-ink/75">
+              Mark a birthday, anniversary or memory. Sponsors join Panditji for a special puja, serve Preeti Bhoj, and are honoured on the screen during the program.
+            </p>
+            <ul className="mt-8 divide-y divide-ink/12">
+              {sponsorship.map((t) => (
+                <li key={t.name} className="flex items-baseline justify-between gap-6 py-4">
+                  <span>
+                    <span className="font-display block text-xl">{t.name}</span>
+                    <span className="text-[0.95rem] text-ink/65">{t.detail}</span>
+                  </span>
+                  <span className="font-display text-3xl text-terra-deep">${t.price}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={settings.phoneHref} className="btn btn-ink mt-6">
+              Call to sponsor
+            </a>
+          </div>
+
+          {/* Volunteer */}
+          <div className="flex flex-col justify-between gap-6 rounded-[2rem] bg-gold p-8 md:flex-row md:items-center md:p-10 lg:col-span-12">
+            <div>
+              <h3 className="font-display t-2">Volunteer with us</h3>
+              <p className="mt-2 max-w-xl text-ink/80">Cook for Annadaanam, help at festivals, run the livestream or teach a class. Youth and seniors groups meet regularly too.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href={settings.social.whatsappVolunteers} target="_blank" rel="noreferrer" className="btn btn-ink">
+                Join the volunteer channel
+              </a>
+              <a href={`mailto:${settings.volunteerEmail}?subject=Question%20about%20volunteering`} className="btn bg-ivory text-ink hover:bg-white">
+                Email the volunteer team
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

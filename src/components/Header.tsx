@@ -1,0 +1,141 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import Logo from "./Logo";
+import Magnetic from "./Magnetic";
+import { nav, settings } from "@/content/site";
+
+export function Bell({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v1.5M6.5 16.5h11l-1.3-2.2V10a4.2 4.2 0 0 0-8.4 0v4.3z" />
+      <path d="M10.4 19a1.7 1.7 0 0 0 3.2 0" />
+    </svg>
+  );
+}
+
+export default function Header() {
+  const pathname = usePathname();
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
+  const darkTop = pathname === "/" || pathname === "/world";
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > window.innerHeight * 0.85 || !darkTop);
+      setHidden(y > 200 && y > last + 4);
+      if (y < last - 4) setHidden(false);
+      last = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [darkTop]);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  const light = !solid;
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-500 ease-[var(--ease-river)] ${
+          hidden && !open ? "-translate-y-full" : "translate-y-0"
+        } ${solid ? "bg-ivory/85 shadow-[0_1px_0_rgb(59_42_34/0.08)] backdrop-blur-md" : "bg-transparent"} ${light ? "on-night" : ""}`}
+      >
+        <div className="mx-auto flex h-[72px] max-w-[88rem] items-center justify-between gap-6 px-5 md:px-8">
+          <Logo light={light} />
+
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-1">
+              {nav.map((item) => (
+                <li key={item.label} className="group relative">
+                  <Link
+                    href={item.href}
+                    className={`block rounded-full px-3.5 py-2 text-[0.95rem] font-semibold transition-colors ${
+                      light ? "text-ivory/90 hover:text-gold" : "text-ink/85 hover:text-terra-deep"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                  <span
+                    className={`pointer-events-none absolute left-1/2 top-full w-max -translate-x-1/2 translate-y-1 rounded-md px-2.5 py-1 text-xs opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 ${
+                      light ? "bg-ivory text-ink" : "bg-ink text-ivory"
+                    }`}
+                  >
+                    {item.hint}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Magnetic>
+              <a
+                href={settings.hallBookingForm}
+                target="_blank"
+                rel="noreferrer"
+                className={`btn hidden !py-2.5 sm:inline-flex ${light ? "btn-ghost-light" : "btn-ink"}`}
+              >
+                Book a hall
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <Link href="/#give" className="btn btn-gold group !py-2.5">
+                <Bell className="h-4 w-4 origin-top transition-transform group-hover:animate-[swing_0.9s_ease-in-out]" />
+                Donate
+              </Link>
+            </Magnetic>
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((o) => !o)}
+              className={`ml-1 grid h-11 w-11 place-items-center rounded-full lg:hidden ${light && !open ? "text-ivory" : "text-ink"}`}
+            >
+              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+              <span className="relative block h-3 w-6">
+                <span className={`absolute left-0 top-0 h-[2px] w-6 rounded bg-current transition-transform ${open ? "translate-y-[5px] rotate-45" : ""}`} />
+                <span className={`absolute bottom-0 left-0 h-[2px] w-6 rounded bg-current transition-transform ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ clipPath: "circle(0% at 92% 36px)" }}
+            animate={{ clipPath: "circle(150% at 92% 36px)" }}
+            exit={{ clipPath: "circle(0% at 92% 36px)" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 overflow-y-auto bg-ivory px-6 pb-32 pt-24 lg:hidden"
+          >
+            <ul className="space-y-1">
+              {nav.map((item, i) => (
+                <motion.li key={item.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05 }}>
+                  <Link href={item.href} onClick={() => setOpen(false)} className="block border-b border-ink/10 py-4">
+                    <span className="font-display t-2 block">{item.label}</span>
+                    <span className="text-sm text-ink/65">{item.hint}</span>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+            <a href={settings.hallBookingForm} target="_blank" rel="noreferrer" className="btn btn-ink mt-8">
+              Book a hall
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
