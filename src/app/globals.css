@@ -27,6 +27,7 @@
 }
 
 html {
+  overflow-x: clip;
   background: var(--color-ivory);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
@@ -306,4 +307,12 @@ html.world-mode,
 html.world-mode body {
   overflow: hidden;
   overscroll-behavior: none;
+}
+
+/* A grid with no column template sizes its one column to its widest child, so a long email or button
+   can push a phone layout off-screen. Default every grid to one shrinkable column; grid-cols-* utilities still win. */
+@layer base {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
