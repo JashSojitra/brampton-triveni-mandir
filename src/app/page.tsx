@@ -14,7 +14,8 @@ export default function Home() {
     <>
       <Opening />
       <RiverThread>
-        <WhatsOn />
+        {/* rises over the end of the fly-through, so the mandir hall leads straight into the events */}
+        <WhatsOn className="relative z-10 -mt-[42svh] rounded-t-[2.4rem] shadow-[0_-40px_80px_-20px_rgba(7,24,36,.55)] md:rounded-t-[3rem]" />
         <TodayStrip />
         <HighlightsHome />
         <ServicesHub />

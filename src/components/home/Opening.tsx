@@ -94,8 +94,8 @@ export default function Opening() {
       tl.to(q(".copy-out"), { opacity: 0, y: -40, duration: 0.18 }, 0)
         .to(q(".giant-wrap"), { yPercent: -35, opacity: 0, duration: 0.4 }, 0)
         .to(q(".rivers"), { opacity: 0, duration: 0.3 }, 0)
-        .to(q(".layer-back"), { scale: 1.35, duration: 0.6 }, 0)
-        .to(q(".layer-mandir-scale"), { scale: S1, duration: 0.6, ease: "power1.in" }, 0)
+        .to(q(".layer-back"), { scale: 1.35, duration: 0.5 }, 0)
+        .to(q(".layer-mandir-scale"), { scale: S1, duration: 0.42, ease: "power1.in" }, 0)
         .to(q(".layer-fore"), { scale: 2.6, yPercent: 30, filter: "blur(12px)", opacity: 0, duration: 0.4 }, 0)
         // the portal grows with the window it sits in
         .fromTo(
@@ -107,22 +107,22 @@ export default function Opening() {
             width: () => geom().w * S1,
             height: () => geom().h * S1,
             opacity: 1,
-            duration: 0.6,
+            duration: 0.42,
             ease: "power1.in",
           },
           0,
         )
         // then it opens to fill the screen
-        .to(q(".portal"), { left: () => -geom().vw * 0.08, top: () => -geom().vh * 0.75, width: () => geom().vw * 1.16, height: () => geom().vh * 1.9, duration: 0.4, ease: "power2.inOut" }, 0.6)
-        .fromTo(q(".portal img"), { scale: 1.6 }, { scale: 1, duration: 1 }, 0)
-        .to(q(".layer-mandir"), { opacity: 0, duration: 0.15 }, 0.85)
-        .fromTo(q(".inside-caption"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.12 }, 0.86);
+        .to(q(".portal"), { left: () => -geom().vw * 0.08, top: () => -geom().vh * 0.75, width: () => geom().vw * 1.16, height: () => geom().vh * 1.9, duration: 0.26, ease: "power2.inOut" }, 0.42)
+        .fromTo(q(".portal img"), { scale: 1.6 }, { scale: 1.05, duration: 0.95 }, 0)
+        .to(q(".layer-mandir"), { opacity: 0, duration: 0.1 }, 0.7);
+      // the What's on section then rises over the hall like a sheet (see the negative margin on the home page)
     },
     { scope: root, dependencies: [reduced], revertOnUpdate: true },
   );
 
   return (
-    <section ref={root} aria-label="Welcome" className="on-night relative h-[220vh] bg-[#0b2232] text-ivory">
+    <section ref={root} aria-label="Welcome" className="on-night relative h-[200vh] bg-[#0b2232] text-ivory">
       <div className="grain sticky top-0 h-[100svh] overflow-hidden">
         {/* the stage keeps the photo's proportions and sits on the bottom edge */}
         <div ref={stage} className="absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100vw,177.7svh)] -translate-x-1/2 [container-type:inline-size] max-md:portrait:bottom-[4svh] max-md:portrait:w-[240vw]">
@@ -224,9 +224,6 @@ export default function Opening() {
         </div>
 
 
-        <p className="inside-caption font-display absolute bottom-10 left-5 max-w-md text-[clamp(1.6rem,3vw,2.6rem)] font-[800] leading-[1.05] opacity-0 md:left-8">
-          Inside the mandir, after Project Saundaryam.
-        </p>
       </div>
     </section>
   );

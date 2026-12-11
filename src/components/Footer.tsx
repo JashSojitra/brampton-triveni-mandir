@@ -76,9 +76,9 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ivory/10 pt-6 text-sm text-ivory/60 md:col-span-12">
+        <div className="flex flex-col items-center justify-center gap-3 border-t border-ivory/10 pt-8 text-center text-sm text-ivory/60 md:col-span-12">
           <p>
-            Designed and developed by <span className="font-semibold text-ivory">Jash Sojitra</span>
+            Thoughtfully designed and developed by <span className="font-semibold text-ivory">Jash Sojitra</span>
           </p>
           <div className="flex items-center gap-2">
             <a href="https://github.com/JashSojitra" target="_blank" rel="noreferrer" aria-label="Jash Sojitra on GitHub" className="grid h-10 w-10 place-items-center rounded-full bg-white/[0.06] ring-1 ring-ivory/15 transition-all hover:-translate-y-0.5 hover:bg-gold hover:text-ink">

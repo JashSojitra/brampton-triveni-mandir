@@ -217,11 +217,22 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
 }
 
 /** Upcoming events, classes and announcements: three strips, the reason most people visit the site. */
-export default function WhatsOn({ id = "whats-on" }: { id?: string }) {
+export default function WhatsOn({ id = "whats-on", className = "" }: { id?: string; className?: string }) {
   const rows = [
-    { id: `${id}-events`, title: "Upcoming events", hint: "Programs, festivals and special pujas", items: events, more: { label: "All events", href: "/events" } },
-    { id: `${id}-classes`, title: "Classes", hint: "Music, dance, language and more at Triveni Vidya", items: classes, more: { label: "All classes", href: "/learn" } },
-    { id: `${id}-news`, title: "Announcements", hint: "News and notices from the mandir", items: announcements },
+    {
+      id: `${id}-events`,
+      title: "Events and announcements",
+      hint: "What's coming up, and news from the mandir",
+      items: [...events, ...announcements.map((a) => ({ ...a, tag: a.tag ?? "Notice" }))],
+      more: { label: "All events", href: "/events" },
+    },
+    {
+      id: `${id}-classes`,
+      title: "Ongoing classes",
+      hint: "A quick look at what Triveni Vidya teaches",
+      items: classes,
+      more: { label: "Explore all classes", href: "/learn" },
+    },
   ];
   const [open, setOpen] = useState<{ row: number; i: number } | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -235,7 +246,7 @@ export default function WhatsOn({ id = "whats-on" }: { id?: string }) {
   );
 
   return (
-    <section id={id} aria-labelledby={`${id}-head`} className="scroll-mt-20 overflow-hidden bg-ivory py-20 md:py-28">
+    <section id={id} aria-labelledby={`${id}-head`} className={`scroll-mt-20 overflow-hidden bg-ivory pb-20 pt-12 md:pb-28 md:pt-16 ${className}`}>
       <div className={wrapCls}>
         <div data-sangam>
           <Deva hi="आगामी" />
@@ -247,6 +258,15 @@ export default function WhatsOn({ id = "whats-on" }: { id?: string }) {
       {rows.map((r, ri) => (
         <Row key={r.id} id={r.id} title={r.title} hint={r.hint} items={r.items} more={r.more} onOpen={(i) => setOpen({ row: ri, i })} />
       ))}
+      <div className={`${wrapCls} mt-10`}>
+        <Link href="/learn" className="group on-night flex flex-wrap items-center justify-between gap-4 rounded-[1.6rem] bg-night px-6 py-5 text-ivory transition-colors hover:bg-night-2 md:px-8">
+          <span>
+            <span className="font-display block text-xl font-extrabold">See every class we offer</span>
+            <span className="text-sm text-ivory/65">Schedules, teachers and how to register at Triveni Vidya</span>
+          </span>
+          <span className="btn btn-gold">Explore classes</span>
+        </Link>
+      </div>
       {mounted &&
         createPortal(<AnimatePresence>{open && <Viewer items={rows[open.row].items} index={open.i} onClose={close} onMove={move} />}</AnimatePresence>, document.body)}
     </section>

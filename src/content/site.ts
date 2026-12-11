@@ -252,12 +252,58 @@ export const sponsorship = [
   { name: "Weekly program, full", price: 750, detail: "Your family sponsors the whole program." },
 ];
 
-export const shivaJourney = [
-  { year: "2017", text: "Pandit Munesh Dhanrajh visits Haridwar, sees a towering Shiva murti, and resolves to build one in Essequibo." },
-  { year: "2021", text: "The design goes to artisans in India. The murti is made in sections while Panditji refines the face, eyes, hands and feet." },
-  { year: "2023", text: "The murti arrives at Badrinaath Ashram in Spring Garden, Essequibo Coast." },
-  { year: "2024", text: "Local Essequibo contractors begin raising it." },
-  { year: "2025", text: "Grand inauguration on Magh Purnima, then a six-session Maha Shiv Puran Yajna led by Dr. Yudhishthir Dhanrajh." },
+// Photos for each step pop up as the timeline scrolls. Empty lists show a "photo coming soon" frame.
+// Swap in the exact photos when they arrive: add files to public/img/shiva and list them here.
+export type Photo = { src: string; alt: string };
+
+export const shivaJourney: { year: string; text: string; photos: Photo[] }[] = [
+  {
+    year: "2017",
+    text: "Pandit Munesh Dhanrajh visits Haridwar, sees a towering Shiva murti, and resolves to build one in Essequibo.",
+    photos: [{ src: "/img/shiva/haridwar-inspiration.webp", alt: "The Shiva murti in Haridwar that inspired the project" }],
+  },
+  {
+    year: "2021",
+    text: "The design goes to artisans in India. The murti is made in sections while Panditji refines the face, eyes, hands and feet.",
+    photos: [],
+  },
+  {
+    year: "2023",
+    text: "The murti arrives at Badrinaath Ashram in Spring Garden, Essequibo Coast.",
+    photos: [],
+  },
+  {
+    year: "2024",
+    text: "Local Essequibo contractors begin raising it.",
+    photos: [
+      { src: "/img/shiva/raising-1.webp", alt: "The unpainted murti rising inside bamboo scaffolding" },
+      { src: "/img/shiva/raising-2.webp", alt: "The murti on its base with scaffolding around it" },
+    ],
+  },
+  {
+    year: "2025",
+    text: "Grand inauguration on Magh Purnima, then a six-session Maha Shiv Puran Yajna led by Dr. Yudhishthir Dhanrajh.",
+    photos: [
+      { src: "/img/shiva/painting.webp", alt: "The murti being painted, still in scaffolding" },
+      { src: "/img/shiva/inauguration.webp", alt: "The finished murti under strings of flags at the inauguration" },
+    ],
+  },
+];
+
+// Auto-rotating carousel shown once the timeline reaches the end.
+export const shivaFinished: Photo[] = [
+  { src: "/img/shiva/finished-day.webp", alt: "The finished 50 ft Bhagwan Shiva murti against a blue sky" },
+  { src: "/img/shiva/finished-night.webp", alt: "The murti lit up at night" },
+  { src: "/img/shiva-murti.webp", alt: "The murti beside the river at Badrinaath Ashram" },
+  { src: "/img/shiva/inauguration.webp", alt: "Flags around the murti at the inauguration" },
+];
+
+// Project Saundaryam carousel. Placeholder photos of the new interior until the exact set is provided.
+export const saundaryamPhotos: Photo[] = [
+  { src: "/img/aarti-murtis.webp", alt: "Aarti before the murtis in the redesigned mandir" },
+  { src: "/img/dancers-murtis.webp", alt: "The gold and white interior during a dance performance" },
+  { src: "/img/festival-crowd-2.webp", alt: "The full hall under the new ceiling" },
+  { src: "/img/katha-crowd.webp", alt: "Devotees gathered in the redesigned hall" },
 ];
 
 export const leaders = [
