@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { features } from "@/content/site";
 import WorldClient from "./WorldClient";
 
 export const metadata: Metadata = {
@@ -7,5 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function WorldPage() {
+  if (!features.world) notFound();
   return <WorldClient />;
 }

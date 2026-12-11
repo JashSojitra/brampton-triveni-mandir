@@ -8,7 +8,7 @@ import { useGSAP } from "@gsap/react";
 import SectionHead from "../ui/SectionHead";
 import ArchPhoto from "../ui/ArchPhoto";
 import { wrapCls } from "@/lib/ui";
-import { settings } from "@/content/site";
+import { features, settings } from "@/content/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -54,9 +54,11 @@ export default function StoryTeaser() {
                 <Link href="/our-story" className="btn btn-ink">
                   Read our story
                 </Link>
-                <Link href="/world" className="btn bg-ivory text-ink ring-1 ring-ink/15 hover:bg-gold">
-                  Walk the Triveni world in 3D
-                </Link>
+                {features.world && (
+                  <Link href="/world" className="btn bg-ivory text-ink ring-1 ring-ink/15 hover:bg-gold">
+                    Walk the Triveni world in 3D
+                  </Link>
+                )}
               </div>
             </SectionHead>
           </div>

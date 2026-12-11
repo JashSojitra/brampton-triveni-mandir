@@ -1,7 +1,8 @@
+import { features } from "@/content/site";
 import type { MetadataRoute } from "next";
 
 const base = "https://bramptontrivenimandir.com";
-const routes = ["", "/visit", "/events", "/services", "/halls", "/learn", "/get-involved", "/our-story", "/gallery", "/world"];
+const routes = ["", "/visit", "/events", "/services", "/halls", "/learn", "/get-involved", "/our-story", "/gallery", ...(features.world ? ["/world"] : [])];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((r) => ({

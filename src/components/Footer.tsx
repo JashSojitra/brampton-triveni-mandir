@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { nav, settings } from "@/content/site";
+import { features, nav, settings } from "@/content/site";
 import NewsletterForm from "./NewsletterForm";
 import Deva from "./ui/Deva";
 
@@ -71,7 +71,7 @@ export default function Footer() {
             ))}
             <li><Link href="/halls" className="hover:text-gold">Hall rentals</Link></li>
             <li><Link href="/gallery" className="hover:text-gold">Gallery</Link></li>
-            <li><Link href="/world" className="hover:text-gold">3D world</Link></li>
+            {features.world && <li><Link href="/world" className="hover:text-gold">3D world</Link></li>}
             <li className="ml-auto text-ivory/50">© {2026} Brampton Triveni Mandir</li>
           </ul>
         </nav>

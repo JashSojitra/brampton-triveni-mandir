@@ -56,7 +56,7 @@ export default function Header() {
         <div className="mx-auto flex h-[72px] max-w-[88rem] items-center justify-between gap-6 px-5 md:px-8">
           <Logo light={light} />
 
-          <nav aria-label="Main" className="hidden xl:block">
+          <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {nav.map((item) => {
                 const active = pathname.startsWith(item.href);
@@ -93,7 +93,7 @@ export default function Header() {
 
           <div className="flex items-center gap-2">
             <Magnetic>
-              <Link href="/halls#request" className={`btn hidden !py-2.5 sm:inline-flex xl:hidden 2xl:inline-flex ${light ? "btn-ghost-light" : "btn-ink"}`}>
+              <Link href="/halls#request" className={`btn hidden whitespace-nowrap !py-2.5 sm:inline-flex lg:hidden xl:inline-flex ${light ? "btn-ghost-light" : "btn-ink"}`}>
                 Book a hall
               </Link>
             </Magnetic>
@@ -108,7 +108,7 @@ export default function Header() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((o) => !o)}
-              className={`ml-1 grid h-11 w-11 place-items-center rounded-full xl:hidden ${light && !open ? "text-ivory" : "text-ink"}`}
+              className={`ml-1 grid h-11 w-11 place-items-center rounded-full lg:hidden ${light && !open ? "text-ivory" : "text-ink"}`}
             >
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
               <span className="relative block h-3 w-6">
@@ -128,7 +128,7 @@ export default function Header() {
             animate={{ clipPath: "circle(150% at 92% 36px)" }}
             exit={{ clipPath: "circle(0% at 92% 36px)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 overflow-y-auto bg-ivory px-6 pb-32 pt-24 xl:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-ivory px-6 pb-32 pt-24 lg:hidden"
           >
             <ul className="space-y-1">
               {nav.map((item, i) => (

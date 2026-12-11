@@ -36,7 +36,11 @@ export const settings = {
   ],
 };
 
-export const nav = [
+// The 3D world (src/components/world, /world) is on hold until it is redeveloped properly.
+// While this is false every link to it is hidden and /world shows the not-found page.
+export const features = { world: false };
+
+const allNav = [
   { label: "Visit", href: "/visit", hint: "Hours, aarti times, directions" },
   { label: "Events", href: "/events", hint: "Sundarkand, bhajans, festivals" },
   { label: "Services", href: "/services", hint: "Halls, pujas, jyotish" },
@@ -45,6 +49,7 @@ export const nav = [
   { label: "Our story", href: "/our-story", hint: "The three sangams" },
   { label: "3D world", href: "/world", hint: "Walk the mandir, the sangam and the murti" },
 ];
+export const nav = allNav.filter((n) => features.world || n.href !== "/world");
 
 // Hindi words used as headings, with what they mean in plain English.
 export const glossary: Record<string, string> = {
