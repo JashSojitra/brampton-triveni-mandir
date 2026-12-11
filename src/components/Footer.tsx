@@ -7,7 +7,7 @@ import Deva from "./ui/Deva";
 export default function Footer() {
   const s = settings.social;
   return (
-    <footer className="on-night relative overflow-hidden bg-night pb-32 pt-24 text-ivory md:pb-14">
+    <footer data-chrome className="on-night relative overflow-hidden bg-night pb-32 pt-24 text-ivory md:pb-14">
       {/* the three rivers settle into the footer */}
       <svg className="pointer-events-none absolute inset-x-0 top-0 h-24 w-full" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden>
         <path d="M0,30 C300,70 520,0 760,40 S1200,80 1440,24" fill="none" stroke="#3e94b8" strokeWidth="2" opacity=".7" />

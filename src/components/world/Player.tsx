@@ -4,17 +4,15 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { M } from "./parts";
-import { colliders, inWater, REACH, START, stations, WORLD_RADIUS } from "./data";
-import { worldStore } from "./store";
+import { colliders, REACH, START, stations, WORLD_RADIUS } from "./data";
+import { inWater, onBridge, standHeight } from "./landform";
+import { live, worldStore } from "./store";
 
 const SPEED = 7;
-const legGeo = new THREE.CylinderGeometry(0.09, 0.08, 0.6, 8).translate(0, -0.25, 0);
-const armGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.55, 8).translate(0, -0.25, 0);
 const keys: Record<string, boolean> = {};
 
-function bridgeHeight(x: number, z: number) {
-  if (z > 3.2 && z < 8.8 && Math.abs(x) < 6.5) return Math.sin(((x + 6.5) / 13) * Math.PI) * 0.7 + 0.1;
-  return 0;
+function walkable(x: number, z: number) {
+  return onBridge(x, z) || !inWater(x, z);
 }
 
 /** Push a point out of any round obstacle and keep it inside the world and out of the water. */
@@ -31,30 +29,75 @@ function resolve(prev: THREE.Vector3, next: THREE.Vector3) {
   }
   const dist = Math.hypot(next.x, next.z);
   if (dist > WORLD_RADIUS) next.multiplyScalar(WORLD_RADIUS / dist);
-  if (inWater(next.x, next.z)) {
+  if (!walkable(next.x, next.z)) {
     // slide along the bank instead of stopping dead
-    if (!inWater(next.x, prev.z)) next.z = prev.z;
-    else if (!inWater(prev.x, next.z)) next.x = prev.x;
+    if (walkable(next.x, prev.z)) next.z = prev.z;
+    else if (walkable(prev.x, next.z)) next.x = prev.x;
     else next.copy(prev);
   }
   return next;
 }
 
+/** The visitor is a floating clay diya: it lights the way and tilts as it travels. */
+function diyaGeometry() {
+  const pts: THREE.Vector2[] = [];
+  const prof: [number, number][] = [
+    [0.001, 0], [0.16, 0], [0.2, 0.03], [0.3, 0.1], [0.38, 0.2], [0.4, 0.26], [0.37, 0.28], [0.3, 0.22], [0.12, 0.17], [0.001, 0.17],
+  ];
+  for (const [x, y] of prof) pts.push(new THREE.Vector2(x, y));
+  const g = new THREE.LatheGeometry(pts, 48);
+  // pinch a spout at the front, where the wick sits
+  const p = g.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i);
+    const z = p.getZ(i);
+    const a = Math.atan2(x, z);
+    const pull = Math.pow(Math.max(0, Math.cos(a)), 8) * 0.22 * (p.getY(i) / 0.28);
+    if (Math.hypot(x, z) > 0.01) {
+      p.setX(i, x * (1 - pull * 1.5));
+      p.setZ(i, z + pull);
+    }
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+const flameVert = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+const flameFrag = /* glsl */ `
+  uniform float uTime; varying vec2 vUv;
+  void main() {
+    vec2 p = vUv - vec2(0.5, 0.2);
+    p.x += sin(vUv.y * 6.0 + uTime * 9.0) * 0.04 * vUv.y;
+    float w = mix(0.28, 0.0, smoothstep(0.0, 0.85, vUv.y));
+    float d = abs(p.x) / max(w, 0.001);
+    float body = (1.0 - smoothstep(0.55, 1.0, d)) * smoothstep(-0.2, 0.05, p.y) * (1.0 - smoothstep(0.6, 0.8, vUv.y));
+    vec3 core = vec3(1.0, 0.97, 0.85);
+    vec3 edge = vec3(1.0, 0.55, 0.12);
+    vec3 col = mix(core, edge, smoothstep(0.0, 0.9, d + vUv.y * 0.6));
+    gl_FragColor = vec4(col * 3.0, body);
+  }
+`;
+
 export default function Player() {
   const body = useRef<THREE.Group>(null);
-  const legL = useRef<THREE.Mesh>(null);
-  const legR = useRef<THREE.Mesh>(null);
-  const armL = useRef<THREE.Mesh>(null);
-  const armR = useRef<THREE.Mesh>(null);
+  const tilt = useRef<THREE.Group>(null);
+  const flame = useRef<THREE.Mesh>(null);
+  const light = useRef<THREE.PointLight>(null);
+  const shadow = useRef<THREE.Mesh>(null);
   const marker = useRef<THREE.Mesh>(null);
   const posRef = useRef(new THREE.Vector3(START[0], 0, START[1]));
   const camRef = useRef(new THREE.Vector3());
-  const { camera } = useThree();
-  const phase = useRef(0);
+  const vel = useRef(new THREE.Vector3());
+  const { camera, size } = useThree();
   const camPull = useRef(0);
   const heading = useRef(Math.PI);
 
-  const skin = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b07650", roughness: 0.7 }), []);
+  const diya = useMemo(() => diyaGeometry(), []);
+  const clay = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b5623d", roughness: 0.55 }), []);
+  const flameMat = useMemo(
+    () => new THREE.ShaderMaterial({ vertexShader: flameVert, fragmentShader: flameFrag, uniforms: { uTime: { value: 0 } }, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }),
+    [],
+  );
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -68,24 +111,29 @@ export default function Player() {
       if (e.key === "Escape") worldStore.set({ open: null });
     };
     const up = (e: KeyboardEvent) => (keys[e.key.toLowerCase()] = false);
+    const clear = () => Object.keys(keys).forEach((k) => (keys[k] = false));
     const jump = (e: Event) => {
       const [x, z] = (e as CustomEvent<[number, number]>).detail;
-      posRef.current.set(x, 0, z);
+      posRef.current.set(x, standHeight(x, z), z);
       worldStore.set({ target: null });
     };
     window.addEventListener("world:jump", jump);
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
-    camera.position.set(START[0], 11, START[1] + 14);
+    window.addEventListener("blur", clear);
+    posRef.current.y = standHeight(START[0], START[1]);
+    camera.position.set(START[0], 12, START[1] + 16);
     return () => {
       window.removeEventListener("world:jump", jump);
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", clear);
     };
   }, [camera]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.1);
+    const t = state.clock.elapsedTime;
     const pos = posRef.current;
     const camTarget = camRef.current;
     const { open, target } = worldStore.get();
@@ -98,64 +146,78 @@ export default function Player() {
         if (target) worldStore.set({ target: null });
       } else if (target) {
         move.set(target[0] - pos.x, 0, target[1] - pos.z);
-        if (move.length() < 0.35) {
+        const d = move.length();
+        if (d < 0.35) {
           worldStore.set({ target: null });
           move.set(0, 0, 0);
-        } else move.normalize();
+        } else move.normalize().multiplyScalar(Math.min(1, d / 1.2 + 0.35));
       }
     }
 
-    const moving = move.lengthSq() > 0;
-    if (moving) {
+    // ease velocity so starts and stops feel soft
+    vel.current.lerp(move.multiplyScalar(SPEED), Math.min(1, dt * 8));
+    const speed = vel.current.length();
+    if (speed > 0.05) {
       const prev = pos.clone();
-      const step = SPEED * dt;
-      let next = resolve(prev, pos.clone().addScaledVector(move, step));
+      const step = vel.current.clone().multiplyScalar(dt);
+      let next = resolve(prev, pos.clone().add(step));
       // walking straight into something: try sliding round it to either side
-      if (next.distanceTo(prev) < step * 0.3) {
+      if (next.distanceTo(prev) < step.length() * 0.3) {
         for (const ang of [0.9, -0.9, 1.5, -1.5]) {
-          const side = move.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
-          const tryNext = resolve(prev, prev.clone().addScaledVector(side, step));
-          if (tryNext.distanceTo(prev) > step * 0.5) {
+          const side = step.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
+          const tryNext = resolve(prev, prev.clone().add(side));
+          if (tryNext.distanceTo(prev) > step.length() * 0.5) {
             next = tryNext;
             break;
           }
         }
       }
-      pos.copy(next);
-      const want = Math.atan2(move.x, move.z);
+      pos.x = next.x;
+      pos.z = next.z;
+      const want = Math.atan2(vel.current.x, vel.current.z);
       let d = want - heading.current;
       d = Math.atan2(Math.sin(d), Math.cos(d));
-      heading.current += d * Math.min(1, dt * 12);
+      heading.current += d * Math.min(1, dt * 10);
     }
-    pos.y = THREE.MathUtils.lerp(pos.y, bridgeHeight(pos.x, pos.z), Math.min(1, dt * 10));
+    live.x = pos.x;
+    live.z = pos.z;
+    live.heading = heading.current;
+    const ground = standHeight(pos.x, pos.z);
+    pos.y = THREE.MathUtils.lerp(pos.y, ground, Math.min(1, dt * 12));
+    const hover = 0.55 + Math.sin(t * 2.2) * 0.07;
 
-    // walking cycle
-    phase.current += dt * (moving ? 11 : 0);
-    const swing = moving ? Math.sin(phase.current) * 0.6 : THREE.MathUtils.lerp(legL.current?.rotation.x ?? 0, 0, 0.2);
-    if (legL.current && legR.current && armL.current && armR.current) {
-      legL.current.rotation.x = swing;
-      legR.current.rotation.x = -swing;
-      armL.current.rotation.x = -swing * 0.8;
-      armR.current.rotation.x = swing * 0.8;
-    }
     if (body.current) {
-      body.current.position.set(pos.x, pos.y + (moving ? Math.abs(Math.sin(phase.current)) * 0.08 : Math.sin(state.clock.elapsedTime * 2) * 0.02), pos.z);
+      body.current.position.set(pos.x, pos.y + hover, pos.z);
       body.current.rotation.y = heading.current;
+    }
+    if (tilt.current) tilt.current.rotation.x = THREE.MathUtils.lerp(tilt.current.rotation.x, (speed / SPEED) * 0.28, Math.min(1, dt * 6));
+    if (flame.current) {
+      (flame.current.material as THREE.ShaderMaterial).uniforms.uTime.value = t;
+      flame.current.quaternion.copy(camera.quaternion);
+      const k = 1 + Math.sin(t * 13) * 0.05 + Math.sin(t * 7.3) * 0.04;
+      flame.current.scale.set(1, k + (speed / SPEED) * 0.25, 1);
+    }
+    if (light.current) light.current.intensity = 6 + Math.sin(t * 11) * 0.8;
+    if (shadow.current) {
+      shadow.current.position.set(pos.x, ground + 0.03, pos.z);
+      (shadow.current.material as THREE.MeshBasicMaterial).opacity = 0.2 - (hover - 0.5) * 0.4;
     }
     if (marker.current) {
       marker.current.visible = !!target;
-      if (target) marker.current.position.set(target[0], 0.06, target[1]);
+      if (target) marker.current.position.set(target[0], standHeight(target[0], target[1]) + 0.05, target[1]);
       marker.current.rotation.z += dt * 2;
     }
 
     // camera follows from behind and above, softly
-    camTarget.set(pos.x, pos.y + 1.4, pos.z);
+    camTarget.set(pos.x, pos.y + 1.2, pos.z);
     // pull the camera back near the tall murti so all 50 ft of it fits in view
-    const nearShiva = Math.hypot(pos.x - 25, pos.z + 6) < 14;
+    const nearShiva = Math.hypot(pos.x - 26, pos.z + 4) < 13;
     camPull.current = THREE.MathUtils.lerp(camPull.current, nearShiva ? 1 : 0, Math.min(1, dt * 1.5));
-    const desired = new THREE.Vector3(pos.x, pos.y + 12 + camPull.current * 9, pos.z + 15 + camPull.current * 9);
-    camTarget.y += camPull.current * 5;
-    camera.position.lerp(desired, Math.min(1, dt * 2.6));
+    // portrait screens see less sideways, so stand the camera further back
+    const back = THREE.MathUtils.clamp(1.6 - (size.width / size.height) * 0.6, 1, 1.45);
+    const desired = new THREE.Vector3(pos.x, pos.y + (9 + camPull.current * 8) * back, pos.z + (13 + camPull.current * 8) * back);
+    camTarget.y += camPull.current * 5.5;
+    camera.position.lerp(desired, Math.min(1, dt * 3));
     camera.lookAt(camTarget);
 
     // which station is within reach, and which area we're in
@@ -169,44 +231,42 @@ export default function Player() {
       }
     }
     const zone = pos.x < -4 ? "Brampton" : pos.x > 4 ? "Guyana" : "The sangam";
-    worldStore.set({ near, zone });
+    const cur = worldStore.get();
+    if (cur.near !== near || cur.zone !== zone) worldStore.set({ near, zone });
   });
 
   return (
     <>
       <group ref={body}>
-        {/* legs */}
-        <mesh ref={legL} material={M.ivory} position={[-0.13, 0.5, 0]} geometry={legGeo} castShadow />
-        <mesh ref={legR} material={M.ivory} position={[0.13, 0.5, 0]} geometry={legGeo} castShadow />
-        {/* saffron kurta */}
-        <mesh material={M.saffron} position-y={0.92} castShadow>
-          <cylinderGeometry args={[0.24, 0.34, 0.85, 12]} />
-        </mesh>
-        <mesh material={M.gold} position-y={1.32}>
-          <torusGeometry args={[0.16, 0.035, 6, 16]} />
-        </mesh>
-        {/* arms */}
-        <mesh ref={armL} material={M.saffron} position={[-0.32, 1.25, 0]} geometry={armGeo} />
-        <mesh ref={armR} material={M.saffron} position={[0.32, 1.25, 0]} geometry={armGeo} />
-        {/* head */}
-        <mesh material={skin} position-y={1.58} castShadow>
-          <sphereGeometry args={[0.22, 16, 14]} />
-        </mesh>
-        <mesh material={M.ink} position={[0, 1.66, -0.03]}>
-          <sphereGeometry args={[0.215, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2.1]} />
-        </mesh>
-        <mesh material={M.red} position={[0, 1.62, 0.21]}>
-          <boxGeometry args={[0.03, 0.06, 0.02]} />
-        </mesh>
-        {/* soft shadow disc */}
-        <mesh rotation-x={-Math.PI / 2} position-y={0.03}>
-          <circleGeometry args={[0.45, 20]} />
-          <meshBasicMaterial color="#000" transparent opacity={0.18} />
-        </mesh>
+        <group ref={tilt}>
+          <mesh geometry={diya} material={clay} castShadow />
+          <mesh material={M.gold} position-y={0.265} rotation-x={Math.PI / 2}>
+            <torusGeometry args={[0.385, 0.022, 10, 48]} />
+          </mesh>
+          {/* ghee and wick */}
+          <mesh position-y={0.2} rotation-x={-Math.PI / 2}>
+            <circleGeometry args={[0.3, 32]} />
+            <meshStandardMaterial color="#f2c14e" roughness={0.2} metalness={0.2} emissive="#a86a10" emissiveIntensity={0.6} />
+          </mesh>
+          <mesh material={M.ivory} position={[0, 0.26, 0.42]} rotation-x={0.5}>
+            <cylinderGeometry args={[0.018, 0.022, 0.12, 8]} />
+          </mesh>
+          <mesh ref={flame} material={flameMat} position={[0, 0.5, 0.44]}>
+            <planeGeometry args={[0.42, 0.7]} />
+          </mesh>
+          <mesh material={M.glow} position={[0, 0.38, 0.44]}>
+            <sphereGeometry args={[0.05, 12, 10]} />
+          </mesh>
+          <pointLight ref={light} position={[0, 0.7, 0.44]} color="#ffb04a" distance={7} decay={2} intensity={6} />
+        </group>
       </group>
+      <mesh ref={shadow} rotation-x={-Math.PI / 2}>
+        <circleGeometry args={[0.3, 32]} />
+        <meshBasicMaterial color="#2a1a10" transparent opacity={0.2} depthWrite={false} />
+      </mesh>
       <mesh ref={marker} rotation-x={-Math.PI / 2}>
-        <ringGeometry args={[0.35, 0.5, 24, 1, 0, Math.PI * 1.6]} />
-        <meshBasicMaterial color="#e6bc2e" toneMapped={false} />
+        <ringGeometry args={[0.35, 0.5, 32, 1, 0, Math.PI * 1.6]} />
+        <meshBasicMaterial color={new THREE.Color("#ffd877").multiplyScalar(1.5)} toneMapped={false} />
       </mesh>
     </>
   );

@@ -296,3 +296,14 @@ html.is-loading {
   70% { transform: translateY(10px); opacity: 0; }
   100% { transform: translateY(0); opacity: 0; }
 }
+
+/* The 3D world is a full-screen app: the site's header, footer, dock and cursor step aside. */
+html.world-mode [data-chrome],
+html.world-mode .cursor-dot {
+  display: none !important;
+}
+html.world-mode,
+html.world-mode body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}

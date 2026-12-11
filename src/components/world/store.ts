@@ -27,6 +27,9 @@ export const worldStore = {
   },
 };
 
+/** Where the visitor is right now, written every frame and read by the minimap without re-rendering React. */
+export const live = { x: 0, z: 0, heading: 0 };
+
 export function useWorld<T>(pick: (s: State) => T): T {
   return useSyncExternalStore(worldStore.subscribe, () => pick(state), () => pick(state));
 }

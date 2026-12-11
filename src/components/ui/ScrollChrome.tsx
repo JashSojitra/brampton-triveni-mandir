@@ -19,7 +19,7 @@ export default function ScrollChrome() {
 
   return (
     <>
-      <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-ganga via-gold to-leaf" style={{ scaleX: width }} />
+      <motion.div data-chrome aria-hidden className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-ganga via-gold to-leaf" style={{ scaleX: width }} />
       <AnimatePresence>
         {show && (
           <motion.button
@@ -29,6 +29,7 @@ export default function ScrollChrome() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.6, y: 20 }}
             whileTap={{ scale: 0.9 }}
+            data-chrome
             className="fixed bottom-24 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-ivory text-ink shadow-[0_10px_30px_rgba(12,36,51,.25)] md:bottom-8 md:right-8"
             aria-label="Back to top"
           >

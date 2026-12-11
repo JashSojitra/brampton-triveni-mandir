@@ -50,6 +50,7 @@ export default function Header() {
   return (
     <>
       <header
+        data-chrome
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-river)] ${solid ? "bg-ivory/85 shadow-[0_1px_0_rgb(59_42_34/0.08)] backdrop-blur-md" : "bg-transparent"} ${light ? "on-night" : ""}`}
       >
         <div className="mx-auto flex h-[72px] max-w-[88rem] items-center justify-between gap-6 px-5 md:px-8">
