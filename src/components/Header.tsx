@@ -22,13 +22,14 @@ export default function Header() {
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const darkTop = pathname === "/" || pathname === "/world";
+  // every page opens on a dark band, so the header starts transparent everywhere
+  const darkTop = true;
 
   useEffect(() => {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setSolid(y > window.innerHeight * 0.85 || !darkTop);
+      setSolid(y > window.innerHeight * (pathname === "/" ? 0.85 : 0.55) || !darkTop);
       setHidden(y > 200 && y > last + 4);
       if (y < last - 4) setHidden(false);
       last = y;
@@ -36,7 +37,7 @@ export default function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [darkTop]);
+  }, [darkTop, pathname]);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -54,14 +55,24 @@ export default function Header() {
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {nav.map((item) => (
+              {nav.map((item) => {
+                const active = pathname.startsWith(item.href);
+                return (
                 <li key={item.label} className="group relative">
                   <Link
                     href={item.href}
-                    className={`block rounded-full px-3.5 py-2 text-[0.95rem] font-semibold transition-colors ${
-                      light ? "text-ivory/90 hover:text-gold" : "text-ink/85 hover:text-terra-deep"
+                    aria-current={active ? "page" : undefined}
+                    className={`relative isolate block rounded-full px-3.5 py-2 text-[0.95rem] font-semibold transition-colors ${
+                      light ? (active ? "text-ink" : "text-ivory/90 hover:text-gold") : active ? "text-ivory" : "text-ink/85 hover:text-terra-deep"
                     }`}
                   >
+                    {active && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className={`absolute inset-0 -z-10 rounded-full ${light ? "bg-ivory" : "bg-ink"}`}
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
                     {item.label}
                   </Link>
                   <span
@@ -72,23 +83,19 @@ export default function Header() {
                     {item.hint}
                   </span>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </nav>
 
           <div className="flex items-center gap-2">
             <Magnetic>
-              <a
-                href={settings.hallBookingForm}
-                target="_blank"
-                rel="noreferrer"
-                className={`btn hidden !py-2.5 sm:inline-flex ${light ? "btn-ghost-light" : "btn-ink"}`}
-              >
+              <Link href="/halls#request" className={`btn hidden !py-2.5 sm:inline-flex ${light ? "btn-ghost-light" : "btn-ink"}`}>
                 Book a hall
-              </a>
+              </Link>
             </Magnetic>
             <Magnetic>
-              <Link href="/#give" className="btn btn-gold group !py-2.5">
+              <Link href="/get-involved#donate" className="btn btn-gold group !py-2.5">
                 <Bell className="h-4 w-4 origin-top transition-transform group-hover:animate-[swing_0.9s_ease-in-out]" />
                 Donate
               </Link>
@@ -130,9 +137,9 @@ export default function Header() {
                 </motion.li>
               ))}
             </ul>
-            <a href={settings.hallBookingForm} target="_blank" rel="noreferrer" className="btn btn-ink mt-8">
+            <Link href="/halls#request" onClick={() => setOpen(false)} className="btn btn-ink mt-8">
               Book a hall
-            </a>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

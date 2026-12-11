@@ -30,8 +30,7 @@ export default function MobileDock() {
     },
     {
       label: "Book a hall",
-      href: settings.hallBookingForm,
-      external: true,
+      href: "/halls#request",
       svg: (
         <svg viewBox="0 0 24 24" className={icon} fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
           <rect x="4" y="5" width="16" height="15" rx="2" />
@@ -39,7 +38,7 @@ export default function MobileDock() {
         </svg>
       ),
     },
-    { label: "Donate", href: "/#give", svg: <Bell className={icon} />, gold: true },
+    { label: "Donate", href: "/get-involved#donate", svg: <Bell className={icon} />, gold: true },
   ];
 
   return (

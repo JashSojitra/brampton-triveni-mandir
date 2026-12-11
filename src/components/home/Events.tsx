@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import SectionHead from "../ui/SectionHead";
 import ArchPhoto from "../ui/ArchPhoto";
+import Deva from "../ui/Deva";
 import Magnetic from "../Magnetic";
 import { wrapCls } from "@/lib/ui";
 import { community, highlights, monthly } from "@/content/site";
@@ -24,7 +25,7 @@ function Sundarkand() {
     { scope: ref },
   );
   return (
-    <article ref={ref} className="on-night relative mt-16 overflow-hidden rounded-[2.4rem] bg-night text-ivory">
+    <article ref={ref} id="sundarkand" className="on-night relative mt-16 scroll-mt-28 overflow-hidden rounded-[2.4rem] bg-night text-ivory">
       <p className="sk-deva font-deva pointer-events-none absolute -bottom-6 left-0 whitespace-nowrap text-[clamp(6rem,16vw,15rem)] leading-none text-white/[0.06]" aria-hidden lang="hi">
         {h.devanagari} {h.devanagari}
       </p>
@@ -33,8 +34,8 @@ function Sundarkand() {
           <div>
             <p className="inline-flex rounded-full bg-gold px-3 py-1 text-sm font-semibold text-ink">{h.when}</p>
             <h3 className="font-display t-1 mt-6">{h.name}</h3>
-            <p className="font-deva mt-2 text-2xl text-gold" lang="hi">
-              {h.devanagari}
+            <p className="mt-2">
+              <Deva hi={h.devanagari} light />
             </p>
             <p className="t-lede mt-6 max-w-lg text-ivory/80">{h.body}</p>
           </div>
@@ -81,7 +82,7 @@ function Bars() {
 function BhajanJam() {
   const h = highlights[1];
   return (
-    <article className="relative mt-6 grid overflow-hidden rounded-[2.4rem] bg-gold md:grid-cols-12">
+    <article id="bhajan" className="relative mt-6 grid scroll-mt-28 overflow-hidden rounded-[2.4rem] bg-gold md:grid-cols-12">
       <div className="relative min-h-[300px] md:col-span-5 md:min-h-[460px]">
         <Image src={h.image} alt="Musicians leading bhajans with harmonium and tabla in a full hall" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
       </div>
@@ -89,8 +90,8 @@ function BhajanJam() {
         <div>
           <Bars />
           <h3 className="font-display t-1 mt-8">{h.name}</h3>
-          <p className="font-deva mt-2 text-2xl text-terra-deep" lang="hi">
-            {h.devanagari}
+          <p className="mt-2">
+            <Deva hi={h.devanagari} />
           </p>
           <p className="t-lede mt-6 max-w-lg text-ink/85">{h.body}</p>
         </div>
@@ -112,8 +113,8 @@ export default function Events() {
         <SectionHead
           id="events"
           deva="कार्यक्रम"
-          title="Events at the mandir"
-          lede="Something is happening at Triveni almost every day. These two gatherings are the heart of it."
+          title="Two gatherings not to miss"
+          lede="Something happens at Triveni almost every day. These two are the heart of the community."
         />
         <Sundarkand />
         <BhajanJam />

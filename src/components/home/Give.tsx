@@ -2,6 +2,7 @@ import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { settings, sponsorship } from "@/content/site";
 import { Bell } from "../Header";
+import CopyButton from "../ui/CopyButton";
 
 export default function Give() {
   return (
@@ -16,18 +17,25 @@ export default function Give() {
 
         <div className="mt-16 grid gap-6 lg:grid-cols-12">
           {/* Donate */}
-          <div className="rounded-[2rem] bg-night p-8 text-ivory md:p-10 lg:col-span-5 on-night">
+          <div id="donate" className="on-night scroll-mt-28 rounded-[2rem] bg-night p-8 text-ivory md:p-10 lg:col-span-5">
             <Bell className="h-9 w-9 text-gold" />
             <h3 className="font-display t-2 mt-6">Donate</h3>
             <p className="mt-3 text-ivory/80">Send an Interac e-Transfer to the donations inbox, or give in person at reception to receive a tax receipt.</p>
-            <p className="mt-6 rounded-xl bg-white/8 px-4 py-3 font-semibold text-gold-soft ring-1 ring-ivory/15">{settings.donationsEmail}</p>
+            <div className="mt-6">
+              <CopyButton value={settings.donationsEmail} label="donations email" toastTitle="E-transfer email copied" light />
+            </div>
+            <ol className="mt-6 space-y-2 text-sm text-ivory/75">
+              <li><span className="mr-2 font-display text-gold">1</span>Copy the email above</li>
+              <li><span className="mr-2 font-display text-gold">2</span>Send an Interac e-Transfer from your bank app</li>
+              <li><span className="mr-2 font-display text-gold">3</span>Email the donations team your full name and address for a receipt</li>
+            </ol>
             <a href={`mailto:${settings.donationsEmail}?subject=Donation%20to%20Brampton%20Triveni%20Mandir`} className="btn btn-gold mt-6">
-              Email the donations team
+              Questions? Email the donations team
             </a>
           </div>
 
           {/* Sponsor */}
-          <div className="rounded-[2rem] bg-ivory p-8 md:p-10 lg:col-span-7">
+          <div id="sponsor" className="scroll-mt-28 rounded-[2rem] bg-ivory p-8 md:p-10 lg:col-span-7">
             <h3 className="font-display t-2">Sponsor a program</h3>
             <p className="mt-3 max-w-lg text-ink/75">
               Mark a birthday, anniversary or memory. Sponsors join Panditji for a special puja, serve Preeti Bhoj, and are honoured on the screen during the program.
@@ -49,7 +57,7 @@ export default function Give() {
           </div>
 
           {/* Volunteer */}
-          <div className="flex flex-col justify-between gap-6 rounded-[2rem] bg-gold p-8 md:flex-row md:items-center md:p-10 lg:col-span-12">
+          <div id="volunteer" className="flex scroll-mt-28 flex-col justify-between gap-6 rounded-[2rem] bg-gold p-8 md:flex-row md:items-center md:p-10 lg:col-span-12">
             <div>
               <h3 className="font-display t-2">Volunteer with us</h3>
               <p className="mt-2 max-w-xl text-ink/80">Cook for Annadaanam, help at festivals, run the livestream or teach a class. Youth and seniors groups meet regularly too.</p>

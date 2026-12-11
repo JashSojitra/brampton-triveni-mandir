@@ -15,7 +15,8 @@
   --color-night-2: #12344a;
 
   --font-display: "Fraunces Variable", "Noto Serif Devanagari", Georgia, serif;
-  --font-deva: "Noto Serif Devanagari", "Fraunces Variable", serif;
+  --font-deva: "Rozha One", "Noto Serif Devanagari", serif;
+  --font-deva-text: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
   --font-sans: "Manrope Variable", system-ui, sans-serif;
 
   --ease-river: cubic-bezier(0.22, 1, 0.36, 1);
@@ -70,6 +71,12 @@ body {
 }
 .font-deva {
   font-family: var(--font-deva);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.35;
+}
+.font-deva-text {
+  font-family: var(--font-deva-text);
   letter-spacing: 0;
 }
 
@@ -255,4 +262,31 @@ body {
 }
 html.is-loading {
   overflow: hidden;
+}
+
+/* page to page: the old page sinks and fades, the new one rises in */
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(.page) {
+  animation-name: vt-out;
+}
+::view-transition-new(.page) {
+  animation-name: vt-in;
+}
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-24px) scale(0.985); filter: blur(4px); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page), ::view-transition-new(.page) { animation: none; }
+}
+
+/* every button gives a small press when tapped */
+@layer components {
+  .btn:active { transform: scale(0.96); }
 }

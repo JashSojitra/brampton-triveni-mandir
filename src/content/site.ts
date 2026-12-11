@@ -37,13 +37,34 @@ export const settings = {
 };
 
 export const nav = [
-  { label: "Visit", href: "/#visit", hint: "Hours, aarti times, directions" },
-  { label: "Events", href: "/#events", hint: "Sundarkand, bhajans, festivals" },
-  { label: "Services", href: "/#services", hint: "Halls, pujas, jyotish, classes" },
-  { label: "Learn", href: "/#learn", hint: "Music, dance, language, yoga" },
-  { label: "Get involved", href: "/#give", hint: "Donate, sponsor, volunteer" },
-  { label: "Our story", href: "/#story", hint: "The three sangams" },
+  { label: "Visit", href: "/visit", hint: "Hours, aarti times, directions" },
+  { label: "Events", href: "/events", hint: "Sundarkand, bhajans, festivals" },
+  { label: "Services", href: "/services", hint: "Halls, pujas, jyotish" },
+  { label: "Learn", href: "/learn", hint: "Music, dance, language, yoga" },
+  { label: "Get involved", href: "/get-involved", hint: "Donate, sponsor, volunteer" },
+  { label: "Our story", href: "/our-story", hint: "The three sangams" },
 ];
+
+// Hindi words used as headings, with what they mean in plain English.
+export const glossary: Record<string, string> = {
+  "स्वागतम्": "welcome",
+  "कार्यक्रम": "programs",
+  "साप्ताहिक कार्यक्रम": "weekly programs",
+  "पर्व और उत्सव": "festivals",
+  "सेवाएँ": "services",
+  "उत्सव भवन": "celebration halls",
+  "पूजा और संस्कार": "prayers and rites of passage",
+  "त्रिवेणी विद्या": "Triveni school of learning",
+  "त्रिवेणी संगम": "where three rivers meet",
+  "सेवा परियोजनाएँ": "seva projects",
+  "झलकियाँ": "glimpses",
+  "दान और सेवा": "giving and service",
+  "संगम लोक": "the Sangam world",
+  "सुंदरकांड पाठ": "recitation of the Sundarkand",
+  "भजन संध्या": "evening of bhajans",
+  "आज मंदिर में": "today at the mandir",
+  "सर्वे भवन्तु सुखिनः": "may all beings be happy",
+};
 
 export type Program = {
   day: string;
@@ -207,13 +228,13 @@ export const community = [
 
 // The services hub links out to each service's home.
 export const serviceLinks = [
-  { name: "Book a hall", note: "Hall Kailash and Hall Vaikunth for weddings and celebrations", href: "/#halls", image: "/img/hall-flower-arch.webp", size: "lg" },
-  { name: "Classes", note: "Music, dance, language, yoga and STEAM at Triveni Vidya", href: "/#learn", image: "/img/dancers-murtis.webp", size: "md" },
+  { name: "Book a hall", note: "Hall Kailash and Hall Vaikunth for weddings and celebrations", href: "/halls", image: "/img/hall-flower-arch.webp", size: "lg" },
+  { name: "Classes", note: "Music, dance, language, yoga and STEAM at Triveni Vidya", href: "/learn", image: "/img/dancers-murtis.webp", size: "md" },
   { name: "Jyotish", note: "Birth chart readings with Dr. Yudhishthir Dhanrajh", href: settings.phoneHref, image: "/img/dr-yudhishthir.webp", size: "sm" },
-  { name: "Pujas and sanskars", note: "At the mandir or at home, from $30", href: "/#pujas", image: "/img/puja-closeup.webp", size: "md" },
-  { name: "Vivah Sanskar", note: "Your Hindu wedding ceremony with Panditji", href: "/#pujas", image: "/img/vaikunth-mandap.webp", size: "sm" },
+  { name: "Pujas and sanskars", note: "At the mandir or at home, from $30", href: "/services#pujas", image: "/img/puja-closeup.webp", size: "md" },
+  { name: "Vivah Sanskar", note: "Your Hindu wedding ceremony with Panditji", href: "/services#pujas", image: "/img/vaikunth-mandap.webp", size: "sm" },
   { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan", href: settings.phoneHref, image: "/img/festival-crowd-2.webp", size: "sm" },
-  { name: "Sponsor a program", note: "Mark a birthday, anniversary or memory, from $101", href: "/#give", image: "/img/sundarkand-crowd.webp", size: "sm" },
+  { name: "Sponsor a program", note: "Mark a birthday, anniversary or memory, from $101", href: "/get-involved", image: "/img/sundarkand-crowd.webp", size: "sm" },
 ];
 
 export const classes = [

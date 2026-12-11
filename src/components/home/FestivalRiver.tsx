@@ -1,16 +1,15 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { motion, useScroll, useSpring } from "motion/react";
 import SectionHead from "../ui/SectionHead";
+import Deva from "../ui/Deva";
 import { wrapCls } from "@/lib/ui";
 import { festivals, settings } from "@/content/site";
 import { RIVER_COLORS } from "@/lib/paths";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 function Tilt({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -32,75 +31,101 @@ function Tilt({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function FestivalRiver() {
-  const section = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
-        const el = track.current!;
-        const dist = () => el.scrollWidth - window.innerWidth + 80;
-        gsap.to(el, {
-          x: () => -dist(),
-          ease: "none",
-          scrollTrigger: { trigger: section.current, start: "top top", end: () => `+=${dist()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true },
-        });
-        gsap.to(".fest-wave", {
-          attr: { d: "M0,40 C240,10 480,70 720,40 S1200,10 1440,40" },
-          ease: "none",
-          scrollTrigger: { trigger: section.current, start: "top top", end: () => `+=${dist()}`, scrub: true },
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: section },
+function Arrow({ dir, onClick, disabled }: { dir: -1 | 1; onClick: () => void; disabled: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={dir < 0 ? "Previous festivals" : "Next festivals"}
+      className="grid h-12 w-12 place-items-center rounded-full bg-ink text-ivory transition-all hover:bg-terra-deep active:scale-90 disabled:bg-ink/15 disabled:text-ink/40"
+    >
+      <svg viewBox="0 0 24 24" className={`h-5 w-5 ${dir < 0 ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </button>
   );
+}
+
+/** Festivals as a swipeable strip with arrows and a progress bar, so it never adds page length. */
+export default function FestivalRiver({ showAllLink = false }: { showAllLink?: boolean }) {
+  const track = useRef<HTMLDivElement>(null);
+  const { scrollXProgress } = useScroll({ container: track });
+  const progress = useSpring(scrollXProgress, { stiffness: 200, damping: 30 });
+  const [edge, setEdge] = useState<{ start: boolean; end: boolean }>({ start: true, end: false });
+
+  useEffect(() => {
+    const el = track.current!;
+    const onScroll = () => setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+    onScroll();
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const page = (dir: number) => {
+    const el = track.current!;
+    el.scrollBy({ left: dir * Math.max(320, el.clientWidth * 0.8), behavior: "smooth" });
+  };
 
   return (
-    <section ref={section} aria-labelledby="festivals" className="relative overflow-hidden bg-ivory py-20 md:flex md:h-[100svh] md:flex-col md:justify-center md:py-0">
-      <div className={wrapCls}>
+    <section aria-labelledby="festivals" className="relative overflow-hidden bg-ivory py-24 md:py-32">
+      <div className={`${wrapCls} flex flex-wrap items-end justify-between gap-6`}>
         <SectionHead
           id="festivals"
           deva="पर्व और उत्सव"
           title="Festivals through the year"
-          lede="From Makar Sankranti in January to Ganga Dussehra in summer, the mandir fills with music, colour and seva. Dates for each festival are posted here as soon as they are set."
+          lede="From Makar Sankranti in January to Ganga Dussehra in summer. Dates are posted as soon as they're set."
         />
+        <div className="flex items-center gap-3">
+          {showAllLink && (
+            <Link href="/events#festivals" className="btn bg-sand text-ink hover:bg-gold-soft">
+              Festival calendar
+            </Link>
+          )}
+          <Arrow dir={-1} onClick={() => page(-1)} disabled={edge.start} />
+          <Arrow dir={1} onClick={() => page(1)} disabled={edge.end} />
+        </div>
       </div>
 
-      <svg className="pointer-events-none absolute inset-x-0 bottom-[14%] hidden h-20 w-full md:block" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden>
-        <path className="fest-wave" d="M0,40 C240,70 480,10 720,40 S1200,70 1440,40" fill="none" stroke={RIVER_COLORS.ganga} strokeOpacity=".35" strokeWidth="2" />
-      </svg>
-
-      <div className="mt-12 overflow-x-auto md:overflow-visible [scrollbar-width:none]">
-        <div ref={track} className="flex w-max snap-x snap-mandatory gap-5 pl-12 pr-5 md:snap-none md:gap-8 md:pl-24">
-          {festivals.map((f) => (
-            <article key={f.name} className="w-[78vw] max-w-[340px] shrink-0 snap-start md:w-[340px]">
-              <Tilt>
-                <div className="group relative h-[440px] overflow-hidden rounded-[1.6rem] bg-night text-ivory">
-                  <Image src={f.image} alt="" fill sizes="340px" className="object-cover opacity-80 transition-transform duration-[1.2s] ease-[var(--ease-river)] group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
-                  <span className="absolute left-0 top-0 h-full w-1.5" style={{ background: RIVER_COLORS[f.river as keyof typeof RIVER_COLORS] }} />
-                  <div className="absolute inset-x-0 bottom-0 p-6 [transform:translateZ(40px)]">
-                    <p className="text-sm text-gold-soft">{f.season}</p>
-                    <h3 className="font-display mt-1 text-[1.75rem] leading-tight">{f.name}</h3>
-                    <p className="font-deva mt-1 text-lg text-ivory/75" lang="hi">
-                      {f.devanagari}
-                    </p>
-                    <p className="mt-3 text-[0.95rem] text-ivory/85">{f.line}</p>
-                  </div>
+      <div
+        ref={track}
+        tabIndex={0}
+        aria-label="Festivals, scroll sideways"
+        className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 pl-12 pr-5 outline-none [scrollbar-width:none] md:gap-7 md:pl-24 [&::-webkit-scrollbar]:hidden"
+        data-lenis-prevent-wheel
+      >
+        {festivals.map((f) => (
+          <article key={f.name} className="w-[78vw] max-w-[330px] shrink-0 snap-start md:w-[330px]">
+            <Tilt>
+              <div className="group relative h-[430px] overflow-hidden rounded-[1.6rem] bg-night text-ivory">
+                <Image src={f.image} alt="" fill sizes="330px" className="object-cover opacity-80 transition-transform duration-[1.2s] ease-[var(--ease-river)] group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
+                <span className="absolute left-0 top-0 h-full w-1.5" style={{ background: RIVER_COLORS[f.river as keyof typeof RIVER_COLORS] }} />
+                <div className="absolute inset-x-0 bottom-0 p-6 [transform:translateZ(40px)]">
+                  <p className="text-sm font-semibold text-gold-soft">{f.season}</p>
+                  <h3 className="font-display mt-1 text-[1.75rem] font-extrabold leading-tight">{f.name}</h3>
+                  <p className="mt-1 font-deva text-lg text-ivory/75" lang="hi">
+                    {f.devanagari}
+                  </p>
+                  <p className="mt-3 text-[0.95rem] text-ivory/85">{f.line}</p>
                 </div>
-              </Tilt>
-            </article>
-          ))}
-          <article className="flex w-[78vw] max-w-[340px] shrink-0 snap-start flex-col justify-center rounded-[1.6rem] bg-sand p-8 md:w-[340px]">
-            <p className="font-display t-2">Never miss a festival</p>
-            <p className="mt-3 text-ink/75">Follow the mandir channel on WhatsApp for dates, timings and live streams.</p>
-            <a href={settings.social.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ink mt-6 w-fit">
-              Join the WhatsApp channel
-            </a>
+              </div>
+            </Tilt>
           </article>
+        ))}
+        <article className="flex w-[78vw] max-w-[330px] shrink-0 snap-start flex-col justify-center rounded-[1.6rem] bg-sand p-8 md:w-[330px]">
+          <Deva hi="पर्व और उत्सव" size="sm" />
+          <p className="font-display t-2 mt-3">Never miss a festival</p>
+          <p className="mt-3 text-ink/75">Dates, timings and live streams go out first on the mandir&apos;s WhatsApp channel.</p>
+          <a href={settings.social.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ink mt-6 w-fit">
+            Join the WhatsApp channel
+          </a>
+        </article>
+      </div>
+
+      <div className={`${wrapCls} mt-6`}>
+        <div className="h-1 overflow-hidden rounded-full bg-ink/10">
+          <motion.div className="h-full origin-left rounded-full bg-gradient-to-r from-ganga via-gold to-leaf" style={{ scaleX: progress }} />
         </div>
       </div>
     </section>

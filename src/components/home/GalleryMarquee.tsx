@@ -1,0 +1,42 @@
+import Image from "next/image";
+import Link from "next/link";
+import SectionHead from "../ui/SectionHead";
+import { wrapCls } from "@/lib/ui";
+
+const rowA = ["/img/festival-crowd.webp", "/img/dancers-murtis.webp", "/img/bhajan-musicians.webp", "/img/sewa-volunteers.webp", "/img/aarti-murtis.webp", "/img/hall-flower-arch.webp", "/img/sundarkand-crowd.webp"];
+const rowB = ["/img/music-night.webp", "/img/katha-crowd.webp", "/img/vaikunth-mandap.webp", "/img/puja-closeup.webp", "/img/sundarkand-hanuman.webp", "/img/festival-crowd-2.webp", "/img/hall-event.webp"];
+
+function Row({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
+  return (
+    <div className="group flex overflow-hidden" aria-hidden>
+      <div
+        className="flex w-max shrink-0 gap-4 pr-4 [animation:marquee_60s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:[animation:none]"
+        style={{ animationDirection: reverse ? "reverse" : "normal" }}
+      >
+        {[...items, ...items].map((src, i) => (
+          <div key={i} className={`relative h-[220px] shrink-0 overflow-hidden rounded-[1.4rem] md:h-[280px] ${i % 3 === 0 ? "w-[300px] md:w-[400px]" : "w-[220px] md:w-[280px]"}`}>
+            <Image src={src} alt="" fill sizes="400px" className="object-cover transition-transform duration-700 hover:scale-110" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** A living wall of photos that drifts on its own and pauses under the pointer. */
+export default function GalleryMarquee() {
+  return (
+    <section aria-labelledby="moments" className="overflow-hidden bg-ivory py-24 md:py-32">
+      <div className={`${wrapCls} flex flex-wrap items-end justify-between gap-6`}>
+        <SectionHead id="moments" deva="झलकियाँ" title="Moments from the mandir" />
+        <Link href="/gallery" className="btn btn-ink">
+          Open the gallery
+        </Link>
+      </div>
+      <div className="mt-14 space-y-4">
+        <Row items={rowA} />
+        <Row items={rowB} reverse />
+      </div>
+    </section>
+  );
+}

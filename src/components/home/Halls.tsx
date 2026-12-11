@@ -114,7 +114,7 @@ export default function Halls() {
           </div>
           <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
             <Magnetic>
-              <a href={settings.hallBookingForm} target="_blank" rel="noreferrer" className="btn btn-gold">
+              <a href="/halls#request" className="btn btn-gold">
                 Request a date
               </a>
             </Magnetic>

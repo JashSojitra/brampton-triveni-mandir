@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Deva from "./Deva";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -52,8 +53,8 @@ export default function SectionHead({
   return (
     <div ref={ref} data-sangam id={id} className="scroll-mt-24">
       {deva && (
-        <p className={`fade font-deva text-xl md:text-2xl ${light ? "text-gold" : "text-terra"}`} lang="hi">
-          {deva}
+        <p className="fade">
+          <Deva hi={deva} light={light} />
         </p>
       )}
       <h2 className={`font-display t-1 mt-2 max-w-[16ch] ${light ? "text-ivory" : "text-ink"}`} aria-label={title}>

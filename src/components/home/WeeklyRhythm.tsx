@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -73,7 +74,7 @@ export default function WeeklyRhythm() {
           ))}
         </div>
         <p className="mt-8 text-ink/75">
-          Sponsoring a program starts at $101. <a href="#give" className="link-underline font-semibold text-terra-deep">See sponsorship options</a>
+          Sponsoring a program starts at $101. <Link href="/get-involved#sponsor" className="link-underline font-semibold text-terra-deep">See sponsorship options</Link>
         </p>
       </div>
     </section>

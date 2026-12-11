@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import PageHero from "@/components/PageHero";
+import RiverThread from "@/components/RiverThread";
+import ServicesHub from "@/components/home/ServicesHub";
+import Services from "@/components/home/Services";
+import { wrapCls } from "@/lib/ui";
+import { settings } from "@/content/site";
+
+export const metadata: Metadata = { title: "Services", description: "Hall rentals, pujas and sanskars, Vivah Sanskar, jyotish, Mata Ji Chowki and program sponsorship at Brampton Triveni Mandir." };
+
+export default function ServicesPage() {
+  return (
+    <>
+      <PageHero deva="सेवाएँ" title="Services" lede="Halls for your celebrations, pujas at the mandir or at home, jyotish, classes and more. Pick what you need below." image="/img/vaikunth-mandap.webp">
+        <Link href="/halls" className="btn btn-gold">Book a hall</Link>
+        <a href={settings.phoneHref} className="btn btn-ghost-light">Call to book a puja</a>
+      </PageHero>
+      <RiverThread>
+        <ServicesHub />
+        <section aria-label="Hall rentals" className="bg-ivory pb-8">
+          <div className={wrapCls}>
+            <Link href="/halls" className="on-night group relative grid overflow-hidden rounded-[2rem] bg-night text-ivory md:grid-cols-2">
+              <div className="relative min-h-[260px]"><Image src="/img/kailash-mandap.webp" alt="" fill sizes="50vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" /></div>
+              <div className="flex flex-col justify-center gap-4 p-8 md:p-12">
+                <h2 className="font-display t-1">Planning a wedding or celebration?</h2>
+                <p className="text-ivory/75">See Hall Kailash and Hall Vaikunth, what&apos;s included, and send a request in under a minute.</p>
+                <span className="btn btn-gold w-fit">Explore the halls</span>
+              </div>
+            </Link>
+          </div>
+        </section>
+        <Services />
+      </RiverThread>
+    </>
+  );
+}

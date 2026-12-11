@@ -8,6 +8,20 @@ npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
 
+## Pages
+
+`/` short highlight reel · `/visit` · `/events` · `/services` · `/halls` (with the request form) · `/learn` · `/get-involved` · `/our-story` · `/gallery` · `/world` (3D). Old Wix URLs redirect to these (see `next.config.ts`).
+
+## Environment variables (Vercel → Settings → Environment Variables)
+
+| Name | What it does |
+| --- | --- |
+| `KIT_FORM_ID` | Turns on newsletter signup (Kit form id). Until set, the form points people to WhatsApp. |
+| `NEXT_PUBLIC_CF_BEACON_TOKEN` | Cloudflare Web Analytics, for long-term visitor stats. |
+| `FB_PAGE_ID`, `FB_PAGE_TOKEN` | Gallery pulls photos from the Facebook Page. |
+
+Moving the newsletter, stats and domain off Wix: see `docs/MOVING-OFF-WIX.md`.
+
 ## Where things live
 
 | Path | What |

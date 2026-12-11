@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { nav, settings } from "@/content/site";
+import NewsletterForm from "./NewsletterForm";
+import Deva from "./ui/Deva";
 
 export default function Footer() {
   const s = settings.social;
@@ -14,6 +16,13 @@ export default function Footer() {
       </svg>
 
       <div className="mx-auto grid max-w-[88rem] gap-14 px-5 md:grid-cols-12 md:px-8">
+        <div className="grid gap-8 rounded-[2rem] bg-white/[0.05] p-6 ring-1 ring-ivory/10 md:col-span-12 md:grid-cols-2 md:items-center md:p-10">
+          <div>
+            <h2 className="font-display t-2">Stay in the loop</h2>
+            <p className="mt-2 max-w-md text-ivory/70">Festival dates, program changes and mandir news, twice a month. No spam, unsubscribe any time.</p>
+          </div>
+          <NewsletterForm />
+        </div>
         <div className="md:col-span-5">
           <div className="flex items-center gap-4">
             <Image src="/img/seal-white.png" alt="" width={72} height={72} className="h-[72px] w-auto" />
@@ -22,8 +31,9 @@ export default function Footer() {
               <span className="block text-base text-ivory/70">and Community Centre</span>
             </p>
           </div>
-          <p className="font-deva mt-8 text-2xl text-gold">सर्वे भवन्तु सुखिनः</p>
-          <p className="mt-1 text-ivory/70">May all beings be happy.</p>
+          <p className="mt-8">
+            <Deva hi="सर्वे भवन्तु सुखिनः" light />
+          </p>
         </div>
 
         <div className="space-y-5 md:col-span-4">
@@ -59,6 +69,8 @@ export default function Footer() {
             {nav.map((n) => (
               <li key={n.label}><Link href={n.href} className="hover:text-gold">{n.label}</Link></li>
             ))}
+            <li><Link href="/halls" className="hover:text-gold">Hall rentals</Link></li>
+            <li><Link href="/gallery" className="hover:text-gold">Gallery</Link></li>
             <li><Link href="/world" className="hover:text-gold">Sangam world</Link></li>
             <li className="ml-auto text-ivory/50">© {2026} Brampton Triveni Mandir</li>
           </ul>

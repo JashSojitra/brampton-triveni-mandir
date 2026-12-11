@@ -29,9 +29,9 @@ const Petals = dynamic(() => import("../three/Petals"), { ssr: false });
 const WIN = { cx: 0.591, cy: 0.608, w: 0.066, h: 0.136 };
 
 const chapters = [
-  { href: "/#events", title: "Events", line: "Sundarkand Path, bhajans and festivals" },
-  { href: "/#services", title: "Services", line: "Halls, pujas, jyotish and classes" },
-  { href: "/#story", title: "Our story", line: "From Prayag to Bartica to Brampton" },
+  { href: "/events", title: "Events", line: "Sundarkand Path, bhajans and festivals" },
+  { href: "/services", title: "Services", line: "Halls, pujas, jyotish and classes" },
+  { href: "/our-story", title: "Our story", line: "From Prayag to Bartica to Brampton" },
 ];
 
 export default function Opening() {
@@ -127,7 +127,7 @@ export default function Opening() {
   );
 
   return (
-    <section ref={root} aria-label="Welcome" className="on-night relative h-[260vh] bg-[#0b2232] text-ivory">
+    <section ref={root} aria-label="Welcome" className="on-night relative h-[220vh] bg-[#0b2232] text-ivory">
       <div className="grain sticky top-0 h-[100svh] overflow-hidden">
         {/* the stage keeps the photo's proportions and sits on the bottom edge */}
         <div ref={stage} className="absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100vw,177.7svh)] -translate-x-1/2 [container-type:inline-size] max-md:portrait:bottom-[4svh] max-md:portrait:w-[240vw]">
@@ -195,7 +195,7 @@ export default function Opening() {
             </p>
             <div className="in mt-6 flex flex-wrap items-center gap-3">
               <Magnetic>
-                <Link href="/#visit" className="btn btn-gold">
+                <Link href="/visit" className="btn btn-gold">
                   Plan your visit
                 </Link>
               </Magnetic>

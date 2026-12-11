@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import RiverThread from "@/components/RiverThread";
+import Events from "@/components/home/Events";
+import WeeklyRhythm from "@/components/home/WeeklyRhythm";
+import FestivalRiver from "@/components/home/FestivalRiver";
+import { settings } from "@/content/site";
+
+export const metadata: Metadata = { title: "Events", description: "Sundarkand Path, bhajan jamming, weekly satsang, monthly programs and festivals at Brampton Triveni Mandir." };
+
+export default function EventsPage() {
+  return (
+    <>
+      <PageHero deva="कार्यक्रम" title="Events and festivals" lede="Sundarkand Path every month, bhajan nights, five weekly programs and festivals all year round." image="/img/sundarkand-crowd-2.webp">
+        <a href="#sundarkand" className="btn btn-gold">Sundarkand Path</a>
+        <a href="#bhajan" className="btn btn-ghost-light">Bhajan jamming</a>
+        <a href={settings.social.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost-light">Get updates on WhatsApp</a>
+      </PageHero>
+      <RiverThread>
+        <Events />
+        <WeeklyRhythm />
+        <FestivalRiver />
+      </RiverThread>
+    </>
+  );
+}

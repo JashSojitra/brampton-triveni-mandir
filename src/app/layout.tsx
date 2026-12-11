@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { ViewTransition } from "react";
 import "@fontsource-variable/fraunces/full.css";
 import "@fontsource-variable/manrope";
+import "@fontsource/rozha-one/devanagari-400.css";
+import "@fontsource/rozha-one/latin-400.css";
+import "@fontsource/tiro-devanagari-hindi/devanagari-400.css";
 import "@fontsource/noto-serif-devanagari/400.css";
 import "@fontsource/noto-serif-devanagari/600.css";
 import "./globals.css";
@@ -10,6 +14,9 @@ import MobileDock from "@/components/MobileDock";
 import Footer from "@/components/Footer";
 import Preloader from "@/components/Preloader";
 import Cursor from "@/components/Cursor";
+import { ToastProvider } from "@/components/ui/Toast";
+import ScrollChrome from "@/components/ui/ScrollChrome";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import { settings } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -64,12 +71,18 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </clipPath>
           </defs>
         </svg>
-        <SmoothScroll>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <MobileDock />
-        </SmoothScroll>
+        <ToastProvider>
+          <SmoothScroll>
+            <Header />
+            <ViewTransition default="page">
+              <main id="main">{children}</main>
+            </ViewTransition>
+            <Footer />
+            <MobileDock />
+            <ScrollChrome />
+          </SmoothScroll>
+        </ToastProvider>
+        <SiteAnalytics />
         <Preloader />
         <Cursor />
         <div className="film-grain" aria-hidden />

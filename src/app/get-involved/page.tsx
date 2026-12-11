@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import RiverThread from "@/components/RiverThread";
+import Give from "@/components/home/Give";
+import NewsletterForm from "@/components/NewsletterForm";
+import SectionHead from "@/components/ui/SectionHead";
+import { wrapCls } from "@/lib/ui";
+import { settings } from "@/content/site";
+
+export const metadata: Metadata = { title: "Get involved", description: "Donate, sponsor a program, volunteer, or join the youth and seniors groups at Brampton Triveni Mandir." };
+
+export default function GetInvolvedPage() {
+  return (
+    <>
+      <PageHero deva="दान और सेवा" title="Get involved" lede="Give, sponsor a program for someone you love, or join more than 1,500 volunteers who keep Triveni running." image="/img/sewa-volunteers.webp">
+        <a href="#donate" className="btn btn-gold">Donate</a>
+        <a href="#sponsor" className="btn btn-ghost-light">Sponsor</a>
+        <a href="#volunteer" className="btn btn-ghost-light">Volunteer</a>
+      </PageHero>
+      <RiverThread>
+        <Give />
+        <section aria-labelledby="groups" className="bg-ivory py-24 md:py-32">
+          <div className={`${wrapCls} grid gap-6 md:grid-cols-2`}>
+            <div className="md:col-span-2"><SectionHead id="groups" deva="दान और सेवा" title="Groups to join" /></div>
+            <div className="rounded-[2rem] bg-sand p-8">
+              <h3 className="font-display t-2">Youth group</h3>
+              <p className="mt-2 text-ink/75">Young people who lead seva projects, help at festivals and run programs of their own.</p>
+              <a href={`mailto:${settings.volunteerEmail}?subject=Youth%20group`} className="btn btn-ink mt-6">Ask about the youth group</a>
+            </div>
+            <div className="rounded-[2rem] bg-sand p-8">
+              <h3 className="font-display t-2">Seniors group</h3>
+              <p className="mt-2 text-ink/75">Regular gatherings and satsang, plus movie nights at the mandir.</p>
+              <a href={`mailto:${settings.email}?subject=Seniors%20group`} className="btn btn-ink mt-6">Ask about the seniors group</a>
+            </div>
+            <div className="on-night grid gap-6 rounded-[2rem] bg-night p-8 text-ivory md:col-span-2 md:grid-cols-2 md:items-center md:p-10">
+              <div>
+                <h3 className="font-display t-2">The newsletter</h3>
+                <p className="mt-2 text-ivory/70">Two emails a month with festival dates, program changes and mandir news.</p>
+              </div>
+              <NewsletterForm />
+            </div>
+          </div>
+        </section>
+      </RiverThread>
+    </>
+  );
+}
