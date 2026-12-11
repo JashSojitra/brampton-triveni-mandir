@@ -1,9 +1,9 @@
 import Opening from "@/components/home/Opening";
 import RiverThread from "@/components/RiverThread";
 import TodayStrip from "@/components/home/TodayStrip";
+import WhatsOn from "@/components/WhatsOn";
 import HighlightsHome from "@/components/home/HighlightsHome";
 import ServicesHub from "@/components/home/ServicesHub";
-import FestivalRiver from "@/components/home/FestivalRiver";
 import StoryTeaser from "@/components/home/StoryTeaser";
 import GalleryMarquee from "@/components/home/GalleryMarquee";
 import GiveBand from "@/components/home/GiveBand";
@@ -14,10 +14,10 @@ export default function Home() {
     <>
       <Opening />
       <RiverThread>
+        <WhatsOn />
         <TodayStrip />
         <HighlightsHome />
         <ServicesHub />
-        <FestivalRiver showAllLink />
         <StoryTeaser />
         <GalleryMarquee />
         <GiveBand />

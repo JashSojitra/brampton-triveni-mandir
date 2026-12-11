@@ -20,20 +20,24 @@ export function Bell({ className = "" }: { className?: string }) {
 export default function Header() {
   const pathname = usePathname();
   const [solid, setSolid] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   // every page opens on a dark band, so the header starts transparent everywhere
   const darkTop = true;
 
+  // The header stays put. It only eases from transparent to solid once you're past the opening band,
+  // with a gap between the two thresholds so it can't flicker back and forth on small scrolls.
   useEffect(() => {
-    let last = window.scrollY;
+    let isSolid = false;
     const onScroll = () => {
       const y = window.scrollY;
-      setSolid(y > window.innerHeight * (pathname === "/" ? 0.85 : 0.55) || !darkTop);
-      setHidden(y > 200 && y > last + 4);
-      if (y < last - 4) setHidden(false);
-      last = y;
+      const at = window.innerHeight * (pathname === "/" ? 0.85 : 0.55);
+      const next = isSolid ? y > at - 60 : y > at + 20;
+      if (next !== isSolid) {
+        isSolid = next;
+        setSolid(next || !darkTop);
+      }
     };
+    setSolid(!darkTop);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,9 +50,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow] duration-500 ease-[var(--ease-river)] ${
-          hidden && !open ? "-translate-y-full" : "translate-y-0"
-        } ${solid ? "bg-ivory/85 shadow-[0_1px_0_rgb(59_42_34/0.08)] backdrop-blur-md" : "bg-transparent"} ${light ? "on-night" : ""}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-river)] ${solid ? "bg-ivory/85 shadow-[0_1px_0_rgb(59_42_34/0.08)] backdrop-blur-md" : "bg-transparent"} ${light ? "on-night" : ""}`}
       >
         <div className="mx-auto flex h-[72px] max-w-[88rem] items-center justify-between gap-6 px-5 md:px-8">
           <Logo light={light} />

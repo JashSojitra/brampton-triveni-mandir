@@ -7,8 +7,8 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { AartiChip } from "../AartiClock";
 import Magnetic from "../Magnetic";
+import NewsletterDialog from "../NewsletterDialog";
 import { settings } from "@/content/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -28,11 +28,6 @@ const Petals = dynamic(() => import("../three/Petals"), { ssr: false });
 // the arched mural window, as fractions of the stage
 const WIN = { cx: 0.591, cy: 0.608, w: 0.066, h: 0.136 };
 
-const chapters = [
-  { href: "/events", title: "Events", line: "Sundarkand Path, bhajans and festivals" },
-  { href: "/services", title: "Services", line: "Halls, pujas, jyotish and classes" },
-  { href: "/our-story", title: "Our story", line: "From Prayag to Bartica to Brampton" },
-];
 
 export default function Opening() {
   const root = useRef<HTMLElement>(null);
@@ -184,46 +179,50 @@ export default function Opening() {
         </div>
 
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_55%,rgba(7,24,36,.55)_100%)]" />
-        <div className="copy-out pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-night/90 via-night/45 to-transparent max-md:portrait:h-[22%]" />
+        <div className="copy-out pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-night via-night/70 to-transparent max-md:portrait:h-[22%]" />
         <div className="copy-out pointer-events-none absolute bottom-0 left-0 h-[70%] w-[70%] bg-[radial-gradient(70%_70%_at_0%_100%,rgba(7,24,36,.75),transparent)] max-md:portrait:hidden" />
 
-        {/* words over the lawn */}
-        <div className="copy-out absolute inset-x-0 bottom-0 mx-auto flex max-w-[92rem] flex-wrap items-end justify-between gap-8 px-5 pb-28 md:px-8 md:pb-12 max-md:portrait:bottom-auto max-md:portrait:top-[92px] max-md:portrait:pb-0">
-          <div className="max-w-[34rem]">
-            <p className="in t-lede text-ivory/90">
-              A Hindu mandir and community centre where three rivers of faith, family and seva meet. {settings.hours.label}.
+        {/* one slim bar along the bottom: it never reaches the title, whatever the screen shape */}
+        <div className="copy-out absolute inset-x-0 bottom-0 z-10 max-md:portrait:bottom-auto max-md:portrait:top-[88px]">
+          <div className="mx-auto flex max-w-[92rem] flex-col gap-5 px-5 pb-6 md:flex-row md:items-end md:justify-between md:px-8 md:pb-8 max-md:portrait:pb-0">
+            <p className="in max-w-[27rem] text-[1.05rem] leading-snug text-ivory md:text-[1.15rem] [text-shadow:0_2px_18px_rgba(7,24,36,.85)]">
+              <span className="font-semibold">A Hindu mandir and community centre in Brampton.</span>{" "}
+              <span className="text-ivory/85">Open every day, 8 am to 9 pm.</span>
             </p>
-            <div className="in mt-6 flex flex-wrap items-center gap-3">
+            <a href="#whats-on" className="in hidden shrink-0 items-center gap-3 self-center rounded-full py-2 pl-2 pr-4 text-[0.82rem] font-semibold text-ivory/90 transition-colors hover:text-gold lg:flex">
+              <span className="grid h-9 w-6 shrink-0 justify-center rounded-full pt-1.5 ring-1 ring-ivory/60" aria-hidden>
+                <span className="block h-2 w-1 animate-[wheel_1.6s_ease-in-out_infinite] rounded-full bg-gold" />
+              </span>
+              <span className="leading-tight">
+                Scroll for events,
+                <br />
+                classes and announcements
+              </span>
+            </a>
+            <div className="in flex flex-wrap items-center gap-2.5">
               <Magnetic>
-                <Link href="/visit" className="btn btn-gold">
+                <Link href="/halls#request" className="btn btn-gold">
+                  Book a hall
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <NewsletterDialog className="btn bg-ivory text-ink hover:bg-white" />
+              </Magnetic>
+              <Magnetic>
+                <Link href="/visit" className="btn btn-ghost-light bg-night/30 backdrop-blur-sm">
                   Plan your visit
                 </Link>
               </Magnetic>
-              <Magnetic>
-                <Link href="/world" className="btn btn-ghost-light">
-                  Explore the Sangam world
-                </Link>
-              </Magnetic>
             </div>
-            <div className="in mt-6 hidden sm:block">
-              <AartiChip />
-            </div>
+            <a href="#whats-on" className="in -mt-1 flex items-center gap-2 text-sm font-semibold text-ivory/85 lg:hidden">
+              <svg viewBox="0 0 24 24" className="h-4 w-4 animate-bounce text-gold" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+              Scroll for events, classes and announcements
+            </a>
           </div>
-
-          <ol className="hidden gap-3 xl:flex">
-            {chapters.map((c, i) => (
-              <li key={c.title} className="in">
-                <Link href={c.href} className="group flex w-[15.5rem] gap-3 rounded-2xl bg-night/45 p-4 ring-1 ring-ivory/15 backdrop-blur-md transition-colors hover:bg-night/70 hover:ring-gold/60">
-                  <span className="font-display text-2xl font-[800] text-gold">{i + 1}</span>
-                  <span>
-                    <span className="block font-semibold">{c.title}</span>
-                    <span className="block text-sm text-ivory/70">{c.line}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
         </div>
+
 
         <p className="inside-caption font-display absolute bottom-10 left-5 max-w-md text-[clamp(1.6rem,3vw,2.6rem)] font-[800] leading-[1.05] opacity-0 md:left-8">
           Inside the mandir, after Project Saundaryam.

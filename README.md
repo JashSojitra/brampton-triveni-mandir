@@ -26,6 +26,7 @@ Moving the newsletter, stats and domain off Wix: see `docs/MOVING-OFF-WIX.md`.
 
 | Path | What |
 | --- | --- |
+| `src/content/whatsOn.ts` | The three home carousels: upcoming events, classes and announcements. Each item keeps its image width and height so any flyer shape fits. |
 | `src/content/site.ts` | All text, prices, programs, events, halls, services. Shaped like the planned Sanity documents, so moving to Sanity means swapping these exports for GROQ queries. |
 | `src/components/home/Opening.tsx` | The approach: aerial photo split into back / mandir / foreground layers, giant TRIVENI behind the shikharas, scroll flies through the Lakshmi window into the mandir. |
 | `public/img/approach/` | The parallax layers cut from the aerial photo (`back.webp` has the mandir painted out, `mandir.webp` is the cut-out, `fore.webp` the lawn) plus mural textures for the 3D world. |

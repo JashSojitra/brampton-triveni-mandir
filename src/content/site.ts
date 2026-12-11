@@ -63,6 +63,7 @@ export const glossary: Record<string, string> = {
   "सुंदरकांड पाठ": "recitation of the Sundarkand",
   "भजन संध्या": "evening of bhajans",
   "आज मंदिर में": "today at the mandir",
+  "आगामी": "coming up",
   "सर्वे भवन्तु सुखिनः": "may all beings be happy",
 };
 
