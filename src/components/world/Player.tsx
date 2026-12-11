@@ -91,6 +91,8 @@ export default function Player() {
   const { camera, size } = useThree();
   const camPull = useRef(0);
   const heading = useRef(Math.PI);
+  // when the visitor arrives from the globe, the camera drops in from high above
+  const arrival = useRef(-1);
 
   const diya = useMemo(() => diyaGeometry(), []);
   const clay = useMemo(() => new THREE.MeshStandardMaterial({ color: "#b5623d", roughness: 0.55 }), []);
@@ -138,7 +140,7 @@ export default function Player() {
     const camTarget = camRef.current;
     const { open, target } = worldStore.get();
     const move = new THREE.Vector3();
-    if (!open) {
+    if (!open && worldStore.get().phase === "play") {
       const f = (keys["w"] || keys["arrowup"] ? 1 : 0) - (keys["s"] || keys["arrowdown"] ? 1 : 0);
       const r = (keys["d"] || keys["arrowright"] ? 1 : 0) - (keys["a"] || keys["arrowleft"] ? 1 : 0);
       if (f || r) {
@@ -211,13 +213,21 @@ export default function Player() {
     // camera follows from behind and above, softly
     camTarget.set(pos.x, pos.y + 1.2, pos.z);
     // pull the camera back near the tall murti so all 50 ft of it fits in view
-    const nearShiva = Math.hypot(pos.x - 26, pos.z + 4) < 13;
+    const nearShiva = Math.hypot(pos.x - 26, pos.z + 4) < 14;
     camPull.current = THREE.MathUtils.lerp(camPull.current, nearShiva ? 1 : 0, Math.min(1, dt * 1.5));
     // portrait screens see less sideways, so stand the camera further back
     const back = THREE.MathUtils.clamp(1.6 - (size.width / size.height) * 0.6, 1, 1.45);
-    const desired = new THREE.Vector3(pos.x, pos.y + (9 + camPull.current * 8) * back, pos.z + (13 + camPull.current * 8) * back);
-    camTarget.y += camPull.current * 5.5;
-    camera.position.lerp(desired, Math.min(1, dt * 3));
+    const desired = new THREE.Vector3(pos.x, pos.y + (9 + camPull.current * 11) * back, pos.z + (13 + camPull.current * 13) * back);
+    camTarget.y += camPull.current * 7.5;
+    const phase = worldStore.get().phase;
+    if (phase !== "play") {
+      camera.position.set(pos.x - 6, 70, pos.z + 40);
+      arrival.current = -1;
+    } else if (arrival.current < 0) arrival.current = t;
+    const since = arrival.current < 0 ? 0 : t - arrival.current;
+    // slower follow for the first seconds so the drop from the sky is a smooth glide
+    const follow = since < 3 ? 0.6 + since * 0.8 : 3;
+    camera.position.lerp(desired, Math.min(1, dt * follow));
     camera.lookAt(camTarget);
 
     // which station is within reach, and which area we're in

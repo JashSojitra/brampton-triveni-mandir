@@ -73,7 +73,7 @@ export const classes: WhatsOnItem[] = [
   {
     title: "Baal Shiksha 2026–2027",
     when: "Registration open",
-    detail: "Registration $200, textbook $20, mandatory uniform $40. Register at reception, by email or by phone.",
+    detail: "Register at reception, by email or by phone. The office will share fees and uniform details.",
     tag: "Children",
     image: "/img/flyers/baal-shiksha-registration.webp",
     w: 933,
@@ -103,7 +103,7 @@ export const classes: WhatsOnItem[] = [
   {
     title: "Guitar classes",
     when: "Wednesdays, 6 to 7 pm or 7 to 8 pm",
-    detail: "$30 an hour with Anand Ji. Bring your own guitar.",
+    detail: "With Anand Ji. Bring your own guitar.",
     tag: "Music",
     image: "/img/flyers/guitar.webp",
     w: 1082,
@@ -113,7 +113,7 @@ export const classes: WhatsOnItem[] = [
   {
     title: "Violin class",
     when: "Tuesdays, 6 to 7 pm or 7 to 8 pm",
-    detail: "$25 a class with Anand Ramachandran Ji. Classes begin once minimum enrolment is reached.",
+    detail: "With Anand Ramachandran Ji. Classes begin once minimum enrolment is reached.",
     tag: "Music",
     image: "/img/flyers/violin.webp",
     w: 1081,
@@ -123,7 +123,7 @@ export const classes: WhatsOnItem[] = [
   {
     title: "Sitar class",
     when: "Wednesdays, 7:30 to 8:30 pm",
-    detail: "$25 a class with Rajesh Sant Ji. Cash or e-transfer.",
+    detail: "With Rajesh Sant Ji.",
     tag: "Music",
     image: "/img/flyers/sitar.webp",
     w: 1081,
@@ -143,7 +143,7 @@ export const classes: WhatsOnItem[] = [
   {
     title: "Sanskrit, level 1",
     when: "Saturdays, 10 to 11 am",
-    detail: "$40 a month.",
+    detail: "Ask the office to join.",
     tag: "Language",
     image: "/img/flyers/sanskrit.webp",
     w: 1083,
@@ -153,7 +153,7 @@ export const classes: WhatsOnItem[] = [
   {
     title: "Meditation classes",
     when: "Fridays, 7 to 8 pm",
-    detail: "$20 a month. Meditation, pranayama and yoga. Bring a yoga mat, blanket and a pillow if you wish.",
+    detail: "Meditation, pranayama and yoga. Bring a yoga mat, blanket and a pillow if you wish.",
     tag: "Wellbeing",
     image: "/img/flyers/meditation.webp",
     w: 1081,

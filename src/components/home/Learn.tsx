@@ -56,7 +56,7 @@ function ClassCard({ c }: { c: WhatsOnItem }) {
   );
 }
 
-/** Triveni Vidya: every current class with its real schedule, fee and how to register. */
+/** Triveni Vidya: every current class with its real schedule and how to register. */
 export default function Learn() {
   const [filter, setFilter] = useState("All");
   const shown = filter === "All" ? classes : classes.filter((c) => c.tag === filter);
@@ -68,7 +68,7 @@ export default function Learn() {
           id="learn"
           deva="कक्षाएँ"
           title="This season's classes"
-          lede="Times, fees and teachers for every class running now. Most begin once enough students sign up, so register early."
+          lede="Times and teachers for every class running now. Most begin once enough students sign up, so register early. The office shares fees when you register."
         />
 
         <LayoutGroup>

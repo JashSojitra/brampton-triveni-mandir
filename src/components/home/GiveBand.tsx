@@ -22,7 +22,7 @@ export default function GiveBand() {
           </div>
           <Link href="/get-involved#sponsor" className="group flex flex-col justify-between gap-8 rounded-[2rem] bg-gold p-8 transition-transform hover:-translate-y-1">
             <div>
-              <p className="font-display text-[4.2rem] font-black leading-none tracking-[-0.05em]">$101</p>
+              <p className="font-deva text-[3.6rem] leading-none" lang="hi">सेवा</p>
               <h3 className="font-display t-2 mt-3">Sponsor a program</h3>
               <p className="mt-2 text-ink/80">Mark a birthday, anniversary or memory with a special puja and bhojan for all.</p>
             </div>

@@ -43,6 +43,7 @@ export const nav = [
   { label: "Learn", href: "/learn", hint: "Music, dance, language, yoga" },
   { label: "Get involved", href: "/get-involved", hint: "Donate, sponsor, volunteer" },
   { label: "Our story", href: "/our-story", hint: "The three sangams" },
+  { label: "3D world", href: "/world", hint: "Walk the mandir, the sangam and the murti" },
 ];
 
 // Hindi words used as headings, with what they mean in plain English.
@@ -110,7 +111,7 @@ export const weeklyPrograms: Program[] = [
     time: "10:00 to 10:30 am",
     title: "Navgraha puja",
     devanagari: "नवग्रह पूजा",
-    detail: "A group puja for families. $40, booked by calling the mandir.",
+    detail: "A group puja for families, booked through the mandir office.",
     image: "/img/puja-closeup.webp",
     river: "saraswati",
   },
@@ -159,14 +160,14 @@ export const occasions = [
 ];
 
 export const services = [
-  { name: "Vivah Sanskar", note: "Hindu wedding ceremony by Panditji", price: "Wedding or engagement puja $250" },
-  { name: "Ganesh Ji or Devta puja", note: "At the mandir or your home", price: "$100, or $150 for 150+ guests" },
-  { name: "Navgraha puja", note: "Saturdays at 10 am, group puja", price: "$40" },
-  { name: "Vehicle puja", note: "Blessing for a new car", price: "$30" },
-  { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan", price: "Call to book" },
-  { name: "Sundarkand path", note: "Group recitation for families", price: "Call to book" },
-  { name: "Rudra Abhishek and Shanti Path", note: "Puja for blessings and peace", price: "Call to book" },
-  { name: "Jyotish", note: "Birth chart reading with Dr. Yudhishthir Dhanrajh", price: "Call to book" },
+  { name: "Vivah Sanskar", note: "Hindu wedding ceremony by Panditji" },
+  { name: "Ganesh Ji or Devta puja", note: "At the mandir or your home" },
+  { name: "Navgraha puja", note: "Saturdays at 10 am, group puja" },
+  { name: "Vehicle puja", note: "Blessing for a new car" },
+  { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan" },
+  { name: "Sundarkand path", note: "Group recitation for families" },
+  { name: "Rudra Abhishek and Shanti Path", note: "Puja for blessings and peace" },
+  { name: "Jyotish", note: "Birth chart reading with Dr. Yudhishthir Dhanrajh" },
 ];
 
 // Festivals and special events, taken from the events on the current site.
@@ -232,10 +233,10 @@ export const serviceLinks = [
   { name: "Book a hall", note: "Hall Kailash and Hall Vaikunth for weddings and celebrations", href: "/halls", image: "/img/hall-flower-arch.webp", size: "lg" },
   { name: "Classes", note: "Music, dance, language, yoga and STEAM at Triveni Vidya", href: "/learn", image: "/img/dancers-murtis.webp", size: "md" },
   { name: "Jyotish", note: "Birth chart readings with Dr. Yudhishthir Dhanrajh", href: settings.phoneHref, image: "/img/dr-yudhishthir.webp", size: "sm" },
-  { name: "Pujas and sanskars", note: "At the mandir or at home, from $30", href: "/services#pujas", image: "/img/puja-closeup.webp", size: "md" },
+  { name: "Pujas and sanskars", note: "At the mandir or at home", href: "/services#pujas", image: "/img/puja-closeup.webp", size: "md" },
   { name: "Vivah Sanskar", note: "Your Hindu wedding ceremony with Panditji", href: "/services#pujas", image: "/img/vaikunth-mandap.webp", size: "sm" },
   { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan", href: settings.phoneHref, image: "/img/festival-crowd-2.webp", size: "sm" },
-  { name: "Sponsor a program", note: "Mark a birthday, anniversary or memory, from $101", href: "/get-involved", image: "/img/sundarkand-crowd.webp", size: "sm" },
+  { name: "Sponsor a program", note: "Mark a birthday, anniversary or memory", href: "/get-involved", image: "/img/sundarkand-crowd.webp", size: "sm" },
 ];
 
 export const classes = [
@@ -247,9 +248,9 @@ export const classes = [
 ];
 
 export const sponsorship = [
-  { name: "Monthly program", price: 101, detail: "Purnima, Shivratri, Navratri, Sundarkand path or Mata Ji Chowki." },
-  { name: "Weekly program, shared", price: 300, detail: "Sponsor with up to two other families." },
-  { name: "Weekly program, full", price: 750, detail: "Your family sponsors the whole program." },
+  { name: "Monthly program", detail: "Purnima, Shivratri, Navratri, Sundarkand path or Mata Ji Chowki." },
+  { name: "Weekly program, shared", detail: "Sponsor with up to two other families." },
+  { name: "Weekly program, full", detail: "Your family sponsors the whole program." },
 ];
 
 // Photos for each step pop up as the timeline scrolls. Empty lists show a "photo coming soon" frame.

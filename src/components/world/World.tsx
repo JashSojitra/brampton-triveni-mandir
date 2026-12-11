@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { AdaptiveDpr, Environment, Html, Lightformer, PerformanceMonitor } from "@react-three/drei";
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
@@ -130,6 +130,25 @@ function Sun({ lite }: { lite: boolean }) {
   return <directionalLight ref={ref} intensity={2.6} color="#ffe2b0" castShadow={!lite} />;
 }
 
+/** Compile every shader and upload textures while the title screen is up, then report ready. */
+function Warmup() {
+  const { gl, scene, camera } = useThree();
+  useEffect(() => {
+    let alive = true;
+    gl.compileAsync(scene, camera)
+      .catch(() => undefined)
+      .then(() => {
+        if (!alive) return;
+        gl.render(scene, camera);
+        worldStore.set({ warm: true });
+      });
+    return () => {
+      alive = false;
+    };
+  }, [gl, scene, camera]);
+  return null;
+}
+
 function Scene({ lite, high }: { lite: boolean; high: boolean }) {
   return (
     <>
@@ -177,12 +196,13 @@ function Scene({ lite, high }: { lite: boolean; high: boolean }) {
 
 export type Quality = "low" | "medium" | "high";
 
-export default function World({ quality = "high", adaptive = true }: { quality?: Quality; adaptive?: boolean }) {
+export default function World({ quality = "high", adaptive = true, paused = false }: { quality?: Quality; adaptive?: boolean; paused?: boolean }) {
   // step the effects down automatically if the device can't keep up
   const [q, setQ] = useState<Quality>(quality);
   const lite = q === "low";
   return (
     <Canvas
+      frameloop={paused ? "never" : "always"}
       shadows={lite ? false : "soft"}
       dpr={lite ? [1, 1.25] : q === "medium" ? [1, 1.5] : [1, 1.75]}
       camera={{ position: [-20, 12, 32], fov: 45, near: 0.3, far: 420 }}
@@ -196,6 +216,7 @@ export default function World({ quality = "high", adaptive = true }: { quality?:
       <AdaptiveDpr pixelated={false} />
       <Suspense fallback={null}>
         <Scene lite={lite} high={q === "high"} />
+        <Warmup />
       </Suspense>
     </Canvas>
   );

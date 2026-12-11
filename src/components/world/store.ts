@@ -8,9 +8,11 @@ type State = {
   near: string | null; // station id within reach
   open: string | null; // station panel currently open
   zone: string; // name of the area the player is in
+  phase: "intro" | "dive" | "play"; // title screen, flying in, walking around
+  warm: boolean; // shaders compiled and textures uploaded, so entering won't stutter
 };
 
-let state: State = { target: null, near: null, open: null, zone: "Brampton" };
+let state: State = { target: null, near: null, open: null, zone: "Brampton", phase: "intro", warm: false };
 const subs = new Set<() => void>();
 
 export const worldStore = {

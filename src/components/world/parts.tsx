@@ -119,20 +119,50 @@ export function Crenellation({ w, d, y }: { w: number; d: number; y: number }) {
   );
 }
 
-export function Mural({ src, w, h, position, rotation = [0, 0, 0] }: { src: string; w: number; h: number; position: [number, number, number]; rotation?: [number, number, number] }) {
+/** A painted mural set into the wall. arch: a round-arched top, like the murals on the mandir. */
+export function Mural({ src, w, h, position, rotation = [0, 0, 0], arch = false }: { src: string; w: number; h: number; position: [number, number, number]; rotation?: [number, number, number]; arch?: boolean }) {
   const tex = useTexture(src, (t) => {
-    (Array.isArray(t) ? t : [t]).forEach((x) => (x.colorSpace = THREE.SRGBColorSpace));
+    (Array.isArray(t) ? t : [t]).forEach((x) => {
+      x.colorSpace = THREE.SRGBColorSpace;
+      x.anisotropy = 8;
+    });
   });
+  const { face, frame } = useMemo(() => {
+    const outline = (W: number, H: number) => {
+      const s = new THREE.Shape();
+      const r = W / 2;
+      s.moveTo(-r, -H / 2);
+      s.lineTo(r, -H / 2);
+      if (arch) {
+        s.lineTo(r, H / 2 - r);
+        s.absarc(0, H / 2 - r, r, 0, Math.PI, false);
+      } else {
+        s.lineTo(r, H / 2);
+        s.lineTo(-r, H / 2);
+      }
+      s.closePath();
+      return s;
+    };
+    const g = new THREE.ShapeGeometry(outline(w, h), 24);
+    // map the picture across the shape's bounding box
+    const p = g.attributes.position as THREE.BufferAttribute;
+    const uv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) {
+      uv[i * 2] = p.getX(i) / w + 0.5;
+      uv[i * 2 + 1] = p.getY(i) / h + 0.5;
+    }
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    const fs = outline(w + 0.12, h + 0.12);
+    const hole = outline(w, h);
+    fs.holes.push(new THREE.Path(hole.getPoints(24)));
+    return { face: g, frame: new THREE.ExtrudeGeometry(fs, { depth: 0.04, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 1, curveSegments: 24 }) };
+  }, [w, h, arch]);
   return (
     <group position={position} rotation={rotation}>
-      <mesh position-z={-0.01}>
-        <planeGeometry args={[w + 0.1, h + 0.1]} />
-        <meshStandardMaterial color="#3b2a22" />
-      </mesh>
-      <mesh>
-        <planeGeometry args={[w, h]} />
+      <mesh geometry={face}>
         <meshBasicMaterial map={tex} toneMapped={false} />
       </mesh>
+      <mesh geometry={frame} material={M.ivory} position-z={-0.02} castShadow />
     </group>
   );
 }

@@ -1,3 +1,4 @@
+import BookContact from "../ui/BookContact";
 import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { settings, sponsorship } from "@/content/site";
@@ -42,18 +43,13 @@ export default function Give() {
             </p>
             <ul className="mt-8 divide-y divide-ink/12">
               {sponsorship.map((t) => (
-                <li key={t.name} className="flex items-baseline justify-between gap-6 py-4">
-                  <span>
-                    <span className="font-display block text-xl">{t.name}</span>
-                    <span className="text-[0.95rem] text-ink/65">{t.detail}</span>
-                  </span>
-                  <span className="font-display text-3xl text-terra-deep">${t.price}</span>
+                <li key={t.name} className="py-4">
+                  <span className="font-display block text-xl">{t.name}</span>
+                  <span className="text-[0.95rem] text-ink/65">{t.detail}</span>
                 </li>
               ))}
             </ul>
-            <a href={settings.phoneHref} className="btn btn-ink mt-6">
-              Call to sponsor
-            </a>
+            <BookContact subject="Sponsoring a program" what="sponsor a program" className="mt-6" />
           </div>
 
           {/* Volunteer */}

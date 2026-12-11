@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
-import { RoundedBox } from "@react-three/drei";
+import { RoundedBox, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { Crenellation, Flag, M, Mural, Shikhara } from "./parts";
 
@@ -121,102 +121,138 @@ function Window({ position, rotation = [0, 0, 0], w = 0.32, h = 0.7 }: { positio
   );
 }
 
-/** Deepastambha: the tall lamp pillar that stands before many mandirs. */
-function Deepastambha({ position }: { position: [number, number, number] }) {
-  const geo = useMemo(() => {
-    const pts: THREE.Vector2[] = [new THREE.Vector2(0.001, 0)];
-    pts.push(new THREE.Vector2(0.32, 0), new THREE.Vector2(0.32, 0.18), new THREE.Vector2(0.2, 0.26));
-    for (let i = 0; i < 7; i++) {
-      const y = 0.4 + i * 0.36;
-      pts.push(new THREE.Vector2(0.11, y), new THREE.Vector2(0.2, y + 0.06), new THREE.Vector2(0.11, y + 0.14));
+/** Black iron railing between stone posts, with an opening for the path. */
+function Fence({ pts, gap }: { pts: [number, number][]; gap?: [number, number] }) {
+  const pickets = useRef<THREE.InstancedMesh>(null);
+  const { posts, bars, picks } = useMemo(() => {
+    const posts: [number, number][] = [];
+    const bars: { c: [number, number]; len: number; rot: number }[] = [];
+    const picks: [number, number][] = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [ax, az] = pts[i];
+      const [bx, bz] = pts[i + 1];
+      const len = Math.hypot(bx - ax, bz - az);
+      const n = Math.max(1, Math.round(len / 1.3));
+      for (let k = 0; k < n; k++) {
+        const t0 = k / n;
+        const t1 = (k + 1) / n;
+        const p0: [number, number] = [ax + (bx - ax) * t0, az + (bz - az) * t0];
+        const p1: [number, number] = [ax + (bx - ax) * t1, az + (bz - az) * t1];
+        const mid: [number, number] = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+        const open = gap && Math.abs(az - bz) < 1e-6 && mid[0] > gap[0] && mid[0] < gap[1];
+        posts.push(p0);
+        if (open) continue;
+        bars.push({ c: mid, len: len / n, rot: -Math.atan2(bz - az, bx - ax) });
+        const m = Math.round((len / n) / 0.13);
+        for (let j = 1; j < m; j++) picks.push([p0[0] + (p1[0] - p0[0]) * (j / m), p0[1] + (p1[1] - p0[1]) * (j / m)]);
+      }
     }
-    pts.push(new THREE.Vector2(0.11, 3.0), new THREE.Vector2(0.22, 3.1), new THREE.Vector2(0.001, 3.12));
-    return new THREE.LatheGeometry(pts, 24);
-  }, []);
+    posts.push(pts[pts.length - 1]);
+    return { posts, bars, picks };
+  }, [pts, gap]);
+  useEffect(() => {
+    const o = new THREE.Object3D();
+    picks.forEach(([x, z], i) => {
+      o.position.set(x, 0.32, z);
+      o.updateMatrix();
+      pickets.current!.setMatrixAt(i, o.matrix);
+    });
+    pickets.current!.instanceMatrix.needsUpdate = true;
+  }, [picks]);
   return (
-    <group position={position}>
-      <mesh geometry={geo} material={M.stone} castShadow />
-      {Array.from({ length: 7 }).map((_, i) => (
-        <group key={i} position-y={0.47 + i * 0.36}>
-          {[0, 1, 2, 3, 4, 5].map((k) => (
-            <mesh key={k} material={M.glow} position={[Math.cos((k / 6) * Math.PI * 2 + i) * 0.21, 0.03, Math.sin((k / 6) * Math.PI * 2 + i) * 0.21]}>
-              <sphereGeometry args={[0.028, 8, 6]} />
-            </mesh>
-          ))}
+    <group>
+      {posts.map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]}>
+          <RoundedBox args={[0.2, 0.6, 0.2]} radius={0.03} smoothness={2} position-y={0.3} material={M.stone} castShadow />
+          <RoundedBox args={[0.26, 0.06, 0.26]} radius={0.02} smoothness={2} position-y={0.62} material={M.stone} />
         </group>
       ))}
-      <mesh material={M.glow} position-y={3.24}>
-        <sphereGeometry args={[0.07, 12, 10]} />
-      </mesh>
+      {bars.map((b, i) =>
+        [0.12, 0.5].map((y) => (
+          <mesh key={`${i}-${y}`} material={M.ink} position={[b.c[0], y, b.c[1]]} rotation-y={b.rot}>
+            <boxGeometry args={[b.len, 0.03, 0.03]} />
+          </mesh>
+        )),
+      )}
+      <instancedMesh ref={pickets} args={[undefined, M.ink, picks.length]}>
+        <cylinderGeometry args={[0.012, 0.012, 0.52, 5]} />
+      </instancedMesh>
     </group>
   );
 }
 
-/* Brampton Triveni Mandir, after the real building: a white crenellated block with
-   three shikharas, a lower wing with two small ones, murals on its walls, a garden front. */
+/* Brampton Triveni Mandir, after the real building (public/img/approach/aerial.webp):
+   a plain white block topped with small saw-tooth crenellations, three shikharas built from
+   clusters of smaller spires with gold kalash tips, arched murals of Ganesh Ji, Lakshmi Mata
+   and Hanuman Ji, a lower wing with two small spires, and a black iron fence with stone posts. */
 export function TriveniMandir(props: ThreeElements["group"]) {
   return (
     <group {...props}>
       <group scale={1.55}>
-        {/* plinth, steps and the garden wall */}
-        <RoundedBox args={[8.4, 0.22, 5.8]} radius={0.06} smoothness={3} position={[-0.4, 0.05, 0.2]} material={M.stone} receiveShadow />
-        {[0, 1, 2].map((i) => (
-          <RoundedBox key={i} args={[2.4 - i * 0.24, 0.1, 0.36]} radius={0.03} smoothness={2} material={M.stone} position={[0.3, 0.12 + i * 0.09, 2.95 - i * 0.24]} receiveShadow castShadow />
-        ))}
-        {[-1, 1].map((d) => (
-          <RoundedBox key={d} args={[0.16, 0.42, 0.9]} radius={0.04} smoothness={2} material={M.terra} position={[0.3 + d * 1.28, 0.36, 2.75]} castShadow />
-        ))}
+        {/* plinth */}
+        <RoundedBox args={[7.3, 0.16, 4.2]} radius={0.04} smoothness={2} position={[-0.75, 0.08, 0]} material={M.stone} receiveShadow />
 
         {/* main block */}
-        <RoundedBox args={[5, 2.2, 3.6]} radius={0.05} smoothness={3} position-y={1.26} material={M.ivory} castShadow receiveShadow />
-        <Band w={5} d={3.6} y={0.24} t={0.1} out={0.06} mat={M.terra} />
-        <Band w={5} d={3.6} y={2.0} t={0.05} out={0.04} mat={M.gold} />
-        <Band w={5} d={3.6} y={2.38} t={0.1} out={0.08} />
-        <Crenellation w={5.16} d={3.76} y={2.5} />
-        {/* pilasters on the corners and between bays */}
-        {[-2.5, -0.9, 1.5, 2.5].map((x) => (
-          <RoundedBox key={x} args={[0.16, 2.1, 0.06]} radius={0.025} smoothness={2} position={[x, 1.26, 1.82]} material={M.stone} />
-        ))}
+        <RoundedBox args={[5, 2.2, 3.6]} radius={0.03} smoothness={3} position-y={1.26} material={M.ivory} castShadow receiveShadow />
+        <Band w={5} d={3.6} y={0.24} t={0.06} out={0.03} />
+        <Band w={5} d={3.6} y={2.26} t={0.06} out={0.04} />
+        <Crenellation w={5.06} d={3.66} y={2.42} />
 
-        <Mural src="/img/approach/mural-lakshmi.webp" w={0.95} h={1.1} position={[0.3, 1.5, 1.83]} />
-        <Mural src="/img/approach/mural-ganesh.webp" w={0.42} h={0.78} position={[-1.55, 1.5, 1.83]} />
-        <Mural src="/img/approach/mural-sign.webp" w={0.9} h={0.24} position={[0.3, 0.72, 1.83]} />
-        <Mural src="/img/approach/mural-hanuman.webp" w={0.3} h={0.86} position={[2.53, 1.5, 0.6]} rotation={[0, Math.PI / 2, 0]} />
-        {/* side windows */}
-        {[-0.7, -1.5].map((z) => (
-          <Window key={z} position={[2.52, 0.95, z]} rotation={[0, Math.PI / 2, 0]} />
-        ))}
+        {/* murals, as on the building */}
+        <Mural src="/img/approach/mural-lakshmi.webp" w={1.02} h={1.19} position={[0.45, 1.5, 1.81]} arch />
+        <Mural src="/img/approach/mural-sign.webp" w={0.92} h={0.24} position={[0.45, 0.66, 1.81]} />
+        <Mural src="/img/approach/mural-ganesh.webp" w={0.5} h={0.9} position={[-1.3, 1.58, 1.81]} arch />
+        <Mural src="/img/approach/mural-hanuman.webp" w={0.32} h={1.0} position={[2.51, 1.58, 1.0]} rotation={[0, Math.PI / 2, 0]} arch />
+        {/* the back wall has tall windows */}
         {[-1.6, -0.6, 0.6, 1.6].map((x) => (
-          <Window key={x} position={[x, 0.95, -1.82]} rotation={[0, Math.PI, 0]} />
+          <Window key={x} position={[x, 0.95, -1.81]} rotation={[0, Math.PI, 0]} />
         ))}
-        {/* entrance with a carved torana arch */}
-        <group position={[-2.1, 0, 1.83]}>
-          <Window position={[0, 0.26, 0.005]} w={0.42} h={0.62} />
-          <RoundedBox args={[0.7, 0.07, 0.14]} radius={0.03} smoothness={2} position={[0, 1.06, 0.04]} material={M.gold} />
-        </group>
 
-        <Shikhara h={2.7} r={0.78} position={[0.3, 2.44, -0.1]} cluster={4} />
-        <Shikhara h={1.9} r={0.56} position={[-1.45, 2.44, -0.1]} cluster={4} />
-        <Shikhara h={1.9} r={0.56} position={[2.0, 2.44, -0.1]} cluster={4} />
-        <Flag position={[0.3, 5.75, -0.1]} />
-        <Flag position={[-1.45, 4.85, -0.1]} />
-        <Flag position={[2.0, 4.85, -0.1]} />
+        {/* shikharas on square podiums, set back on the roof */}
+        {(
+          [
+            [0.45, -0.45, 2.55, 0.74, 6, 0.95],
+            [-1.15, -0.45, 1.95, 0.56, 4, 0.75],
+            [1.95, -0.85, 1.95, 0.56, 4, 0.75],
+          ] as const
+        ).map(([x, z, h, r, c, pod]) => (
+          <group key={x} position={[x, 2.36, z]}>
+            <RoundedBox args={[pod * 1.9, 0.22, pod * 1.9]} radius={0.03} smoothness={2} position-y={0.11} material={M.ivory} castShadow />
+            <Shikhara h={h} r={r} position={[0, 0.22, 0]} cluster={c} />
+            <Flag position={[0.12, h + 0.22 + r * 0.95, 0]} />
+          </group>
+        ))}
 
-        {/* lower wing */}
+        {/* lower wing at the front left, with small arched windows and a wooden door */}
         <group position={[-3.3, 0, 0.3]}>
-          <RoundedBox args={[1.6, 1.6, 3]} radius={0.04} smoothness={3} position-y={0.96} material={M.ivory} castShadow receiveShadow />
-          <Band w={1.6} d={3} y={0.24} t={0.1} out={0.05} mat={M.terra} />
-          <Band w={1.6} d={3} y={1.76} t={0.08} out={0.06} />
-          <Crenellation w={1.72} d={3.12} y={1.86} />
-          {[0.6, -0.4].map((z) => (
-            <Window key={z} position={[-0.81, 0.62, z]} rotation={[0, -Math.PI / 2, 0]} w={0.26} h={0.55} />
+          <RoundedBox args={[1.6, 1.75, 3.0]} radius={0.03} smoothness={3} position-y={1.0} material={M.ivory} castShadow receiveShadow />
+          <Band w={1.6} d={3} y={1.82} t={0.05} out={0.03} />
+          <Crenellation w={1.66} d={3.06} y={1.96} />
+          {[0.5, -0.5].map((z) => (
+            <Window key={z} position={[-0.81, 1.15, z]} rotation={[0, -Math.PI / 2, 0]} w={0.2} h={0.32} />
           ))}
-          <Shikhara h={0.95} r={0.3} position={[0.25, 1.8, 1.0]} />
-          <Shikhara h={0.95} r={0.3} position={[-0.35, 1.8, 1.0]} />
+          <Window position={[0.3, 1.15, 1.51]} w={0.2} h={0.32} />
+          <Window position={[0.3, 0.48, 1.51]} w={0.2} h={0.32} />
+          <RoundedBox args={[0.34, 0.72, 0.04]} radius={0.015} smoothness={1} position={[-0.35, 0.52, 1.52]} material={M.wood} />
+          <Shikhara h={0.9} r={0.28} position={[0.2, 1.88, -0.6]} cluster={4} />
+          <Shikhara h={0.8} r={0.24} position={[-0.4, 1.88, -0.6]} cluster={4} />
         </group>
 
-        <Deepastambha position={[-1.25, 0.16, 3.0]} />
-        <Deepastambha position={[1.85, 0.16, 3.0]} />
+        <Fence
+          pts={[
+            [-4.7, -2.7],
+            [-4.7, 3.3],
+            [3.6, 3.3],
+            [3.6, -2.7],
+          ]}
+          gap={[-0.6, 1.5]}
+        />
+        {/* garden beds along the front wall */}
+        {[-1.9, 1.7].map((x) => (
+          <RoundedBox key={x} args={[1.9, 0.26, 0.5]} radius={0.12} smoothness={3} position={[x, 0.24, 2.25]} castShadow>
+            <meshStandardMaterial color="#4f7d2a" roughness={0.9} />
+          </RoundedBox>
+        ))}
       </group>
     </group>
   );
@@ -320,32 +356,95 @@ function JhandiFlag({ color, y }: { color: string; y: number }) {
 
 /* ---------- Bhagwan Shiva ---------- */
 
-function useTigerSkin() {
+// The murti body is sculpted offline from the photos of the finished murti and saved as
+// public/models/shiva.glb (see scripts/modelgen). Fine markings are drawn here in shaders.
+const MURTI = "/models/shiva.glb";
+useGLTF.preload(MURTI);
+
+const markings = {
+  skin: /* glsl */ `
+    vec3 q = vStatue;
+    float aa = 0.012;
+    float face = step(0.45, q.z) * step(abs(q.x), 0.5) * step(10.2, q.y) * step(q.y, 11.35);
+    float tri = 0.0;
+    for (int i = 0; i < 3; i++) {
+      float y0 = 11.02 + float(i) * 0.08;
+      tri = max(tri, (1.0 - smoothstep(0.016, 0.016 + aa, abs(q.y - y0))) * (1.0 - smoothstep(0.34, 0.36, abs(q.x))));
+    }
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93), tri * face);
+    float dotR = 1.0 - smoothstep(0.035, 0.035 + aa, length(vec2(q.x, q.y - 11.1)));
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.75, 0.02, 0.02), dotR * face);
+    float lash = 0.0;
+    for (int s = -1; s <= 1; s += 2) {
+      float dx = q.x - float(s) * 0.24;
+      float arc = 10.815 - 0.25 * dx * dx;
+      lash = max(lash, (1.0 - smoothstep(0.012, 0.012 + aa, abs(q.y - arc))) * (1.0 - smoothstep(0.12, 0.13, abs(dx))));
+      float brow = 10.94 + 0.12 * (0.15 - abs(dx));
+      lash = max(lash, (1.0 - smoothstep(0.014, 0.014 + aa, abs(q.y - brow))) * (1.0 - smoothstep(0.13, 0.15, abs(dx))) * 0.85);
+    }
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.01, 0.01, 0.02), lash * face);
+    float lip = (1.0 - smoothstep(0.03, 0.03 + aa, abs(q.y - 10.4))) * (1.0 - smoothstep(0.11, 0.13, abs(q.x))) * step(0.68, q.z);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.7, 0.05, 0.04), lip);
+  `,
+  robe: /* glsl */ `
+    vec3 q = vStatue;
+    float ang = atan(q.x, q.z);
+    vec2 g = vec2(ang * 1.3, q.y);
+    float G = 0.52;
+    vec2 cell = floor(g / G);
+    float spot = 0.0;
+    for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+      vec2 c = cell + vec2(float(i), float(j));
+      vec2 jit = fract(sin(vec2(dot(c, vec2(78.233, 12.9898)), dot(c, vec2(11.135, 39.346)))) * vec2(43758.5453, 24634.6345)) * 0.26;
+      vec2 ctr = c * G + 0.13 + jit;
+      vec2 d = (g - ctr) * vec2(1.2, 1.0);
+      float r = 0.1 + 0.03 * fract(jit.x * 7.0);
+      float l = length(d);
+      // rosettes: a dark ring with a slightly lighter centre
+      spot = max(spot, (1.0 - smoothstep(r - 0.015, r, l)) * (0.75 + 0.25 * smoothstep(0.0, r * 0.6, l)));
+    }
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03, 0.015, 0.008), spot);
+    float strap = (1.0 - smoothstep(0.06, 0.075, abs(q.y - (5.6 + 0.367 * q.x)))) * step(q.y, 6.6) * step(2.4, q.y);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.1, 0.045, 0.025), strap);
+  `,
+};
+
+function withMarkings(mat: THREE.MeshStandardMaterial, kind: keyof typeof markings, local: THREE.Matrix4) {
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uLocal = { value: local };
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nuniform mat4 uLocal;\nvarying vec3 vStatue;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvStatue = (uLocal * vec4(transformed, 1.0)).xyz;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vStatue;")
+      .replace("#include <color_fragment>", "#include <color_fragment>\n" + markings[kind]);
+  };
+  mat.customProgramCacheKey = () => `murti-${kind}`;
+  return mat;
+}
+
+function useDamaruTexture() {
   return useMemo(() => {
     const c = document.createElement("canvas");
     c.width = 512;
-    c.height = 256;
+    c.height = 128;
     const g = c.getContext("2d")!;
-    g.fillStyle = "#e08a2c";
-    g.fillRect(0, 0, 512, 256);
-    // pale belly fur along the hem
-    const grad = g.createLinearGradient(0, 200, 0, 256);
-    grad.addColorStop(0, "rgba(255,240,210,0)");
-    grad.addColorStop(1, "rgba(255,240,210,0.8)");
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 512, 256);
-    g.fillStyle = "#2a1a12";
-    let seed = 7;
-    const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let i = 0; i < 26; i++) {
-      const x = (i / 26) * 512 + r() * 10;
-      const y0 = r() * 60;
+    g.fillStyle = "#b5705a";
+    g.fillRect(0, 0, 512, 128);
+    g.strokeStyle = "#6b3527";
+    g.lineWidth = 7;
+    for (let i = 0; i < 8; i++) {
+      const x = i * 64;
       g.beginPath();
-      g.moveTo(x, y0);
-      g.bezierCurveTo(x + 14, y0 + 50, x - 12, y0 + 110, x + 6, y0 + 150 + r() * 60);
-      g.bezierCurveTo(x + 2, y0 + 110, x + 22, y0 + 50, x + 9, y0);
-      g.fill();
+      g.moveTo(x, 0);
+      g.lineTo(x + 64, 128);
+      g.moveTo(x + 64, 0);
+      g.lineTo(x, 128);
+      g.stroke();
     }
+    g.fillStyle = "#6b3527";
+    g.fillRect(0, 0, 512, 10);
+    g.fillRect(0, 118, 512, 10);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = THREE.RepeatWrapping;
@@ -354,295 +453,117 @@ function useTigerSkin() {
   }, []);
 }
 
-/** Lathe a profile, then squash it front-to-back so it reads as a body rather than a vase. */
-function bodyGeo(profile: [number, number][], depth = 0.72, segs = 40) {
-  const g = new THREE.LatheGeometry(
-    profile.map(([r, y]) => new THREE.Vector2(r, y)),
-    segs,
-  );
-  g.scale(1, 1, depth);
-  g.computeVertexNormals();
-  return g;
-}
-
-function limb(len: number, r0: number, r1: number) {
-  // a tapered capsule along -Y, pivoting at the top
-  const pts: THREE.Vector2[] = [];
-  const n = 18;
-  for (let i = 0; i <= n; i++) {
-    const t = i / n;
-    const r = r0 + (r1 - r0) * t;
-    const cap = Math.sin(Math.min(1, Math.min(t, 1 - t) * 6) * (Math.PI / 2));
-    pts.push(new THREE.Vector2(Math.max(0.001, r * (0.55 + 0.45 * cap) * (1 + 0.08 * Math.sin(t * Math.PI))), -t * len));
-  }
-  return new THREE.LatheGeometry(pts, 24);
-}
-
-/* The 50 ft Bhagwan Shiva murti, as in the photos: blue form, tiger-skin robe,
-   right hand raised in blessing, left hand on the trishul with its damaru,
-   a serpent round his neck, rudraksha, the crescent moon in his jata. */
-export function ShivaMurti(props: ThreeElements["group"]) {
-  const blue = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#3d78cf", roughness: 0.38, metalness: 0.05, clearcoat: 0.5, clearcoatRoughness: 0.35 }), []);
-  const tiger = useTigerSkin();
-  const robe = useMemo(() => new THREE.MeshStandardMaterial({ map: tiger, roughness: 0.75 }), [tiger]);
-  const hair = useMemo(() => new THREE.MeshStandardMaterial({ color: "#26222e", roughness: 0.75 }), []);
-  const snake = useMemo(() => new THREE.MeshStandardMaterial({ color: "#3f6b34", roughness: 0.45, metalness: 0.1 }), []);
-  const bead = useMemo(() => new THREE.MeshStandardMaterial({ color: "#6b3a22", roughness: 0.6 }), []);
-  const white = useMemo(() => new THREE.MeshStandardMaterial({ color: "#fbf7ec", roughness: 0.5 }), []);
-  const petal = useMemo(() => new THREE.MeshStandardMaterial({ color: "#f7c6cf", roughness: 0.5, emissive: "#e8899b", emissiveIntensity: 0.12 }), []);
-  const halo = useRef<THREE.Mesh>(null);
-  useFrame((s) => {
-    if (halo.current) (halo.current.material as THREE.MeshBasicMaterial).opacity = 0.45 + Math.sin(s.clock.elapsedTime * 1.4) * 0.12;
-  });
-
+/** The trishul as in the photos: a leaf-shaped centre blade, two crescent prongs and a damaru tied below. */
+function Trishul({ position }: { position: [number, number, number] }) {
+  const damaruTex = useDamaruTexture();
   const geos = useMemo(() => {
-    const pedestal = new THREE.LatheGeometry(
-      [
-        [0.001, 0], [3.4, 0], [3.4, 0.3], [3.15, 0.38], [3.15, 1.1], [3.35, 1.2], [3.35, 1.36], [2.6, 1.42], [2.5, 1.9], [2.65, 2.0], [0.001, 2.0],
-      ].map(([x, y]) => new THREE.Vector2(x, y)),
-      8,
+    const blade = new THREE.Shape();
+    blade.moveTo(0, 0);
+    blade.bezierCurveTo(0.3, 0.35, 0.28, 0.95, 0, 1.55);
+    blade.bezierCurveTo(-0.28, 0.95, -0.3, 0.35, 0, 0);
+    const crescent = new THREE.Shape();
+    // the right-hand prong; the left is its mirror
+    crescent.moveTo(0.1, 0.05);
+    crescent.bezierCurveTo(0.75, 0.1, 0.95, 0.65, 0.72, 1.35);
+    crescent.bezierCurveTo(0.68, 0.85, 0.55, 0.38, 0.12, 0.28);
+    crescent.closePath();
+    const ext = { depth: 0.07, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.035, bevelSegments: 3, curveSegments: 24 };
+    const orn = new THREE.LatheGeometry(
+      [[0.001, 0], [0.13, 0], [0.2, 0.1], [0.12, 0.22], [0.2, 0.32], [0.08, 0.45], [0.001, 0.46]].map(([x, y]) => new THREE.Vector2(x, y)),
+      24,
     );
-    const torso = bodyGeo(
-      [
-        [0.001, 0], [1.05, 0], [1.08, 0.4], [1.0, 0.9], [1.05, 1.4], [1.28, 2.0], [1.42, 2.5], [1.45, 2.8], [1.25, 3.15], [0.75, 3.35], [0.42, 3.45], [0.001, 3.46],
-      ],
-      0.68,
-    );
-    const skirt = bodyGeo(
-      [
-        [0.001, 0], [1.5, 0], [1.46, 0.5], [1.32, 1.6], [1.18, 2.6], [1.1, 3.3], [1.12, 3.5], [0.001, 3.5],
-      ],
-      0.78,
-    );
-    const head = new THREE.SphereGeometry(0.72, 40, 32);
-    {
-      // gentle jaw and brow so the head is not a ball
-      const p = head.attributes.position as THREE.BufferAttribute;
-      for (let i = 0; i < p.count; i++) {
-        const y = p.getY(i);
-        const z = p.getZ(i);
-        const jaw = y < 0 ? 1 - Math.pow(-y / 0.72, 2) * 0.28 : 1;
-        p.setX(i, p.getX(i) * jaw * 0.9);
-        p.setZ(i, z * (z > 0 ? 1.02 : 0.95) * jaw);
-        p.setY(i, y * 1.16);
-      }
-      head.computeVertexNormals();
-    }
-    const bun = new THREE.LatheGeometry(
-      [[0.001, 0], [0.62, 0], [0.7, 0.2], [0.56, 0.55], [0.42, 0.8], [0.48, 1.0], [0.3, 1.25], [0.12, 1.4], [0.001, 1.42]].map(([x, y]) => new THREE.Vector2(x, y)),
-      32,
-    );
-    // serpent: coils once round the neck, then rises over the right shoulder with its hood
-    const snakeCurve = new THREE.CatmullRomCurve3(
-      [
-        [-0.3, 0.1, -0.55], [-0.75, 0.0, 0.0], [-0.55, -0.1, 0.55], [0.0, -0.2, 0.72], [0.55, -0.1, 0.55], [0.8, 0.05, 0.1], [0.95, 0.35, 0.25], [0.95, 0.75, 0.45],
-      ].map(([x, y, z]) => new THREE.Vector3(x, y, z)),
-    );
-    const snakeG = new THREE.TubeGeometry(snakeCurve, 80, 0.11, 12, false);
-    const mala = new THREE.CatmullRomCurve3(
-      Array.from({ length: 24 }, (_, i) => {
-        const a = (i / 24) * Math.PI * 2;
-        return new THREE.Vector3(Math.sin(a) * 0.95, -Math.cos(a) * 0.55 - 0.55 - Math.max(0, Math.cos(a)) * 0.9, Math.cos(a) * 0.45 + 0.3);
-      }),
-      true,
-    );
-    // trishul head: a single bevelled shape with three flame-like prongs
-    const t = new THREE.Shape();
-    t.moveTo(-0.12, 0);
-    t.lineTo(-0.12, 0.35);
-    t.bezierCurveTo(-0.55, 0.38, -0.85, 0.7, -0.78, 1.5);
-    t.bezierCurveTo(-0.62, 1.05, -0.45, 0.78, -0.16, 0.72);
-    t.lineTo(-0.1, 1.6);
-    t.lineTo(0, 2.05);
-    t.lineTo(0.1, 1.6);
-    t.lineTo(0.16, 0.72);
-    t.bezierCurveTo(0.45, 0.78, 0.62, 1.05, 0.78, 1.5);
-    t.bezierCurveTo(0.85, 0.7, 0.55, 0.38, 0.12, 0.35);
-    t.lineTo(0.12, 0);
-    t.closePath();
-    const trishul = new THREE.ExtrudeGeometry(t, { depth: 0.08, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 3, curveSegments: 20 });
-    trishul.translate(0, 0, -0.04);
     const damaru = new THREE.LatheGeometry(
-      [[0.001, -0.5], [0.38, -0.5], [0.36, -0.42], [0.12, -0.04], [0.12, 0.04], [0.36, 0.42], [0.38, 0.5], [0.001, 0.5]].map(([x, y]) => new THREE.Vector2(x, y)),
-      32,
+      [[0.001, -0.42], [0.36, -0.42], [0.34, -0.36], [0.12, -0.03], [0.12, 0.03], [0.34, 0.36], [0.36, 0.42], [0.001, 0.42]].map(([x, y]) => new THREE.Vector2(x, y)),
+      40,
     );
-    // a lotus petal: a pointed teardrop, flattened
-    const petal = new THREE.LatheGeometry(
-      [[0.001, 0], [0.22, 0.12], [0.3, 0.35], [0.24, 0.62], [0.1, 0.85], [0.001, 0.95]].map(([x, y]) => new THREE.Vector2(x, y)),
-      20,
-    );
-    petal.scale(1.3, 1, 0.32);
-    const palm = new THREE.SphereGeometry(0.3, 24, 16);
-    palm.scale(1, 1.25, 0.42);
-    return { petal, pedestal, torso, skirt, head, bun, snakeG, mala, trishul, damaru, palm, upper: limb(1.7, 0.36, 0.3), fore: limb(1.6, 0.3, 0.22), leg: limb(1.5, 0.38, 0.3) };
+    return { blade: new THREE.ExtrudeGeometry(blade, ext).translate(0, 0, -0.035), crescent: new THREE.ExtrudeGeometry(crescent, ext).translate(0, 0, -0.035), orn, damaru };
   }, []);
+  return (
+    <group position={position}>
+      <mesh material={M.gold} position-y={6.2} castShadow>
+        <cylinderGeometry args={[0.1, 0.12, 12.4, 20]} />
+      </mesh>
+      <group position-y={12.35}>
+        <mesh geometry={geos.orn} material={M.gold} castShadow />
+        <group position-y={0.42}>
+          <mesh geometry={geos.blade} material={M.gold} castShadow />
+          <mesh geometry={geos.crescent} material={M.gold} castShadow />
+          <mesh geometry={geos.crescent} material={M.gold} scale-x={-1} castShadow />
+        </group>
+        {/* damaru tied crosswise under the prongs */}
+        <mesh geometry={geos.damaru} position-y={-0.15} rotation-z={Math.PI / 2} scale={[1.05, 0.75, 1.05]} castShadow>
+          <meshStandardMaterial map={damaruTex} roughness={0.55} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
 
-  const beads = useMemo(() => geos.mala.getSpacedPoints(54), [geos.mala]);
+/* The 50 ft Bhagwan Shiva murti, sculpted from the photos of the finished murti at
+   Badrinaath Ashram: blue form, tiger-skin robe and pink sash, right hand raised in
+   blessing, left hand on the trishul, the serpent and rudraksha, Ganga Ji in the jata. */
+export function ShivaMurti(props: ThreeElements["group"]) {
+  const { scene } = useGLTF(MURTI);
+  const model = useMemo(() => {
+    const root = scene.clone(true);
+    root.updateMatrixWorld(true);
+    root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      const local = m.matrix.clone();
+      const base = { vertexColors: true } as const;
+      let mat: THREE.MeshStandardMaterial;
+      switch (m.name) {
+        case "skin":
+          mat = withMarkings(new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.25 }), "skin", local);
+          break;
+        case "robe":
+          mat = withMarkings(new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.42, metalness: 0.15, clearcoat: 0.4 }), "robe", local);
+          break;
+        case "gold":
+          mat = new THREE.MeshStandardMaterial({ ...base, metalness: 0.9, roughness: 0.25 });
+          break;
+        case "dark":
+          mat = new THREE.MeshStandardMaterial({ ...base, roughness: 0.38, metalness: 0.1 });
+          break;
+        default:
+          mat = new THREE.MeshPhysicalMaterial({ ...base, roughness: 0.35, clearcoat: 0.4 });
+      }
+      m.material = mat;
+      m.castShadow = true;
+      m.receiveShadow = true;
+    });
+    return root;
+  }, [scene]);
 
   return (
     <group {...props}>
-      <mesh geometry={geos.pedestal} material={M.terra} castShadow receiveShadow />
-      <mesh material={M.gold} position-y={1.28}>
-        <cylinderGeometry args={[3.38, 3.38, 0.06, 8]} />
+      {/* pedestal: white, with a gold-patterned parapet as at the ashram */}
+      <mesh castShadow receiveShadow material={M.ivory}>
+        <cylinderGeometry args={[3.3, 3.45, 1.4, 8]} />
       </mesh>
-      {/* lotus petals round the top of the pedestal */}
-      {Array.from({ length: 20 }).map((_, i) => {
-        const a = (i / 20) * Math.PI * 2;
-        return (
-          <group key={i} position={[Math.cos(a) * 2.25, 1.95, Math.sin(a) * 2.25]} rotation={[0, -a - Math.PI / 2, 0]}>
-            <mesh geometry={geos.petal} material={petal} rotation-x={0.55} castShadow />
-          </group>
-        );
-      })}
-
+      <mesh material={M.gold} position-y={0.62}>
+        <cylinderGeometry args={[3.32, 3.32, 0.12, 8]} />
+      </mesh>
+      <mesh castShadow receiveShadow material={M.ivory} position-y={1.55}>
+        <cylinderGeometry args={[2.55, 2.75, 0.9, 8]} />
+      </mesh>
+      <mesh material={M.gold} position-y={1.85}>
+        <cylinderGeometry args={[2.57, 2.57, 0.1, 8]} />
+      </mesh>
+      <group position-y={0.7} rotation-y={Math.PI / 8} position-z={0}>
+        {Array.from({ length: 8 }).map((_, i) => {
+          const a = (i / 8) * Math.PI * 2;
+          return (
+            <mesh key={i} material={M.ivory} position={[Math.cos(a) * 3.25, 0.4, Math.sin(a) * 3.25]} rotation-y={-a}>
+              <boxGeometry args={[0.18, 0.8, 0.18]} />
+            </mesh>
+          );
+        })}
+      </group>
       <group position-y={2.0}>
-        {/* feet */}
-        {[-0.48, 0.48].map((x) => (
-          <mesh key={x} material={blue} position={[x, 0.16, 0.3]} scale={[0.34, 0.2, 0.62]} castShadow>
-            <sphereGeometry args={[1, 24, 16]} />
-          </mesh>
-        ))}
-        {[-0.45, 0.45].map((x) => (
-          <mesh key={x} geometry={geos.leg} material={blue} position={[x, 1.75, 0]} castShadow />
-        ))}
-        {/* tiger-skin dhoti, with a gold sash at the waist */}
-        <mesh geometry={geos.skirt} material={robe} position-y={1.4} castShadow receiveShadow />
-        <mesh material={M.gold} position-y={4.88} rotation-x={Math.PI / 2} scale={[1, 0.8, 1]}>
-          <torusGeometry args={[1.12, 0.09, 12, 48]} />
-        </mesh>
-        {/* torso */}
-        <mesh geometry={geos.torso} material={blue} position-y={4.85} castShadow receiveShadow />
-        {/* rudraksha mala */}
-        <group position={[0, 8.0, 0]}>
-          {beads.map((p, i) => (
-            <mesh key={i} material={bead} position={p}>
-              <sphereGeometry args={[0.075, 10, 8]} />
-            </mesh>
-          ))}
-        </group>
-        {/* neck, serpent */}
-        <mesh material={blue} position={[0, 8.45, 0]}>
-          <cylinderGeometry args={[0.38, 0.46, 0.55, 24]} />
-        </mesh>
-        <group position={[0, 8.35, 0]}>
-          <mesh geometry={geos.snakeG} material={snake} castShadow />
-          <mesh material={snake} position={[0.95, 0.95, 0.5]} rotation={[0.3, 0, 0]} scale={[0.34, 0.4, 0.12]}>
-            <sphereGeometry args={[1, 20, 14]} />
-          </mesh>
-        </group>
-        {/* head */}
-        <group position={[0, 9.45, 0.05]}>
-          <mesh geometry={geos.head} material={blue} castShadow />
-          {/* closed, meditative eyes and the tripundra across the brow */}
-          {[-0.24, 0.24].map((x) => (
-            <mesh key={x} material={M.ink} position={[x, 0.08, 0.6]} rotation={[0.1, x * 0.6, Math.PI]}>
-              <torusGeometry args={[0.1, 0.02, 6, 16, Math.PI]} />
-            </mesh>
-          ))}
-          {[0.3, 0.38, 0.46].map((y) => (
-            <mesh key={y} material={white} position={[0, y, 0.6 - (y - 0.3) * 0.25]} rotation-x={-0.25}>
-              <boxGeometry args={[0.5, 0.025, 0.02]} />
-            </mesh>
-          ))}
-          <mesh material={M.red} position={[0, 0.38, 0.6]}>
-            <sphereGeometry args={[0.045, 12, 10]} />
-          </mesh>
-          <mesh material={blue} position={[0, -0.08, 0.66]} scale={[0.09, 0.16, 0.1]}>
-            <sphereGeometry args={[1, 12, 10]} />
-          </mesh>
-          <mesh material={M.red} position={[0, -0.36, 0.58]} rotation-z={Math.PI}>
-            <torusGeometry args={[0.1, 0.025, 6, 16, Math.PI]} />
-          </mesh>
-          {/* ears with gold kundals */}
-          {[-1, 1].map((d) => (
-            <group key={d} position={[d * 0.66, 0, 0]}>
-              <mesh material={blue} scale={[0.08, 0.2, 0.13]}>
-                <sphereGeometry args={[1, 12, 10]} />
-              </mesh>
-              <mesh material={M.gold} position-y={-0.3} rotation-y={Math.PI / 2}>
-                <torusGeometry args={[0.1, 0.03, 8, 20]} />
-              </mesh>
-            </group>
-          ))}
-          {/* jata: coiled hair and a tall bun, with the crescent moon */}
-          <mesh material={hair} position={[0, 0.25, -0.08]} scale={[0.98, 0.9, 1]}>
-            <sphereGeometry args={[0.72, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          </mesh>
-          <mesh geometry={geos.bun} material={hair} position-y={0.7} castShadow />
-          {[0.95, 1.25].map((y, i) => (
-            <mesh key={y} material={M.gold} position-y={y} rotation-x={Math.PI / 2}>
-              <torusGeometry args={[i ? 0.38 : 0.55, 0.035, 8, 32]} />
-            </mesh>
-          ))}
-          <mesh material={white} position={[0.32, 1.25, 0.32]} rotation={[0, -0.6, 0.7]}>
-            <torusGeometry args={[0.2, 0.05, 10, 24, Math.PI * 1.1]} />
-          </mesh>
-          {/* hair falling onto the shoulders */}
-          {[-1, 1].map((d) => (
-            <mesh key={d} material={hair} position={[d * 0.62, -0.75, -0.35]} rotation-z={d * 0.15} scale={[0.25, 0.75, 0.25]}>
-              <sphereGeometry args={[1, 16, 12]} />
-            </mesh>
-          ))}
-        </group>
-        {/* aura behind the head */}
-        <mesh ref={halo} position={[0, 9.75, -0.95]}>
-          <ringGeometry args={[1.25, 1.95, 64]} />
-          <meshBasicMaterial color={new THREE.Color("#ffd877").multiplyScalar(1.6)} transparent opacity={0.5} toneMapped={false} side={THREE.DoubleSide} />
-        </mesh>
-
-        {/* shoulders */}
-        {[-1, 1].map((d) => (
-          <mesh key={d} material={blue} position={[d * 1.3, 7.9, 0]} scale={[0.5, 0.46, 0.44]} castShadow>
-            <sphereGeometry args={[1, 24, 18]} />
-          </mesh>
-        ))}
-        {/* right arm: upper arm down at the side, forearm raised, palm facing out in blessing (abhaya mudra) */}
-        <group position={[1.42, 7.85, 0]} rotation-z={0.32}>
-          <mesh geometry={geos.upper} material={blue} castShadow />
-          <group position-y={-1.6} rotation={[-2.55, 0, 0.35]}>
-            <mesh geometry={geos.fore} material={blue} castShadow />
-            <mesh material={M.gold} position-y={-1.3} rotation-x={Math.PI / 2}>
-              <torusGeometry args={[0.24, 0.05, 8, 24]} />
-            </mesh>
-            <mesh geometry={geos.palm} material={blue} position={[0, -1.82, 0]} rotation-x={0.35} castShadow />
-          </group>
-        </group>
-        {/* left arm down, holding the trishul */}
-        <group position={[-1.42, 7.85, 0]} rotation-z={-0.3}>
-          <mesh geometry={geos.upper} material={blue} castShadow />
-          <group position-y={-1.6} rotation={[-0.75, 0, -0.1]}>
-            <mesh geometry={geos.fore} material={blue} castShadow />
-            <mesh material={M.gold} position-y={-1.3} rotation-x={Math.PI / 2}>
-              <torusGeometry args={[0.24, 0.05, 8, 24]} />
-            </mesh>
-            <mesh material={blue} position-y={-1.75} scale={[0.26, 0.3, 0.26]}>
-              <sphereGeometry args={[1, 20, 14]} />
-            </mesh>
-          </group>
-        </group>
-        {/* trishul with damaru */}
-        <group position={[-2.35, 0, 1.0]}>
-          <mesh material={M.gold} position-y={6.2} castShadow>
-            <cylinderGeometry args={[0.09, 0.11, 12.4, 16]} />
-          </mesh>
-          {[2, 6.4].map((y) => (
-            <mesh key={y} material={M.gold} position-y={y}>
-              <sphereGeometry args={[0.16, 16, 12]} />
-            </mesh>
-          ))}
-          <mesh geometry={geos.trishul} material={M.gold} position-y={12.3} castShadow />
-          <group position-y={11.6}>
-            <mesh geometry={geos.damaru} material={M.terraDeep} rotation-z={Math.PI / 2} scale={0.75} />
-            <mesh material={M.red} position={[0.15, -0.25, 0.1]} rotation-z={0.3}>
-              <planeGeometry args={[0.18, 0.6]} />
-            </mesh>
-            {[-1, 1].map((d) => (
-              <mesh key={d} material={M.gold} position={[d * 0.38, 0, 0]} rotation-y={Math.PI / 2}>
-                <torusGeometry args={[0.28, 0.025, 8, 24]} />
-              </mesh>
-            ))}
-          </group>
-        </group>
+        <primitive object={model} />
+        <Trishul position={[2.95, 0, 0.98]} />
       </group>
     </group>
   );

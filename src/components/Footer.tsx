@@ -71,7 +71,7 @@ export default function Footer() {
             ))}
             <li><Link href="/halls" className="hover:text-gold">Hall rentals</Link></li>
             <li><Link href="/gallery" className="hover:text-gold">Gallery</Link></li>
-            <li><Link href="/world" className="hover:text-gold">Sangam world</Link></li>
+            <li><Link href="/world" className="hover:text-gold">3D world</Link></li>
             <li className="ml-auto text-ivory/50">© {2026} Brampton Triveni Mandir</li>
           </ul>
         </nav>

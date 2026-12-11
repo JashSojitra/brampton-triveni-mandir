@@ -62,8 +62,8 @@ export default function StoryTeaser() {
           </div>
           <dl className="grid grid-cols-3 gap-3 md:col-span-6 md:gap-4">
             {settings.stats.map((s) => (
-              <div key={s.label} className="border-t-2 border-terra/30 pt-4">
-                <dd className="font-display text-[clamp(1.15rem,5.2vw,3.6rem)] font-black leading-none tracking-[-0.04em] text-terra-deep">
+              <div key={s.label} className="min-w-0 border-t-2 border-terra/30 pt-4 [container-type:inline-size]">
+                <dd className="font-display whitespace-nowrap text-[min(3.6rem,18cqw)] font-black leading-none tracking-[-0.03em] text-terra-deep [font-variant-numeric:tabular-nums]">
                   <span className="st-num" data-to={s.value}>
                     {s.value.toLocaleString("en-CA")}
                   </span>

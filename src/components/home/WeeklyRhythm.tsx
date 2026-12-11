@@ -74,7 +74,7 @@ export default function WeeklyRhythm() {
           ))}
         </div>
         <p className="mt-8 text-ink/75">
-          Sponsoring a program starts at $101. <Link href="/get-involved#sponsor" className="link-underline font-semibold text-terra-deep">See sponsorship options</Link>
+          You can sponsor any of these programs for your family. <Link href="/get-involved#sponsor" className="link-underline font-semibold text-terra-deep">See sponsorship options</Link>
         </p>
       </div>
     </section>
