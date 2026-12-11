@@ -26,6 +26,10 @@ export default function WorldClient() {
     if (!active && progress >= 100) setLoaded(true);
   }, [active, progress]);
   const ready = loaded && warm;
+  // /world?enter skips the title screen and drops straight in once ready (for direct links)
+  useEffect(() => {
+    if (ready && new URLSearchParams(location.search).has("enter")) worldStore.set({ phase: "play" });
+  }, [ready]);
   const enter = () => worldStore.set({ phase: "dive" });
   const arrived = useCallback(() => worldStore.set({ phase: "play" }), []);
 
