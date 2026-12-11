@@ -2,15 +2,21 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import Image from "next/image";
-import { hotspots } from "@/components/three/hotspots";
+import Link from "next/link";
+import { motion } from "motion/react";
+import Panels from "@/components/world/Panels";
+import { stations } from "@/components/world/data";
+import { worldStore } from "@/components/world/store";
 
-const SangamWorld = dynamic(() => import("@/components/three/SangamWorld"), {
+const World = dynamic(() => import("@/components/world/World"), {
   ssr: false,
   loading: () => (
-    <div className="grid h-full place-items-center">
-      <p className="font-display animate-pulse text-xl text-gold-soft">The rivers are gathering…</p>
+    <div className="grid h-full place-items-center bg-gradient-to-b from-[#9fd0e6] to-[#f6d38a]">
+      <div className="text-center">
+        <Image src="/img/seal-colour.png" alt="" width={84} height={84} className="mx-auto h-20 w-20 animate-[spin_6s_linear_infinite]" />
+        <p className="font-display mt-4 text-xl font-extrabold text-ink">Building the Triveni world…</p>
+      </div>
     </div>
   ),
 });
@@ -18,6 +24,8 @@ const SangamWorld = dynamic(() => import("@/components/three/SangamWorld"), {
 export default function WorldClient() {
   const [lite, setLite] = useState(false);
   const [webgl, setWebgl] = useState(true);
+  const [started, setStarted] = useState(false);
+
   useEffect(() => {
     setLite(window.innerWidth < 768 || (navigator.hardwareConcurrency ?? 8) <= 4);
     try {
@@ -26,39 +34,74 @@ export default function WorldClient() {
     } catch {
       setWebgl(false);
     }
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    lenis?.stop();
+    return () => {
+      lenis?.start();
+      worldStore.set({ open: null, target: null, near: null });
+    };
   }, []);
 
+  if (!webgl)
+    return (
+      <div className="on-night grid min-h-[100svh] place-items-center bg-night px-6 pt-24 text-center text-ivory">
+        <div className="max-w-md">
+          <h1 className="font-display t-2">The Triveni world needs 3D graphics</h1>
+          <p className="mt-3 text-ivory/70">Your browser can&apos;t show it. You can still visit every place directly:</p>
+          <ul className="mt-6 flex flex-wrap justify-center gap-2">
+            {[
+              ["Visit", "/visit"],
+              ["Events", "/events"],
+              ["Our story", "/our-story"],
+            ].map(([l, h]) => (
+              <li key={h}>
+                <Link href={h} className="btn btn-gold">
+                  {l}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+
   return (
-    <div className="on-night relative h-[100svh] overflow-hidden bg-night text-ivory">
+    <div className="relative h-[100svh] overflow-hidden bg-[#9fd0e6] text-ink">
       <div className="absolute inset-0">
-        {webgl ? (
-          <SangamWorld lite={lite} />
-        ) : (
-          <Image src="/img/prayag-sunrise.webp" alt="" fill className="object-cover opacity-50" />
-        )}
+        <World lite={lite} />
       </div>
+      {started && <Panels />}
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-night/80 to-transparent" />
-      <div className="pointer-events-none absolute left-5 top-24 max-w-sm md:left-8">
-        <p className="font-deva text-2xl text-gold" lang="hi">संगम लोक</p>
-        <h1 className="font-display t-2 mt-1">The Sangam world</h1>
-        <p className="mt-3 text-ivory/75">
-          {webgl ? "Drag to look around the mandir. Follow a light to visit that part of Triveni." : "Your browser can't show the 3D world. Choose a place below instead."}
-        </p>
-      </div>
-
-      {/* every hotspot is also a plain link, for keyboards, screen readers and small screens */}
-      <nav aria-label="Places in the Sangam world" className="absolute inset-x-3 bottom-24 md:bottom-8 md:left-8 md:right-auto">
-        <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible">
-          {hotspots.map((h) => (
-            <li key={h.id} className="shrink-0">
-              <Link href={h.href} className="block rounded-full bg-night/75 px-4 py-2 text-sm font-semibold ring-1 ring-ivory/25 backdrop-blur transition-colors hover:bg-gold hover:text-ink">
-                {h.label}
+      {/* title card before playing */}
+      {!started && (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 z-40 grid place-items-center bg-gradient-to-b from-night/70 via-night/40 to-night/75 px-5">
+          <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2, type: "spring", stiffness: 200, damping: 22 }} className="on-night max-w-xl text-center text-ivory">
+            <p className="font-deva text-2xl text-gold" lang="hi">
+              संगम लोक <span className="font-sans text-sm font-semibold italic text-ivory/60">the Sangam world</span>
+            </p>
+            <h1 className="font-display t-hero mt-2">Walk the Triveni world</h1>
+            <p className="t-lede mx-auto mt-5 max-w-md text-ivory/85">
+              Explore the mandir in Brampton, cross the sangam, and visit Badrinaath Ashram and the 50 ft Shiva murti in Guyana.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <button type="button" onClick={() => setStarted(true)} className="btn btn-gold text-lg">
+                Start exploring
+              </button>
+              <Link href="/" className="btn btn-ghost-light">
+                Back to the site
               </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+            </div>
+            <ul className="mx-auto mt-8 flex max-w-lg flex-wrap justify-center gap-2 text-xs">
+              {stations.map((s) => (
+                <li key={s.id} className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 ring-1 ring-ivory/15">
+                  <span className="h-2 w-2 rounded-full" style={{ background: s.color }} />
+                  {s.label}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </motion.div>
+      )}
     </div>
   );
 }

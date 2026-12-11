@@ -1,0 +1,288 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
+import { news, stations } from "./data";
+import { useWorld, worldStore } from "./store";
+import NewsletterForm from "../NewsletterForm";
+import AutoCarousel from "../ui/AutoCarousel";
+import Deva from "../ui/Deva";
+import { AartiDial } from "../AartiClock";
+import { highlights, settings, shivaFinished, shivaJourney } from "@/content/site";
+import { announcements, events, type WhatsOnItem } from "@/content/whatsOn";
+
+/* ---------- what each station shows ---------- */
+
+function Actions({ items }: { items: { label: string; href: string; primary?: boolean }[] }) {
+  return (
+    <div className="mt-6 flex flex-wrap gap-2">
+      {items.map((a) =>
+        a.href.startsWith("/") ? (
+          <Link key={a.label} href={a.href} className={`btn ${a.primary ? "btn-gold" : "bg-sand text-ink hover:bg-gold-soft"}`}>
+            {a.label}
+          </Link>
+        ) : (
+          <a key={a.label} href={a.href} target={a.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className={`btn ${a.primary ? "btn-gold" : "bg-sand text-ink hover:bg-gold-soft"}`}>
+            {a.label}
+          </a>
+        ),
+      )}
+    </div>
+  );
+}
+
+function NoticeBoard() {
+  const items: WhatsOnItem[] = [...events, ...announcements];
+  const [pick, setPick] = useState<WhatsOnItem | null>(null);
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      {pick ? (
+        <motion.div key="detail" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
+          <button type="button" onClick={() => setPick(null)} className="mb-4 text-sm font-bold text-terra-deep">
+            <span className="link-underline">Back to the board</span>
+          </button>
+          <div className="relative h-[46vh] overflow-hidden rounded-2xl bg-night">
+            <Image src={pick.image} alt="" fill sizes="20vw" className="scale-125 object-cover opacity-40 blur-2xl" aria-hidden />
+            <Image src={pick.image} alt={pick.title} fill sizes="600px" className="object-contain p-2" />
+          </div>
+          <h3 className="font-display t-3 mt-4">{pick.title}</h3>
+          {pick.when && <p className="mt-1 font-bold text-terra-deep">{pick.when}</p>}
+          {pick.detail && <p className="mt-2 text-ink/75">{pick.detail}</p>}
+          {pick.action && <Actions items={[{ ...pick.action, primary: true }]} />}
+        </motion.div>
+      ) : (
+        <motion.ul key="grid" className="columns-2 gap-3 [&>li]:mb-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          {items.map((it, i) => (
+            <motion.li key={it.title} className="break-inside-avoid" initial={{ opacity: 0, y: 16, rotate: i % 2 ? 1.5 : -1.5 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
+              <button type="button" onClick={() => setPick(it)} className="group block w-full rounded-xl bg-white p-2 text-left shadow-[0_8px_20px_-10px_rgba(12,36,51,.4)] transition-transform hover:-rotate-1 hover:scale-[1.02]">
+                <span className="relative block overflow-hidden rounded-lg" style={{ aspectRatio: `${Math.min(1.9, Math.max(0.62, it.w / it.h))}` }}>
+                  <Image src={it.image} alt="" fill sizes="220px" className="object-cover" />
+                </span>
+                <span className="mt-2 block px-1 text-[0.8rem] font-bold text-terra-deep">{it.when}</span>
+                <span className="block px-1 pb-1 font-display text-[0.98rem] font-extrabold leading-snug">{it.title}</span>
+              </button>
+            </motion.li>
+          ))}
+        </motion.ul>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function Content({ id }: { id: string }) {
+  const sk = highlights[0];
+  const bj = highlights[1];
+  switch (id) {
+    case "mandir":
+      return (
+        <>
+          <p className="text-ink/75">Open every day, 8 am to 9 pm, at 20 Daviselm Drive, Brampton. Walk in for darshan, stay for aarti.</p>
+          <div className="mx-auto mt-4 max-w-[260px]">
+            <AartiDial />
+          </div>
+          <Actions items={[{ label: "Plan your visit", href: "/visit", primary: true }, { label: "Directions", href: settings.mapsUrl }]} />
+        </>
+      );
+    case "sundarkand":
+      return (
+        <>
+          <Deva hi={sk.devanagari} />
+          <p className="mt-3 text-ink/75">{sk.body}</p>
+          <p className="mt-3 font-bold text-terra-deep">{sk.when}</p>
+          <Actions items={[...sk.actions.map((a, i) => ({ ...a, primary: i === 0 })), { label: "Event details", href: "/events#sundarkand" }]} />
+        </>
+      );
+    case "bhajan":
+      return (
+        <>
+          <Deva hi={bj.devanagari} />
+          <p className="mt-3 text-ink/75">{bj.body}</p>
+          <p className="mt-3 font-bold text-terra-deep">{bj.when}</p>
+          <Actions items={[{ ...bj.actions[0], primary: true }, { label: "Event details", href: "/events#bhajan" }]} />
+        </>
+      );
+    case "chowki":
+      return (
+        <>
+          <Deva hi="माता जी की चौकी" en="an evening for Mata Rani" />
+          <p className="mt-3 text-ink/75">An evening of bhajans, dance and aarti for Mata Rani, followed by bhojan. Held monthly at the mandir, and families can book a chowki for their own celebration.</p>
+          <Actions items={[{ label: `Call ${settings.phone} to book`, href: settings.phoneHref, primary: true }, { label: "All services", href: "/services" }]} />
+        </>
+      );
+    case "news":
+      return (
+        <>
+          <ul className="space-y-3">
+            {news.map((n, i) => (
+              <motion.li key={n.title} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} className="rounded-2xl bg-sand p-4">
+                <p className="text-xs font-bold text-terra-deep">{n.date}</p>
+                <p className="font-display mt-1 text-lg font-extrabold leading-snug">{n.title}</p>
+                <p className="mt-1 text-sm text-ink/70">{n.body}</p>
+              </motion.li>
+            ))}
+          </ul>
+          <div className="on-night mt-5 rounded-2xl bg-night p-5 text-ivory">
+            <p className="font-display text-lg font-extrabold">Get the newsletter</p>
+            <p className="mb-3 text-sm text-ivory/70">Twice a month, straight to your inbox.</p>
+            <NewsletterForm compact />
+          </div>
+        </>
+      );
+    case "board":
+      return <NoticeBoard />;
+    case "ashram":
+      return (
+        <>
+          <p className="text-ink/75">Badrinaath Ashram in Spring Garden, on the Essequibo Coast of Guyana, is home to the 50 ft Bhagwan Shiva murti conceived by Pandit Munesh Dhanrajh, founder of Brampton Triveni Mandir.</p>
+          <p className="mt-3 text-sm text-ink/55">This building is a placeholder until photos of the ashram are added.</p>
+          <Actions items={[{ label: "Read our story", href: "/our-story", primary: true }]} />
+        </>
+      );
+    case "shiva":
+      return (
+        <>
+          <AutoCarousel photos={shivaFinished} label="The finished Shiva murti" className="aspect-[4/3]" />
+          <ol className="mt-5 space-y-3 border-l-2 border-gold/50 pl-4">
+            {shivaJourney.map((s) => (
+              <li key={s.year}>
+                <span className="font-display font-black text-terra-deep">{s.year}</span>
+                <span className="ml-2 text-sm text-ink/75">{s.text}</span>
+              </li>
+            ))}
+          </ol>
+          <Actions items={[{ label: "The full story", href: "/our-story", primary: true }]} />
+        </>
+      );
+    default:
+      return null;
+  }
+}
+
+/* ---------- overlay UI ---------- */
+
+export default function Panels() {
+  const near = useWorld((s) => s.near);
+  const open = useWorld((s) => s.open);
+  const zone = useWorld((s) => s.zone);
+  const [menu, setMenu] = useState(false);
+  const [hint, setHint] = useState(true);
+  const nearStation = stations.find((s) => s.id === near);
+  const openStation = stations.find((s) => s.id === open);
+
+  useEffect(() => {
+    const t = setTimeout(() => setHint(false), 9000);
+    return () => clearTimeout(t);
+  }, []);
+
+  const travel = (id: string) => {
+    const s = stations.find((x) => x.id === id)!;
+    worldStore.set({ target: s.pos, open: null });
+    setMenu(false);
+  };
+
+  return (
+    <>
+      {/* where you are */}
+      <div className="pointer-events-none absolute left-1/2 top-[8.5rem] -translate-x-1/2 md:top-24">
+        <AnimatePresence mode="wait">
+          <motion.p key={zone} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} className="rounded-full bg-night/75 px-4 py-1.5 text-sm font-bold text-ivory backdrop-blur">
+            {zone === "Guyana" ? "Guyana: Badrinaath Ashram" : zone === "Brampton" ? "Brampton: Triveni Mandir" : "The sangam of three rivers"}
+          </motion.p>
+        </AnimatePresence>
+      </div>
+
+      {/* places menu */}
+      <div className="absolute left-4 top-24 md:left-6">
+        <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} className="btn bg-ivory text-ink shadow-lg hover:bg-gold">
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+            <circle cx="12" cy="10" r="2.3" />
+          </svg>
+          Places
+        </button>
+        <AnimatePresence>
+          {menu && (
+            <motion.ul initial={{ opacity: 0, y: -8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8 }} className="mt-2 w-64 overflow-hidden rounded-2xl bg-ivory p-1.5 shadow-2xl">
+              {stations.map((s) => (
+                <li key={s.id}>
+                  <button type="button" onClick={() => travel(s.id)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-sand">
+                    <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: s.color }} />
+                    <span>
+                      <span className="block text-sm font-bold">{s.label}</span>
+                      <span className="block text-xs text-ink/55">{s.zone}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* how to play */}
+      <AnimatePresence>
+        {hint && !open && (
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center px-4 md:bottom-8">
+            <p className="rounded-2xl bg-night/80 px-5 py-3 text-center text-sm text-ivory backdrop-blur">
+              <span className="font-bold">Tap or click the ground to walk.</span> On a keyboard, use WASD or the arrow keys. Walk up to a glowing ring to open it.
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* nearby prompt */}
+      <AnimatePresence>
+        {nearStation && !open && (
+          <motion.div key={nearStation.id} initial={{ opacity: 0, y: 30, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} transition={{ type: "spring", stiffness: 380, damping: 26 }} className="absolute inset-x-0 bottom-28 flex justify-center px-4 md:bottom-10">
+            <button type="button" onClick={() => worldStore.set({ open: nearStation.id })} className="flex items-center gap-4 rounded-full bg-ivory py-2 pl-2 pr-6 text-left shadow-2xl ring-2 ring-gold transition-transform active:scale-95">
+              <span className="grid h-11 w-11 place-items-center rounded-full font-display text-lg font-black text-ink" style={{ background: nearStation.color }}>
+                E
+              </span>
+              <span>
+                <span className="block font-display text-lg font-extrabold leading-tight">Open {nearStation.label}</span>
+                <span className="block text-xs text-ink/60">{nearStation.hint}</span>
+              </span>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* station panel */}
+      <AnimatePresence>
+        {openStation && (
+          <motion.aside
+            key={openStation.id}
+            role="dialog"
+            aria-label={openStation.label}
+            initial={{ x: "100%", opacity: 0.5 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: "100%", opacity: 0.5 }}
+            transition={{ type: "spring", stiffness: 260, damping: 32 }}
+            className="absolute inset-x-0 bottom-0 top-auto z-30 max-h-[78svh] overflow-y-auto rounded-t-[1.8rem] bg-ivory p-6 text-ink shadow-2xl md:inset-y-4 md:left-auto md:right-4 md:max-h-none md:w-[440px] md:rounded-[1.8rem] md:p-8"
+            data-lenis-prevent
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-bold text-ink/55">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: openStation.color }} />
+                  {openStation.zone}
+                </span>
+                <h2 className="font-display t-2 mt-1">{openStation.label}</h2>
+              </div>
+              <button type="button" onClick={() => worldStore.set({ open: null })} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sand transition-colors hover:bg-gold" aria-label="Close">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+            <div className="mt-5">
+              <Content id={openStation.id} />
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
