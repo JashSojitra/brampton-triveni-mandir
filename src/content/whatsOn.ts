@@ -94,7 +94,7 @@ export const classes: WhatsOnItem[] = [
     title: "English class",
     when: "Thursdays, 6 to 6:45 pm",
     detail: "Free. Improve your reading, writing and speaking. Classes begin as soon as enough people register.",
-    tag: "Free",
+    tag: "Language",
     image: "/img/flyers/english.webp",
     w: 1080,
     h: 1080,

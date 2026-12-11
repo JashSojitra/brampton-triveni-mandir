@@ -26,7 +26,7 @@ function Row({ items, reverse = false }: { items: string[]; reverse?: boolean })
 /** A living wall of photos that drifts on its own and pauses under the pointer. */
 export default function GalleryMarquee() {
   return (
-    <section aria-labelledby="moments" className="overflow-hidden bg-ivory py-24 md:py-32">
+    <section aria-labelledby="moments" className="overflow-hidden bg-ivory pb-14 pt-24 md:pb-16 md:pt-32">
       <div className={`${wrapCls} flex flex-wrap items-end justify-between gap-6`}>
         <SectionHead id="moments" deva="झलकियाँ" title="Moments from the mandir" />
         <Link href="/gallery" className="btn btn-ink">

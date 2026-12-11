@@ -55,7 +55,7 @@ function Card({ it, i, onOpen }: { it: WhatsOnItem; i: number; onOpen: () => voi
   );
 }
 
-function Row({ id, title, hint, items, more, onOpen }: { id: string; title: string; hint: string; items: WhatsOnItem[]; more?: { label: string; href: string }; onOpen: (i: number) => void }) {
+function Row({ id, title, hint, items, more, solo = false, onOpen }: { id: string; title: string; hint: string; items: WhatsOnItem[]; more?: { label: string; href: string }; solo?: boolean; onOpen: (i: number) => void }) {
   const track = useRef<HTMLUListElement>(null);
   const { scrollXProgress } = useScroll({ container: track });
   const progress = useSpring(scrollXProgress, { stiffness: 200, damping: 30 });
@@ -79,7 +79,8 @@ function Row({ id, title, hint, items, more, onOpen }: { id: string; title: stri
     <div className="mt-14 first:mt-10" role="region" aria-labelledby={`${id}-title`}>
       <div className={`${wrapCls} flex flex-wrap items-end justify-between gap-4`}>
         <div>
-          <h3 id={`${id}-title`} className="font-display t-2 flex items-center gap-3">
+          {/* on its own the strip sits under the section heading, so its title is only for screen readers */}
+          <h3 id={`${id}-title`} className={solo ? "sr-only" : "font-display t-2 flex items-center gap-3"}>
             {title}
             <span className="rounded-full bg-ink px-2.5 py-0.5 font-sans text-sm font-bold tracking-normal text-ivory">{items.length}</span>
           </h3>
@@ -217,8 +218,19 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
 }
 
 /** Upcoming events, classes and announcements: three strips, the reason most people visit the site. */
-export default function WhatsOn({ id = "whats-on", className = "" }: { id?: string; className?: string }) {
-  const rows = [
+export default function WhatsOn({
+  id = "whats-on",
+  className = "",
+  only,
+  heading = "What's on at Triveni",
+}: {
+  id?: string;
+  className?: string;
+  /** show a single strip, e.g. just the events on the Events page */
+  only?: "events" | "classes";
+  heading?: string;
+}) {
+  const allRows = [
     {
       id: `${id}-events`,
       title: "Events and announcements",
@@ -234,6 +246,8 @@ export default function WhatsOn({ id = "whats-on", className = "" }: { id?: stri
       more: { label: "Explore all classes", href: "/learn" },
     },
   ];
+  // a single strip on its own page doesn't link back to that page
+  const rows = only ? allRows.filter((r) => r.id.endsWith(only)).map((r) => ({ ...r, more: undefined })) : allRows;
   const [open, setOpen] = useState<{ row: number; i: number } | null>(null);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -252,21 +266,12 @@ export default function WhatsOn({ id = "whats-on", className = "" }: { id?: stri
           <Deva hi="आगामी" />
         </div>
         <h2 id={`${id}-head`} className="font-display t-1 mt-2 max-w-[16ch]">
-          What&apos;s on at Triveni
+          {heading}
         </h2>
       </div>
       {rows.map((r, ri) => (
-        <Row key={r.id} id={r.id} title={r.title} hint={r.hint} items={r.items} more={r.more} onOpen={(i) => setOpen({ row: ri, i })} />
+        <Row key={r.id} id={r.id} title={r.title} hint={r.hint} items={r.items} more={r.more} solo={!!only} onOpen={(i) => setOpen({ row: ri, i })} />
       ))}
-      <div className={`${wrapCls} mt-10`}>
-        <Link href="/learn" className="group on-night flex flex-wrap items-center justify-between gap-4 rounded-[1.6rem] bg-night px-6 py-5 text-ivory transition-colors hover:bg-night-2 md:px-8">
-          <span>
-            <span className="font-display block text-xl font-extrabold">See every class we offer</span>
-            <span className="text-sm text-ivory/65">Schedules, teachers and how to register at Triveni Vidya</span>
-          </span>
-          <span className="btn btn-gold">Explore classes</span>
-        </Link>
-      </div>
       {mounted &&
         createPortal(<AnimatePresence>{open && <Viewer items={rows[open.row].items} index={open.i} onClose={close} onMove={move} />}</AnimatePresence>, document.body)}
     </section>

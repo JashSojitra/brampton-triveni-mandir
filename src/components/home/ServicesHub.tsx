@@ -4,28 +4,25 @@ import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { serviceLinks } from "@/content/site";
 
-const span = [
-  "col-span-2 row-span-2 md:col-span-7",
-  "col-span-2 md:col-span-5",
-  "col-span-2 md:col-span-5",
-  "md:col-span-3",
-  "md:col-span-3",
-  "md:col-span-3",
-  "md:col-span-3",
-];
+const span = ["col-span-2 row-span-2 md:col-span-7", "col-span-2 md:col-span-5", "col-span-2 md:col-span-5", "md:col-span-6", "md:col-span-6"];
+
+// Classes and sponsorship have their own places on the home page (the classes row and the giving band),
+// so the hub sticks to services you book.
+const ORDER = ["Book a hall", "Pujas and sanskars", "Vivah Sanskar", "Jyotish", "Mata Ji Chowki"];
+const hub = ORDER.map((n) => serviceLinks.find((s) => s.name === n)).filter((s): s is (typeof serviceLinks)[number] => !!s);
 
 export default function ServicesHub() {
   return (
-    <section aria-labelledby="services" className="bg-ivory py-28 md:py-36">
+    <section aria-labelledby="services" className="bg-ivory py-24 md:py-32">
       <div className={wrapCls}>
         <SectionHead
           id="services"
           deva="सेवाएँ"
           title="How the mandir can serve you"
-          lede="Halls, pujas, classes and guidance for every stage of life. Choose a service to see details and how to book."
+          lede="Halls, pujas, weddings and guidance for every stage of life. Choose a service to see details and how to book."
         />
         <ul className="mt-12 grid grid-cols-2 auto-rows-[150px] gap-3 md:mt-16 md:grid-cols-12 md:auto-rows-[230px] md:gap-4">
-          {serviceLinks.map((s, i) => {
+          {hub.map((s, i) => {
             const external = s.href.startsWith("tel:");
             const inner = (
               <>

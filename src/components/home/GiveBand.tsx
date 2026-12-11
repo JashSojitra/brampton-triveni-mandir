@@ -8,7 +8,7 @@ import { settings } from "@/content/site";
 /** Three ways to give, each one tap from done. */
 export default function GiveBand() {
   return (
-    <section aria-labelledby="give-home" className="bg-ivory py-24 md:py-32">
+    <section aria-labelledby="give-home" className="bg-ivory pb-24 pt-14 md:pb-32 md:pt-16">
       <div className={wrapCls}>
         <SectionHead id="give-home" deva="दान और सेवा" title="Keep the diyas burning" />
         <div className="mt-14 grid gap-5 lg:grid-cols-3">

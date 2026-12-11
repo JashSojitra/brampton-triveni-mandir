@@ -27,7 +27,7 @@ function useOpenNow() {
 export default function TodayStrip() {
   const open = useOpenNow();
   return (
-    <section aria-label="Today at the mandir" className="relative z-10 bg-ivory pt-16 md:pt-24">
+    <section aria-label="Today at the mandir" className="relative z-10 bg-ivory pt-4 md:pt-6">
       <div className={wrapCls}>
         <div data-sangam className="mb-6">
           <Deva hi="आज मंदिर में" />

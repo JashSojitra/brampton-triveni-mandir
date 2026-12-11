@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import Events from "@/components/home/Events";
+import WhatsOn from "@/components/WhatsOn";
 import WeeklyRhythm from "@/components/home/WeeklyRhythm";
 import FestivalRiver from "@/components/home/FestivalRiver";
 import { settings } from "@/content/site";
@@ -17,6 +18,7 @@ export default function EventsPage() {
         <a href={settings.social.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost-light">Get updates on WhatsApp</a>
       </PageHero>
       <RiverThread>
+        <WhatsOn id="coming-up" only="events" heading="Coming up at the mandir" />
         <Events />
         <WeeklyRhythm />
         <FestivalRiver />

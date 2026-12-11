@@ -125,7 +125,7 @@ export default function Opening() {
     <section ref={root} aria-label="Welcome" className="on-night relative h-[200vh] bg-[#0b2232] text-ivory">
       <div className="grain sticky top-0 h-[100svh] overflow-hidden">
         {/* the stage keeps the photo's proportions and sits on the bottom edge */}
-        <div ref={stage} className="absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100vw,177.7svh)] -translate-x-1/2 [container-type:inline-size] max-md:portrait:bottom-[4svh] max-md:portrait:w-[240vw]">
+        <div ref={stage} className="absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100vw,177.7svh)] -translate-x-1/2 [container-type:inline-size] max-md:portrait:bottom-auto max-md:portrait:top-[max(76px,11svh)] max-md:portrait:w-[205vw]">
           <div className="layer-back absolute inset-0 origin-[59%_61%]">
             <Image src="/img/approach/back.webp" alt="" fill priority sizes="100vw" className="object-cover" />
           </div>
@@ -166,10 +166,11 @@ export default function Opening() {
 
         {!reduced && <Petals />}
 
-        <div className="pointer-events-none absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100vw,177.7svh)] -translate-x-1/2 max-md:portrait:bottom-[4svh] max-md:portrait:w-[240vw]">
+        <div className="pointer-events-none absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100vw,177.7svh)] -translate-x-1/2 max-md:portrait:bottom-auto max-md:portrait:top-[max(76px,11svh)] max-md:portrait:w-[205vw]">
           <div className="layer-fore absolute left-0 top-[81.83%] h-[18.17%] w-full origin-bottom">
             <Image src="/img/approach/fore.webp" alt="" fill sizes="100vw" className="object-cover" />
           </div>
+          <div className="absolute inset-x-0 bottom-0 hidden h-[24%] bg-gradient-to-t from-[#0b2232] to-transparent max-md:portrait:block" />
         </div>
 
         {/* the window into the mandir */}
@@ -179,12 +180,12 @@ export default function Opening() {
         </div>
 
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_55%,rgba(7,24,36,.55)_100%)]" />
-        <div className="copy-out pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-night via-night/70 to-transparent max-md:portrait:h-[22%]" />
+        <div className="copy-out pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-night via-night/70 to-transparent max-md:portrait:h-[50%]" />
         <div className="copy-out pointer-events-none absolute bottom-0 left-0 h-[70%] w-[70%] bg-[radial-gradient(70%_70%_at_0%_100%,rgba(7,24,36,.75),transparent)] max-md:portrait:hidden" />
 
         {/* one slim bar along the bottom: it never reaches the title, whatever the screen shape */}
-        <div className="copy-out absolute inset-x-0 bottom-0 z-10 max-md:portrait:bottom-auto max-md:portrait:top-[88px]">
-          <div className="mx-auto flex max-w-[92rem] flex-col gap-5 px-5 pb-6 md:flex-row md:items-end md:justify-between md:px-8 md:pb-8 max-md:portrait:pb-0">
+        <div className="copy-out absolute inset-x-0 bottom-0 z-10">
+          <div className="mx-auto flex max-w-[92rem] flex-col gap-5 px-5 pb-6 md:flex-row md:items-end md:justify-between md:px-8 md:pb-8">
             <p className="in max-w-[27rem] text-[1.05rem] leading-snug text-ivory md:text-[1.15rem] [text-shadow:0_2px_18px_rgba(7,24,36,.85)]">
               <span className="font-semibold">A Hindu mandir and community centre in Brampton.</span>{" "}
               <span className="text-ivory/85">Open every day, 8 am to 9 pm.</span>

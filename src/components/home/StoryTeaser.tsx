@@ -50,15 +50,20 @@ export default function StoryTeaser() {
               title="One name, three sangams"
               lede="Triveni means the meeting of three rivers. Our story crosses three of them, from India to Guyana to Brampton."
             >
-              <Link href="/our-story" className="btn btn-ink mt-8">
-                Read our story
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/our-story" className="btn btn-ink">
+                  Read our story
+                </Link>
+                <Link href="/world" className="btn bg-ivory text-ink ring-1 ring-ink/15 hover:bg-gold">
+                  Walk the Triveni world in 3D
+                </Link>
+              </div>
             </SectionHead>
           </div>
-          <dl className="grid grid-cols-3 gap-4 md:col-span-6">
+          <dl className="grid grid-cols-3 gap-3 md:col-span-6 md:gap-4">
             {settings.stats.map((s) => (
               <div key={s.label} className="border-t-2 border-terra/30 pt-4">
-                <dd className="font-display text-[clamp(2rem,4vw,3.6rem)] font-black leading-none tracking-[-0.04em] text-terra-deep">
+                <dd className="font-display text-[clamp(1.15rem,5.2vw,3.6rem)] font-black leading-none tracking-[-0.04em] text-terra-deep">
                   <span className="st-num" data-to={s.value}>
                     {s.value.toLocaleString("en-CA")}
                   </span>
