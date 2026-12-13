@@ -30,7 +30,7 @@ export default function ScrollChrome() {
             exit={{ opacity: 0, scale: 0.6, y: 20 }}
             whileTap={{ scale: 0.9 }}
             data-chrome
-            className="fixed bottom-24 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-ivory text-ink shadow-[0_10px_30px_rgba(12,36,51,.25)] md:bottom-8 md:right-8"
+            className="fixed bottom-[9.5rem] right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-ivory text-ink shadow-[0_10px_30px_rgba(12,36,51,.25)] md:bottom-[6.5rem] md:right-8"
             aria-label="Back to top"
           >
             <svg viewBox="0 0 48 48" className="absolute inset-0 h-12 w-12 -rotate-90" aria-hidden>

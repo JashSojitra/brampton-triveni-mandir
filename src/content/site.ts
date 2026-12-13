@@ -29,6 +29,7 @@ export const settings = {
     whatsapp: "https://whatsapp.com/channel/0029VaOqZUA47Xe5YdFSX70y",
     whatsappVolunteers: "https://whatsapp.com/channel/0029VbAmIKn9MF8zflrWkU2W",
   },
+  developer: { name: "Jash Sojitra", linkedin: "https://www.linkedin.com/in/jashsojitra/" },
   stats: [
     { value: 100000, suffix: "+", label: "devotees a year" },
     { value: 1500, suffix: "+", label: "volunteers" },

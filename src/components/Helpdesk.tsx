@@ -1,0 +1,206 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { answer, answerTopic, chips, detectLang, helloReply, LANGS, ui, type Lang, type Reply } from "@/lib/helpdesk";
+
+type Msg = { from: "me" | "desk"; reply: Reply; id: number };
+
+const isInternal = (href: string) => href.startsWith("/");
+
+/** Floating "Ask the mandir" helpdesk: scripted answers in four languages, no AI. */
+export default function Helpdesk() {
+  const [open, setOpen] = useState(false);
+  const [lang, setLang] = useState<Lang>("en");
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [typing, setTyping] = useState(false);
+  const [text, setText] = useState("");
+  const list = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const nextId = useRef(1);
+  const picked = useRef(false); // true once the visitor chooses a language button
+  const pathname = usePathname();
+  const [overHero, setOverHero] = useState(true);
+  // on the home page the hero has its own buttons in that corner, so wait until it's scrolled past
+  useEffect(() => {
+    const check = () => setOverHero(window.scrollY < window.innerHeight * 0.8);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
+  const hidden = pathname === "/" && overHero && !open;
+
+  // greet in the chosen language when opened for the first time
+  useEffect(() => {
+    if (open && msgs.length === 0) setMsgs([{ from: "desk", reply: helloReply(lang), id: nextId.current++ }]);
+  }, [open, msgs.length, lang]);
+
+  useEffect(() => {
+    if (!open) return;
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    if (small) lenis?.stop();
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", esc);
+    if (!small) setTimeout(() => input.current?.focus(), 250);
+    return () => {
+      window.removeEventListener("keydown", esc);
+      if (small) lenis?.start();
+    };
+  }, [open]);
+
+  useEffect(() => {
+    list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
+  }, [msgs, typing]);
+
+  const push = (question: string | null, reply: Reply) => {
+    if (question) setMsgs((m) => [...m, { from: "me", reply: { text: question }, id: nextId.current++ }]);
+    setTyping(true);
+    // a short pause so the answer reads as a reply rather than a flicker
+    setTimeout(() => {
+      setTyping(false);
+      setMsgs((m) => [...m, { from: "desk", reply, id: nextId.current++ }]);
+    }, 450);
+  };
+
+  const ask = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = text.trim();
+    if (!q) return;
+    const l = detectLang(q, lang, picked.current);
+    if (l !== lang) {
+      setLang(l);
+      picked.current = false;
+    }
+    setText("");
+    push(q, answer(q, l));
+  };
+
+  const topic = (id: string, label: string) => push(label, answerTopic(id, lang));
+
+  return (
+    <>
+      <motion.button
+        type="button"
+        data-chrome
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="helpdesk"
+        whileTap={{ scale: 0.94 }}
+        initial={false}
+        animate={hidden ? { opacity: 0, y: 16, pointerEvents: "none" } : { opacity: 1, y: 0, pointerEvents: "auto" }}
+        className="fixed bottom-24 right-4 z-40 flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-ink text-sm font-bold text-ivory shadow-[0_12px_30px_-8px_rgba(12,36,51,.55)] transition-colors hover:bg-terra-deep md:bottom-8 md:right-8 md:w-auto md:justify-start md:pl-3.5 md:pr-4"
+      >
+        <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 10.5h7M8.5 14h4.5" />}
+        </svg>
+        <span className="sr-only md:not-sr-only">{open ? ui("close", lang) : ui("open", lang)}</span>
+      </motion.button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.section
+            id="helpdesk"
+            role="dialog"
+            aria-label={ui("title", lang)}
+            data-chrome
+            data-lenis-prevent
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+            className="fixed inset-x-3 bottom-[9.6rem] z-50 flex max-h-[min(68svh,560px)] origin-bottom-right flex-col overflow-hidden rounded-[1.6rem] bg-ivory text-ink shadow-[0_30px_80px_-20px_rgba(12,36,51,.55)] ring-1 ring-ink/10 md:inset-x-auto md:bottom-24 md:right-8 md:w-[400px] md:max-h-[min(72vh,620px)]"
+          >
+            <header className="bg-night px-5 pb-3 pt-4 text-ivory">
+              <div className="flex items-center gap-3">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-gold font-deva text-lg leading-none text-ink" aria-hidden>
+                  ॐ
+                </span>
+                <p className="font-display text-lg font-extrabold leading-tight">{ui("title", lang)}</p>
+              </div>
+              <div role="group" aria-label="Language" className="mt-3 flex gap-1">
+                {LANGS.map((g) => (
+                  <button
+                    key={g.id}
+                    type="button"
+                    aria-pressed={lang === g.id}
+                    onClick={() => {
+                      setLang(g.id);
+                      picked.current = true;
+                    }}
+                    className={`rounded-full px-3 py-1 text-[13px] font-bold transition-colors ${lang === g.id ? "bg-gold text-ink" : "bg-ivory/10 text-ivory/75 hover:text-ivory"}`}
+                  >
+                    {g.label}
+                  </button>
+                ))}
+              </div>
+            </header>
+
+            <div ref={list} className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
+              {msgs.map((m) => (
+                <motion.div key={m.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={m.from === "me" ? "flex justify-end" : "flex"}>
+                  <div className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-[0.95rem] leading-relaxed ${m.from === "me" ? "rounded-br-md bg-ink text-ivory" : "rounded-bl-md bg-sand"}`}>
+                    <p className="whitespace-pre-line">{m.reply.text}</p>
+                    {m.reply.links && (
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {m.reply.links.map((k) =>
+                          isInternal(k.href) ? (
+                            <Link key={k.href} href={k.href} onClick={() => setOpen(false)} className="rounded-full bg-ivory px-3 py-1.5 text-xs font-bold ring-1 ring-ink/10 transition-colors hover:bg-gold">
+                              {k.label}
+                            </Link>
+                          ) : (
+                            <a key={k.href} href={k.href} target={k.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="rounded-full bg-ivory px-3 py-1.5 text-xs font-bold ring-1 ring-ink/10 transition-colors hover:bg-gold">
+                              {k.label}
+                            </a>
+                          ),
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+              {typing && (
+                <div className="flex" aria-hidden>
+                  <div className="flex gap-1 rounded-2xl rounded-bl-md bg-sand px-4 py-3.5">
+                    {[0, 1, 2].map((i) => (
+                      <motion.span key={i} className="h-1.5 w-1.5 rounded-full bg-ink/50" animate={{ y: [0, -4, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.12 }} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* topics */}
+            <div className="flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
+              {chips.map((c) => (
+                <button key={c.id} type="button" onClick={() => topic(c.id, c.label[lang])} className="shrink-0 rounded-full bg-sand px-3 py-1.5 text-xs font-bold transition-colors hover:bg-gold active:scale-95">
+                  {c.label[lang]}
+                </button>
+              ))}
+            </div>
+
+            <form onSubmit={ask} className="flex items-center gap-2 border-t border-ink/10 px-3 py-3">
+              <input
+                ref={input}
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder={ui("placeholder", lang)}
+                aria-label={ui("placeholder", lang)}
+                maxLength={300}
+                className="min-w-0 flex-1 rounded-full bg-sand px-4 py-2.5 text-[16px] outline-none ring-gold/60 placeholder:text-ink/45 focus:ring-2 md:text-[0.95rem]"
+              />
+              <button type="submit" aria-label={ui("send", lang)} disabled={!text.trim()} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold text-ink transition-opacity disabled:opacity-40">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </form>
+            <p className="px-5 pb-3 text-[11px] leading-snug text-ink/50">{ui("note", lang)}</p>
+          </motion.section>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

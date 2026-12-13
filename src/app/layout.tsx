@@ -10,6 +10,8 @@ import "@fontsource/noto-serif-devanagari/600.css";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
+import Helpdesk from "@/components/Helpdesk";
+import MadeBy from "@/components/MadeBy";
 import MobileDock from "@/components/MobileDock";
 import Footer from "@/components/Footer";
 import Preloader from "@/components/Preloader";
@@ -79,6 +81,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </ViewTransition>
             <Footer />
             <MobileDock />
+            <Helpdesk />
+            <MadeBy />
             <ScrollChrome />
           </SmoothScroll>
         </ToastProvider>
