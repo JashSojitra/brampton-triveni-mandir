@@ -17,6 +17,9 @@ npm run build && npm start
 | Name | What it does |
 | --- | --- |
 | `KIT_FORM_ID` | Turns on newsletter signup (Kit form id). Until set, the form points people to WhatsApp. |
+| `ANTHROPIC_API_KEY` | Turns on AI answers for typed questions in the "Ask the mandir" helpdesk. Needs the Upstash Redis counter too. See docs/HELPDESK.md. |
+| `HELPDESK_MONTHLY_LIMIT` | Typed AI questions allowed per month (default 1000). After that the helpdesk uses its scripted answers. |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Free Upstash Redis used only to count helpdesk questions (Vercel's integration adds `KV_REST_API_URL` / `KV_REST_API_TOKEN`, which also work). |
 | `NEXT_PUBLIC_CF_BEACON_TOKEN` | Cloudflare Web Analytics, for long-term visitor stats. |
 | `FB_PAGE_ID`, `FB_PAGE_TOKEN` | Gallery pulls photos from the Facebook Page. |
 

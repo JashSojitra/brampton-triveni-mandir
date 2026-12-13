@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { answer, answerTopic, chips, detectLang, helloReply, LANGS, ui, type Lang, type Reply } from "@/lib/helpdesk";
+import { answer, answerTopic, chips, detectLang, helloReply, LANGS, officeLinks, ui, type Lang, type Reply } from "@/lib/helpdesk";
 
 type Msg = { from: "me" | "desk"; reply: Reply; id: number };
 
@@ -17,6 +17,7 @@ export default function Helpdesk() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
   const [text, setText] = useState("");
+  const [aiOn, setAiOn] = useState(false); // true once the server has answered with AI
   const list = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const nextId = useRef(1);
@@ -65,6 +66,29 @@ export default function Helpdesk() {
     }, 450);
   };
 
+  /** Typed questions go to the AI when it's switched on; otherwise, or on any problem, the scripted answer. */
+  const askServer = async (q: string, l: Lang) => {
+    setMsgs((m) => [...m, { from: "me", reply: { text: q }, id: nextId.current++ }]);
+    setTyping(true);
+    const history = msgs.slice(1).slice(-6).map((m) => ({ role: m.from === "me" ? "user" : "assistant", text: m.reply.text }));
+    let reply: Reply = answer(q, l);
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history }), signal: ctrl.signal });
+      clearTimeout(timer);
+      const data = (await res.json()) as { mode: "ai" | "scripted"; text?: string };
+      if (data.mode === "ai" && data.text) {
+        reply = { text: data.text, links: officeLinks(data.text, l) };
+        setAiOn(true);
+      }
+    } catch {
+      // network trouble: the scripted answer stands
+    }
+    setTyping(false);
+    setMsgs((m) => [...m, { from: "desk", reply, id: nextId.current++ }]);
+  };
+
   const ask = (e: React.FormEvent) => {
     e.preventDefault();
     const q = text.trim();
@@ -75,7 +99,7 @@ export default function Helpdesk() {
       picked.current = false;
     }
     setText("");
-    push(q, answer(q, l));
+    void askServer(q, l);
   };
 
   const topic = (id: string, label: string) => push(label, answerTopic(id, lang));
@@ -191,13 +215,13 @@ export default function Helpdesk() {
                 maxLength={300}
                 className="min-w-0 flex-1 rounded-full bg-sand px-4 py-2.5 text-[16px] outline-none ring-gold/60 placeholder:text-ink/45 focus:ring-2 md:text-[0.95rem]"
               />
-              <button type="submit" aria-label={ui("send", lang)} disabled={!text.trim()} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold text-ink transition-opacity disabled:opacity-40">
+              <button type="submit" aria-label={ui("send", lang)} disabled={!text.trim() || typing} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold text-ink transition-opacity disabled:opacity-40">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </button>
             </form>
-            <p className="px-5 pb-3 text-[11px] leading-snug text-ink/50">{ui("note", lang)}</p>
+            <p className="px-5 pb-3 text-[11px] leading-snug text-ink/50">{ui(aiOn ? "noteAi" : "note", lang)}</p>
           </motion.section>
         )}
       </AnimatePresence>

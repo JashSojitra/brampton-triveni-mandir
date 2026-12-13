@@ -54,6 +54,12 @@ const UI = {
     "આ જવાબો મંદિરની માહિતીમાંથી આપોઆપ આપવામાં આવે છે. બીજી કોઈ પણ બાબત માટે કાર્યાલયનો સંપર્ક કરો.",
     "ਇਹ ਜਵਾਬ ਮੰਦਰ ਦੀ ਜਾਣਕਾਰੀ ਤੋਂ ਆਪਣੇ-ਆਪ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਹੋਰ ਕਿਸੇ ਵੀ ਗੱਲ ਲਈ ਦਫ਼ਤਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
   ),
+  noteAi: t(
+    "AI answers from the mandir's information. They can make mistakes, so confirm anything important with the office.",
+    "ये AI उत्तर मंदिर की जानकारी से दिए जाते हैं। इनमें गलती हो सकती है, इसलिए ज़रूरी बातें कार्यालय से पक्का करें।",
+    "આ AI જવાબો મંદિરની માહિતીમાંથી આપવામાં આવે છે. તેમાં ભૂલ થઈ શકે છે, તેથી મહત્વની બાબતો કાર્યાલય પાસેથી ખાતરી કરો.",
+    "ਇਹ AI ਜਵਾਬ ਮੰਦਰ ਦੀ ਜਾਣਕਾਰੀ ਤੋਂ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਵਿੱਚ ਗਲਤੀ ਹੋ ਸਕਦੀ ਹੈ, ਇਸ ਲਈ ਜ਼ਰੂਰੀ ਗੱਲਾਂ ਦਫ਼ਤਰ ਤੋਂ ਪੱਕੀਆਂ ਕਰੋ।",
+  ),
   open: t("Ask the mandir", "मंदिर से पूछें", "મંદિરને પૂછો", "ਮੰਦਰ ਨੂੰ ਪੁੱਛੋ"),
   close: t("Close", "बंद करें", "બંધ કરો", "ਬੰਦ ਕਰੋ"),
 };
@@ -462,3 +468,8 @@ export function answerTopic(id: string, l: Lang): Reply {
 }
 
 export const helloReply = (l: Lang): Reply => ({ text: UI.hello[l] });
+
+/** Call and email buttons to attach to an AI answer that points people to the office. */
+export function officeLinks(text: string, l: Lang): Link[] {
+  return text.includes(settings.phone) || text.includes(settings.email) ? [callLink(l), mailLink(l)] : [];
+}
