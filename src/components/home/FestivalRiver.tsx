@@ -91,8 +91,8 @@ export default function FestivalRiver({ showAllLink = false }: { showAllLink?: b
         ref={track}
         tabIndex={0}
         aria-label="Festivals, scroll sideways"
-        className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 pl-12 pr-5 outline-none [scrollbar-width:none] md:gap-7 md:pl-24 [&::-webkit-scrollbar]:hidden"
-        data-lenis-prevent-wheel
+        className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth md:snap-proximity pb-4 pl-12 pr-5 outline-none [scrollbar-width:none] md:gap-7 md:pl-24 [&::-webkit-scrollbar]:hidden"
+        data-lenis-prevent-horizontal
       >
         {festivals.map((f) => (
           <article key={f.name} className="w-[78vw] max-w-[330px] shrink-0 snap-start md:w-[330px]">

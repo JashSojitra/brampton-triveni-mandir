@@ -110,8 +110,8 @@ function Row({ id, title, hint, items, more, solo = false, onOpen }: { id: strin
       </div>
       <ul
         ref={track}
-        data-lenis-prevent-wheel
-        className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-pl-12 pb-3 pl-12 pr-5 [--row-h:290px] [scrollbar-width:none] md:scroll-pl-[max(6rem,calc((100vw-88rem)/2+6rem))] md:pl-[max(6rem,calc((100vw-88rem)/2+6rem))] md:[--row-h:360px] [&::-webkit-scrollbar]:hidden"
+        data-lenis-prevent-horizontal
+        className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain md:snap-proximity scroll-pl-12 pb-3 pl-12 pr-5 [--row-h:290px] [scrollbar-width:none] md:scroll-pl-[max(6rem,calc((100vw-88rem)/2+6rem))] md:pl-[max(6rem,calc((100vw-88rem)/2+6rem))] md:[--row-h:360px] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((it, i) => (
           <Card key={it.title} it={it} i={i} onOpen={() => onOpen(i)} />
