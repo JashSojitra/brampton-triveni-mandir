@@ -185,7 +185,8 @@ export default function Opening() {
 
         {/* one slim bar along the bottom: it never reaches the title, whatever the screen shape */}
         <div className="copy-out absolute inset-x-0 bottom-0 z-10">
-          <div className="mx-auto flex max-w-[92rem] flex-col gap-5 px-5 pb-6 md:flex-row md:items-end md:justify-between md:px-8 md:pb-8">
+          {/* on phones the bottom action bar sits over this corner, so the copy clears it */}
+          <div className="mx-auto flex max-w-[92rem] flex-col gap-5 px-5 pb-[6.5rem] md:flex-row md:items-end md:justify-between md:px-8 md:pb-8">
             <p className="in max-w-[27rem] text-[1.05rem] leading-snug text-ivory md:text-[1.15rem] [text-shadow:0_2px_18px_rgba(7,24,36,.85)]">
               <span className="font-semibold">A Hindu mandir and community centre in Brampton.</span>{" "}
               <span className="text-ivory/85">Open every day, 8 am to 9 pm.</span>

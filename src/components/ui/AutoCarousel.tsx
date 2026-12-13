@@ -107,10 +107,11 @@ export default function AutoCarousel({
           ))}
         </div>
 
-        <p className="absolute bottom-4 left-5 right-24 text-sm font-semibold text-ivory/90" aria-live="polite">
+        <p className="absolute bottom-4 left-5 right-5 text-sm font-semibold text-ivory/90" aria-live="polite">
           {p.alt}
         </p>
-        <div className="absolute bottom-3 right-3 flex gap-1.5">
+        {/* top right, under the progress bars: the bottom-right corner is where the site's floating buttons sit */}
+        <div className="absolute right-3 top-8 flex gap-1.5">
           {[-1, 1].map((d) => (
             <button
               key={d}

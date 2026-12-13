@@ -9,7 +9,8 @@ export default function ScrollChrome() {
   const width = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
   const [show, setShow] = useState(false);
 
-  useEffect(() => scrollYProgress.on("change", (v) => setShow(v > 0.12)), [scrollYProgress]);
+  // appears once the page is well under way, and never over the home hero (it has its own buttons in that corner)
+  useEffect(() => scrollYProgress.on("change", (v) => setShow(v > 0.12 && window.scrollY > window.innerHeight * 1.5)), [scrollYProgress]);
 
   const toTop = () => {
     const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number) => void } }).__lenis;

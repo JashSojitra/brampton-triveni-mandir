@@ -26,21 +26,26 @@ export default function Helpdesk() {
   const [overHero, setOverHero] = useState(true);
   // on the home page the hero has its own buttons in that corner, so wait until it's scrolled past
   useEffect(() => {
-    const check = () => setOverHero(window.scrollY < window.innerHeight * 0.8);
+    const check = () => setOverHero(window.scrollY < window.innerHeight * 1.5);
     check();
     window.addEventListener("scroll", check, { passive: true });
     return () => window.removeEventListener("scroll", check);
   }, []);
   const hidden = pathname === "/" && overHero && !open;
-  // over the footer the label would cover its last line, so shrink to the icon there
-  const [compact, setCompact] = useState(false);
+  // the label shows once, for a few seconds, the first time a visitor sees the button; after that it's on hover
+  const [intro, setIntro] = useState(false);
   useEffect(() => {
-    const el = document.querySelector("footer");
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setCompact(e.isIntersecting), { rootMargin: "0px 0px -60% 0px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [pathname]);
+    if (hidden) return;
+    try {
+      if (sessionStorage.getItem("helpdesk-intro")) return;
+      sessionStorage.setItem("helpdesk-intro", "1");
+    } catch {
+      return;
+    }
+    setIntro(true);
+    const id = setTimeout(() => setIntro(false), 4500);
+    return () => clearTimeout(id);
+  }, [hidden]);
 
   // greet in the chosen language when opened for the first time
   useEffect(() => {
@@ -124,12 +129,20 @@ export default function Helpdesk() {
         whileTap={{ scale: 0.94 }}
         initial={false}
         animate={hidden ? { opacity: 0, y: 16, pointerEvents: "none" } : { opacity: 1, y: 0, pointerEvents: "auto" }}
-        className={`fixed bottom-24 right-4 z-40 flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-ink text-sm font-bold text-ivory shadow-[0_12px_30px_-8px_rgba(12,36,51,.55)] transition-colors hover:bg-terra-deep ${compact ? "" : "md:w-auto md:justify-start md:pl-3.5 md:pr-4"} md:bottom-8 md:right-8`}
+        className="group fixed bottom-24 right-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-ink text-ivory shadow-[0_12px_30px_-8px_rgba(12,36,51,.55)] transition-colors hover:bg-terra-deep md:bottom-8 md:right-8"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 10.5h7M8.5 14h4.5" />}
         </svg>
-        <span className={compact ? "sr-only" : "sr-only md:not-sr-only"}>{open ? ui("close", lang) : ui("open", lang)}</span>
+        <span className="sr-only">{open ? ui("close", lang) : ui("open", lang)}</span>
+        {!open && (
+          <span
+            aria-hidden
+            className={`pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-sm font-bold text-ivory shadow-lg transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${intro ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
+          >
+            {ui("open", lang)}
+          </span>
+        )}
       </motion.button>
 
       <AnimatePresence>
