@@ -32,6 +32,15 @@ export default function Helpdesk() {
     return () => window.removeEventListener("scroll", check);
   }, []);
   const hidden = pathname === "/" && overHero && !open;
+  // over the footer the label would cover its last line, so shrink to the icon there
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector("footer");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setCompact(e.isIntersecting), { rootMargin: "0px 0px -60% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname]);
 
   // greet in the chosen language when opened for the first time
   useEffect(() => {
@@ -115,12 +124,12 @@ export default function Helpdesk() {
         whileTap={{ scale: 0.94 }}
         initial={false}
         animate={hidden ? { opacity: 0, y: 16, pointerEvents: "none" } : { opacity: 1, y: 0, pointerEvents: "auto" }}
-        className="fixed bottom-24 right-4 z-40 flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-ink text-sm font-bold text-ivory shadow-[0_12px_30px_-8px_rgba(12,36,51,.55)] transition-colors hover:bg-terra-deep md:bottom-8 md:right-8 md:w-auto md:justify-start md:pl-3.5 md:pr-4"
+        className={`fixed bottom-24 right-4 z-40 flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-ink text-sm font-bold text-ivory shadow-[0_12px_30px_-8px_rgba(12,36,51,.55)] transition-colors hover:bg-terra-deep ${compact ? "" : "md:w-auto md:justify-start md:pl-3.5 md:pr-4"} md:bottom-8 md:right-8`}
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 10.5h7M8.5 14h4.5" />}
         </svg>
-        <span className="sr-only md:not-sr-only">{open ? ui("close", lang) : ui("open", lang)}</span>
+        <span className={compact ? "sr-only" : "sr-only md:not-sr-only"}>{open ? ui("close", lang) : ui("open", lang)}</span>
       </motion.button>
 
       <AnimatePresence>

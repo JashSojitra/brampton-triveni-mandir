@@ -17,7 +17,16 @@ export default function MadeBy() {
     window.addEventListener("scroll", check, { passive: true });
     return () => window.removeEventListener("scroll", check);
   }, []);
-  const hidden = pathname === "/" && overHero;
+  // the footer carries the same credit, so step aside once it's on screen
+  const [footer, setFooter] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector("footer");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setFooter(e.isIntersecting), { rootMargin: "0px 0px -80px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname]);
+  const hidden = (pathname === "/" && overHero) || footer;
   const first = settings.developer.name.split(" ")[0];
 
   return (

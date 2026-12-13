@@ -2,12 +2,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { features, nav, settings } from "@/content/site";
 import NewsletterForm from "./NewsletterForm";
-import Deva from "./ui/Deva";
+import { BrandIcon, type Brand } from "./ui/SocialIcons";
 
 export default function Footer() {
   const s = settings.social;
+  const follow: { name: Brand; label: string; href: string }[] = [
+    { name: "whatsapp", label: "WhatsApp channel", href: s.whatsapp },
+    { name: "youtube", label: "YouTube", href: s.youtube },
+    { name: "instagram", label: "Instagram", href: s.instagram },
+    { name: "facebook", label: "Facebook", href: s.facebook },
+  ];
   return (
-    <footer data-chrome className="on-night relative overflow-hidden bg-night pb-32 pt-24 text-ivory md:pb-14">
+    <footer data-chrome className="on-night relative overflow-hidden bg-night pb-28 pt-24 text-ivory md:pb-12">
       {/* the three rivers settle into the footer */}
       <svg className="pointer-events-none absolute inset-x-0 top-0 h-24 w-full" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden>
         <path d="M0,30 C300,70 520,0 760,40 S1200,80 1440,24" fill="none" stroke="#3e94b8" strokeWidth="2" opacity=".7" />
@@ -31,60 +37,72 @@ export default function Footer() {
               <span className="block text-base text-ivory/70">and Community Centre</span>
             </p>
           </div>
-          <p className="mt-8">
-            <Deva hi="सर्वे भवन्तु सुखिनः" light />
-          </p>
+          <h2 className="mt-8 font-display text-lg text-gold-soft">Get the latest updates</h2>
+          <p className="mt-1 max-w-sm text-ivory/75">Follow us so you never miss a festival date, a program change or a live stream.</p>
+          <a href={s.whatsapp} target="_blank" rel="noreferrer" className="btn btn-gold mt-5 gap-2">
+            <BrandIcon name="whatsapp" />
+            Join our WhatsApp channel
+          </a>
+          <ul className="mt-5 flex gap-2.5" aria-label="Follow the mandir">
+            {follow.map((f) => (
+              <li key={f.name}>
+                <a
+                  href={f.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${settings.name} on ${f.label}`}
+                  title={f.label}
+                  className="grid h-11 w-11 place-items-center rounded-full bg-white/[0.07] ring-1 ring-ivory/15 transition-all hover:-translate-y-0.5 hover:bg-gold hover:text-ink"
+                >
+                  <BrandIcon name={f.name} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        
         </div>
 
-        <div className="space-y-5 md:col-span-4">
-          <div>
-            <h2 className="font-display text-lg text-gold-soft">Visit</h2>
-            <a href={settings.mapsUrl} target="_blank" rel="noreferrer" className="link-underline mt-1 inline">
-              {settings.address}
-            </a>
-            <p className="mt-1 text-ivory/80">{settings.hours.label}</p>
-            <p className="text-ivory/80">Aarti at 8 am, 12 pm and 7 pm</p>
-          </div>
-          <div>
-            <h2 className="font-display text-lg text-gold-soft">Contact</h2>
-            <a href={settings.phoneHref} className="link-underline">{settings.phone}</a>
-            <br />
-            <a href={`mailto:${settings.email}`} className="link-underline">{settings.email}</a>
-          </div>
+        <div className="md:col-span-4">
+          <h2 className="font-display text-lg text-gold-soft">Visit</h2>
+          <a href={settings.mapsUrl} target="_blank" rel="noreferrer" className="link-underline mt-1 inline">
+            {settings.address}
+          </a>
+          <p className="mt-1 text-ivory/80">{settings.hours.label}</p>
+          <p className="text-ivory/80">Aarti at 8 am, 12 pm and 7 pm</p>
         </div>
 
         <div className="md:col-span-3">
-          <h2 className="font-display text-lg text-gold-soft">Stay close</h2>
-          <ul className="mt-2 space-y-1.5">
-            <li><a className="link-underline" href={s.whatsapp} target="_blank" rel="noreferrer">Mandir WhatsApp channel</a></li>
-            <li><a className="link-underline" href={s.whatsappVolunteers} target="_blank" rel="noreferrer">Volunteer WhatsApp channel</a></li>
-            <li><a className="link-underline" href={s.youtube} target="_blank" rel="noreferrer">YouTube</a></li>
-            <li><a className="link-underline" href={s.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
-            <li><a className="link-underline" href={s.facebook} target="_blank" rel="noreferrer">Facebook</a></li>
-          </ul>
+          <h2 className="font-display text-lg text-gold-soft">Contact</h2>
+          <a href={settings.phoneHref} className="link-underline">{settings.phone}</a>
+          <br />
+          <a href={`mailto:${settings.email}`} className="link-underline">{settings.email}</a>
+          <p className="mt-4 text-sm text-ivory/70">
+            Want to help?{" "}
+            <a href={s.whatsappVolunteers} target="_blank" rel="noreferrer" className="link-underline">
+              Join the volunteer channel
+            </a>
+          </p>
         </div>
 
-        <nav aria-label="Footer" className="border-t border-ivory/15 pt-8 md:col-span-12">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ivory/75">
-            {nav.map((n) => (
-              <li key={n.label}><Link href={n.href} className="hover:text-gold">{n.label}</Link></li>
-            ))}
-            <li><Link href="/halls" className="hover:text-gold">Hall rentals</Link></li>
-            <li><Link href="/gallery" className="hover:text-gold">Gallery</Link></li>
-            {features.world && <li><Link href="/world" className="hover:text-gold">3D world</Link></li>}
-            <li className="ml-auto text-ivory/50">© {2026} Brampton Triveni Mandir</li>
-          </ul>
-        </nav>
-
-        <div className="flex flex-col items-center justify-center gap-3 border-t border-ivory/10 pt-8 text-center text-sm text-ivory/60 md:col-span-12">
-          <p>
-            Thoughtfully designed and developed by <span className="font-semibold text-ivory">{settings.developer.name}</span>
-          </p>
-          <div className="flex items-center gap-2">
-            <a href={settings.developer.linkedin} target="_blank" rel="noreferrer" aria-label={`${settings.developer.name} on LinkedIn`} className="grid h-10 w-10 place-items-center rounded-full bg-white/[0.06] ring-1 ring-ivory/15 transition-all hover:-translate-y-0.5 hover:bg-gold hover:text-ink">
-              <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor" aria-hidden>
-                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11z" />
-              </svg>
+        <div className="border-t border-ivory/15 pt-7 md:col-span-12">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-ivory/75 md:justify-start">
+              {nav.map((n) => (
+                <li key={n.label}><Link href={n.href} className="hover:text-gold">{n.label}</Link></li>
+              ))}
+              <li><Link href="/halls" className="hover:text-gold">Hall rentals</Link></li>
+              <li><Link href="/gallery" className="hover:text-gold">Gallery</Link></li>
+              {features.world && <li><Link href="/world" className="hover:text-gold">3D world</Link></li>}
+            </ul>
+          </nav>
+          {/* kept clear of the floating back-to-top and helpdesk buttons on the right */}
+          <div className="mt-5 flex flex-col items-center gap-2 px-16 text-center text-sm text-ivory/55 md:flex-row md:justify-between md:pl-0 md:pr-20 md:text-left">
+            <p>© {2026} {settings.fullName}</p>
+            <a href={settings.developer.linkedin} target="_blank" rel="noreferrer" className="group inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 transition-colors hover:text-ivory">
+              Thoughtfully designed and developed by <span className="font-semibold text-ivory">{settings.developer.name}</span>
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-white/[0.07] ring-1 ring-ivory/15 transition-colors group-hover:bg-gold group-hover:text-ink">
+                <BrandIcon name="linkedin" className="h-3.5 w-3.5" />
+              </span>
             </a>
           </div>
         </div>
