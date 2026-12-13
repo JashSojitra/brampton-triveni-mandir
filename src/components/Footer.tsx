@@ -6,7 +6,6 @@ import { BrandIcon, type Brand } from "./ui/SocialIcons";
 export default function Footer() {
   const s = settings.social;
   const follow: { name: Brand; label: string; href: string }[] = [
-    { name: "whatsapp", label: "WhatsApp channel", href: s.whatsapp },
     { name: "youtube", label: "YouTube", href: s.youtube },
     { name: "instagram", label: "Instagram", href: s.instagram },
     { name: "facebook", label: "Facebook", href: s.facebook },
@@ -64,8 +63,8 @@ export default function Footer() {
         <div className="md:col-span-6 xl:col-span-3">
           <h2 className="font-display text-lg text-gold-soft">Get the latest updates</h2>
           <p className="mt-1 text-ivory/75">Follow us so you never miss a festival date, a program change or a live stream.</p>
-          <a href={s.whatsapp} target="_blank" rel="noreferrer" className="btn btn-gold mt-5 gap-2">
-            <BrandIcon name="whatsapp" />
+          <a href={s.whatsapp} target="_blank" rel="noreferrer" className="btn btn-gold mt-5 gap-2 whitespace-nowrap !px-4 !py-2 text-sm">
+            <BrandIcon name="whatsapp" className="h-4 w-4" />
             Join our WhatsApp channel
           </a>
           <ul className="mt-4 flex gap-2.5" aria-label="Follow the mandir">
