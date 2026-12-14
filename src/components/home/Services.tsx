@@ -21,8 +21,8 @@ export default function Services() {
           <ul className="border-t border-ink/15">
             {services.map((s) => (
               <li key={s.name} className="group border-b border-ink/15 py-5">
-                <h3 className="font-display text-[1.45rem] leading-tight transition-colors group-hover:text-terra-deep">{s.name}</h3>
-                <p className="mt-1 text-[0.95rem] text-ink/65">{s.note}</p>
+                <h3 className="font-display text-2xl leading-tight transition-colors group-hover:text-terra-deep">{s.name}</h3>
+                <p className="mt-1 text-base text-ink/65">{s.note}</p>
               </li>
             ))}
           </ul>

@@ -65,7 +65,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative isolate block whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-semibold transition-colors ${
+                    className={`relative isolate block whitespace-nowrap rounded-full px-3 py-2 text-base font-semibold transition-colors ${
                       light ? (active ? "text-ink" : "text-ivory/90 hover:text-gold") : active ? "text-ivory" : "text-ink/85 hover:text-terra-deep"
                     }`}
                   >
@@ -98,8 +98,8 @@ export default function Header() {
               </Link>
             </Magnetic>
             <Magnetic>
-              <Link href="/get-involved#donate" className="btn btn-gold group !py-2.5">
-                <Bell className="h-4 w-4 origin-top transition-transform group-hover:animate-[swing_0.9s_ease-in-out]" />
+              <Link href="/get-involved#donate" className="btn btn-gold group !gap-2 !px-4 !py-2 !text-sm sm:!gap-[0.6rem] sm:!px-[1.4rem] sm:!py-2.5 sm:!text-base">
+                <Bell className="h-4 w-4 origin-top transition-transform group-hover:animate-[swing_0.9s_ease-in-out] max-[380px]:hidden" />
                 Donate
               </Link>
             </Magnetic>

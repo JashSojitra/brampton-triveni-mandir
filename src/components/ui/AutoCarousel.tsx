@@ -78,7 +78,15 @@ export default function AutoCarousel({
     >
       <div className={`relative h-full w-full overflow-hidden bg-night ${frameClassName}`}>
         <AnimatePresence initial={false}>
-          <motion.div key={p.src + i} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: "easeInOut" }}>
+          {/* the new photo fades in on top while the old one stays put underneath, so the background never flashes through */}
+          <motion.div
+            key={p.src + i}
+            className="absolute inset-0"
+            initial={{ opacity: 0, zIndex: 1 }}
+            animate={{ opacity: 1, zIndex: 1 }}
+            exit={{ opacity: 1, zIndex: 0, transition: { duration: 0.9 } }}
+            transition={{ duration: 0.9, ease: "easeInOut" }}
+          >
             {/* soft fill behind photos that don't match the frame's shape */}
             <Image src={p.src} alt="" fill sizes="20vw" className="scale-125 object-cover opacity-60 blur-2xl" aria-hidden />
             <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: interval / 1000 + 1, ease: "linear" }}>
@@ -86,8 +94,8 @@ export default function AutoCarousel({
             </motion.div>
           </motion.div>
         </AnimatePresence>
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-night/45 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-night/70 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 scrim-down [--scrim-a:0.5]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 scrim-up [--scrim-a:0.75]" />
 
         {/* story-style progress */}
         <div className="absolute inset-x-4 top-4 flex gap-1.5" aria-hidden>

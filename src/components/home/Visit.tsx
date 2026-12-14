@@ -40,7 +40,7 @@ export default function Visit() {
               </dd>
             </div>
           </dl>
-          <p className="mt-10 max-w-lg rounded-2xl bg-sand px-5 py-4 text-[0.95rem] text-ink/80">
+          <p className="mt-10 max-w-lg rounded-2xl bg-sand px-5 py-4 text-base text-ink/80">
             First time here? Please remove your shoes at the shoe room, dress modestly, and keep phones on silent in the mandir hall.
           </p>
         </div>

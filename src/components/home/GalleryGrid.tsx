@@ -32,7 +32,7 @@ export default function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                 className="block w-full transition-transform duration-[1.1s] ease-[var(--ease-river)] group-hover:scale-[1.06]"
               />
               {p.caption && (
-                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-night/85 to-transparent p-4 pt-10 text-left text-sm text-ivory transition-transform duration-500 group-hover:translate-y-0">
+                <span className="absolute inset-x-0 bottom-0 translate-y-full scrim-up p-4 pt-10 text-left text-sm text-ivory transition-transform duration-500 group-hover:translate-y-0">
                   {p.caption}
                 </span>
               )}
@@ -53,7 +53,7 @@ export default function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
             exit={{ opacity: 0 }}
             onClick={() => setOpen(null)}
           >
-            <motion.img layoutId={`photo-${open}`} src={photos[open].src} alt={photos[open].caption ?? ""} className="max-h-[86vh] max-w-full rounded-xl object-contain" onClick={(e) => e.stopPropagation()} />
+            <motion.img layoutId={`photo-${open}`} src={photos[open].src} alt={photos[open].caption ?? ""} className="max-h-[86svh] max-w-full rounded-xl object-contain" onClick={(e) => e.stopPropagation()} />
             <div className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-3 text-ivory" onClick={(e) => e.stopPropagation()}>
               <button type="button" className="btn btn-ghost-light !py-2" onClick={() => setOpen((open - 1 + photos.length) % photos.length)}>
                 Previous

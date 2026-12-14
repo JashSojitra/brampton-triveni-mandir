@@ -13,8 +13,8 @@ export default function Logo({ light = false }: { light?: boolean }) {
         className="h-10 w-auto transition-transform duration-700 ease-[var(--ease-river)] group-hover:rotate-[24deg]"
       />
       <span className={`font-display leading-none ${light ? "text-ivory" : "text-ink"}`}>
-        <span className="block text-[0.72rem] tracking-[0.02em] opacity-75">Brampton</span>
-        <span className="block text-[1.15rem] font-medium">Triveni Mandir</span>
+        <span className="block text-sm tracking-[0.02em] opacity-75">Brampton</span>
+        <span className="block whitespace-nowrap text-base font-medium sm:text-lg">Triveni Mandir</span>
       </span>
     </Link>
   );

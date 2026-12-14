@@ -60,7 +60,7 @@ function PhotoStage({ active }: { active: number }) {
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 18 }}
-        className="font-display absolute -bottom-5 -left-3 z-10 rounded-full bg-gold px-5 py-2 text-2xl font-black tracking-[-0.03em] text-ink shadow-lg"
+        className="font-display absolute -bottom-5 -left-3 z-10 rounded-full bg-gold px-5 py-2 text-2xl font-black tracking-[-0.03em] text-ink shadow-[0_10px_24px_-8px_rgba(171,114,95,.6)]"
       >
         {step.year}
       </motion.span>
@@ -131,9 +131,9 @@ export default function Projects() {
               <span className="absolute bottom-4 left-[7px] top-4 w-[2px] bg-ink/10" aria-hidden />
               <motion.span className="absolute left-[7px] top-4 w-[2px] origin-top bg-gradient-to-b from-gold to-terra" style={{ scaleY: line, bottom: 16 }} aria-hidden />
               {shivaJourney.map((s, i) => (
-                <li key={s.year} className="journey-step relative pb-20 pl-10 last:pb-0 md:pb-[28vh]">
+                <li key={s.year} className="journey-step relative pb-20 pl-10 last:pb-0 md:pb-[28svh]">
                   <span className={`absolute left-0 top-2 h-4 w-4 rounded-full border-2 transition-all duration-500 ${i <= active ? "scale-110 border-gold bg-gold" : "border-ink/25 bg-ivory"}`} aria-hidden />
-                  <p className={`font-display text-[clamp(2.4rem,4vw,3.6rem)] font-black leading-none tracking-[-0.04em] transition-colors duration-500 ${i === active ? "text-terra-deep" : "text-ink/30"}`}>{s.year}</p>
+                  <p className={`font-display text-4xl font-black leading-none tracking-[-0.04em] transition-colors duration-500 ${i === active ? "text-terra-deep" : "text-ink/30"}`}>{s.year}</p>
                   <p className={`t-lede mt-3 max-w-md transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-55"}`}>{s.text}</p>
                   {/* on phones the photos sit inline with each year */}
                   {s.photos.length > 0 && (

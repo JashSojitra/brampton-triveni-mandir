@@ -39,7 +39,7 @@ function Card({ it, i, onOpen }: { it: WhatsOnItem; i: number; onOpen: () => voi
             sizes="(min-width: 768px) 30vw, 70vw"
             className={`transition-transform duration-[1.1s] ease-[var(--ease-river)] group-hover:scale-[1.04] ${fits ? "object-cover" : "object-contain"}`}
           />
-          {it.tag && <span className="absolute left-3 top-3 rounded-full bg-ivory/95 px-2.5 py-1 text-[0.72rem] font-bold text-ink shadow-sm">{it.tag}</span>}
+          {it.tag && <span className="absolute left-3 top-3 rounded-full bg-ivory/95 px-2.5 py-1 text-sm font-bold text-ink shadow-[0_2px_8px_-2px_rgba(12,36,51,.35)]">{it.tag}</span>}
           <span className="absolute bottom-3 right-3 grid h-9 w-9 translate-y-2 place-items-center rounded-full bg-ink text-ivory opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100" aria-hidden>
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <path d="M15 4h5v5M20 4l-7 7M9 20H4v-5M4 20l7-7" />
@@ -47,8 +47,8 @@ function Card({ it, i, onOpen }: { it: WhatsOnItem; i: number; onOpen: () => voi
           </span>
         </span>
         <span className="mt-3 block px-0.5">
-          {it.when && <span className="block text-[0.8rem] font-bold text-terra-deep">{it.when}</span>}
-          <span className="font-display mt-0.5 block text-[1.15rem] font-extrabold leading-snug tracking-[-0.01em] group-hover:underline group-hover:decoration-gold group-hover:decoration-2 group-hover:underline-offset-4">{it.title}</span>
+          {it.when && <span className="block text-sm font-bold text-terra-deep">{it.when}</span>}
+          <span className="font-display mt-0.5 block text-lg font-extrabold leading-snug tracking-[-0.01em] group-hover:underline group-hover:decoration-gold group-hover:decoration-2 group-hover:underline-offset-4">{it.title}</span>
         </span>
       </button>
     </motion.li>
@@ -169,8 +169,16 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
         className="grid max-h-[92svh] w-full max-w-5xl overflow-hidden rounded-t-[1.8rem] bg-ivory md:grid-cols-[1.25fr_1fr] md:rounded-[1.8rem]"
       >
         <div className="relative min-h-[46svh] bg-night md:min-h-[70svh]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={it.image} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+          {/* crossfade: the next flyer fades in over the current one, so the dark background never flashes */}
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={it.image}
+              className="absolute inset-0"
+              initial={{ opacity: 0, zIndex: 1 }}
+              animate={{ opacity: 1, zIndex: 1 }}
+              exit={{ opacity: 1, zIndex: 0, transition: { duration: 0.3 } }}
+              transition={{ duration: 0.3 }}
+            >
               <Image src={it.image} alt="" fill sizes="20vw" className="scale-125 object-cover opacity-40 blur-2xl" aria-hidden />
               <Image src={it.image} alt={it.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-contain p-3 md:p-6" />
             </motion.div>

@@ -45,7 +45,7 @@ export default function Give() {
               {sponsorship.map((t) => (
                 <li key={t.name} className="py-4">
                   <span className="font-display block text-xl">{t.name}</span>
-                  <span className="text-[0.95rem] text-ink/65">{t.detail}</span>
+                  <span className="text-base text-ink/65">{t.detail}</span>
                 </li>
               ))}
             </ul>

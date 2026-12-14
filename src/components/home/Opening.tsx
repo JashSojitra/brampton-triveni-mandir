@@ -122,7 +122,7 @@ export default function Opening() {
   );
 
   return (
-    <section ref={root} aria-label="Welcome" className="on-night relative h-[200vh] bg-[#0b2232] text-ivory">
+    <section ref={root} aria-label="Welcome" className="on-night relative h-[200svh] bg-[#0b2232] text-ivory">
       <div className="grain sticky top-0 h-[100svh] overflow-hidden">
         {/* the stage keeps the photo's proportions and sits on the bottom edge */}
         <div ref={stage} className="absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100vw,177.7svh)] -translate-x-1/2 [container-type:inline-size] max-md:portrait:bottom-auto max-md:portrait:top-[max(76px,11svh)] max-md:portrait:w-[205vw]">
@@ -130,7 +130,7 @@ export default function Opening() {
             <Image src="/img/approach/back.webp" alt="" fill priority sizes="100vw" className="object-cover" />
           </div>
           {/* on phones the stage starts partway down; melt its top edge into the night sky */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-[30%] bg-gradient-to-b from-[#0b2232] to-transparent max-md:portrait:block" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-[30%] scrim-down scrim-hero max-md:portrait:block" />
           {/* dusk wash over the sky so the light type reads */}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,24,36,.8)_0%,rgba(12,36,51,.4)_30%,rgba(12,36,51,0)_52%)]" />
 
@@ -170,7 +170,7 @@ export default function Opening() {
           <div className="layer-fore absolute left-0 top-[81.83%] h-[18.17%] w-full origin-bottom">
             <Image src="/img/approach/fore.webp" alt="" fill sizes="100vw" className="object-cover" />
           </div>
-          <div className="absolute inset-x-0 bottom-0 hidden h-[24%] bg-gradient-to-t from-[#0b2232] to-transparent max-md:portrait:block" />
+          <div className="absolute inset-x-0 bottom-0 hidden h-[24%] scrim-up scrim-hero max-md:portrait:block" />
         </div>
 
         {/* the window into the mandir */}
@@ -180,18 +180,18 @@ export default function Opening() {
         </div>
 
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_55%,rgba(7,24,36,.55)_100%)]" />
-        <div className="copy-out pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-night via-night/70 to-transparent max-md:portrait:h-[50%]" />
+        <div className="copy-out pointer-events-none absolute inset-x-0 bottom-0 h-[42%] scrim-up [--scrim-a:1] max-md:portrait:h-[50%]" />
         <div className="copy-out pointer-events-none absolute bottom-0 left-0 h-[70%] w-[70%] bg-[radial-gradient(70%_70%_at_0%_100%,rgba(7,24,36,.75),transparent)] max-md:portrait:hidden" />
 
         {/* one slim bar along the bottom: it never reaches the title, whatever the screen shape */}
         <div className="copy-out absolute inset-x-0 bottom-0 z-10">
           {/* on phones the bottom action bar sits over this corner, so the copy clears it */}
           <div className="mx-auto flex max-w-[92rem] flex-col gap-5 px-5 pb-[6.5rem] md:flex-row md:items-end md:justify-between md:px-8 md:pb-8">
-            <p className="in max-w-[27rem] text-[1.05rem] leading-snug text-ivory md:text-[1.15rem] [text-shadow:0_2px_18px_rgba(7,24,36,.85)]">
+            <p className="in max-w-[27rem] text-base leading-snug text-ivory md:text-lg [text-shadow:0_2px_18px_rgba(7,24,36,.85)]">
               <span className="font-semibold">A Hindu mandir and community centre in Brampton.</span>{" "}
               <span className="text-ivory/85">Open every day, 8 am to 9 pm.</span>
             </p>
-            <a href="#whats-on" className="in hidden shrink-0 items-center gap-3 self-center rounded-full py-2 pl-2 pr-4 text-[0.82rem] font-semibold text-ivory/90 transition-colors hover:text-gold lg:flex">
+            <a href="#whats-on" className="in hidden shrink-0 items-center gap-3 self-center rounded-full py-2 pl-2 pr-4 text-sm font-semibold text-ivory/90 transition-colors hover:text-gold lg:flex">
               <span className="grid h-9 w-6 shrink-0 justify-center rounded-full pt-1.5 ring-1 ring-ivory/60" aria-hidden>
                 <span className="block h-2 w-1 animate-[wheel_1.6s_ease-in-out_infinite] rounded-full bg-gold" />
               </span>

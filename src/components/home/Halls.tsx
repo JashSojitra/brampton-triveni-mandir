@@ -70,7 +70,7 @@ function Occasions() {
       <ul className="mt-3 border-t border-ivory/15">
         {occasions.map((o, i) => (
           <li key={o.label} onPointerEnter={() => setActive(i)} className="border-b border-ivory/15">
-            <span className={`font-display block py-4 text-[clamp(1.6rem,3.6vw,3.2rem)] leading-tight transition-all duration-500 ${active === null || active === i ? "text-ivory" : "text-ivory/30"} ${active === i ? "md:translate-x-6" : ""}`}>
+            <span className={`font-display block py-4 text-4xl leading-tight transition-all duration-500 ${active === null || active === i ? "text-ivory" : "text-ivory/30"} ${active === i ? "md:translate-x-6" : ""}`}>
               {o.label}
             </span>
           </li>

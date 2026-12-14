@@ -22,18 +22,25 @@ import SiteAnalytics from "@/components/SiteAnalytics";
 import { settings } from "@/content/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bramptontrivenimandir.com"),
+  // link previews need absolute URLs: the production domain Vercel reports (the custom domain once it's attached)
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://bramptontrivenimandir.com",
+  ),
   title: {
     default: "Brampton Triveni Mandir and Community Centre",
     template: "%s | Brampton Triveni Mandir",
   },
   description:
     "A Hindu mandir and community centre in Brampton, Ontario. Daily aarti, weekly satsang, festivals, classes, pujas and hall rentals for weddings and celebrations.",
+  // the share image is src/app/opengraph-image.jpg (1200×630), picked up automatically
   openGraph: {
+    type: "website",
+    locale: "en_CA",
+    siteName: "Brampton Triveni Mandir",
     title: "Brampton Triveni Mandir",
     description: "Where three rivers meet. Daily aarti, festivals, classes and hall rentals in Brampton.",
-    images: ["/img/festival-crowd-2.webp"],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

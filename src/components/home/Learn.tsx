@@ -33,7 +33,7 @@ function ClassCard({ c }: { c: WhatsOnItem }) {
         {c.tag && <span className="absolute left-3 top-3 rounded-full bg-ivory/95 px-3 py-1 text-xs font-bold text-ink">{c.tag}</span>}
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-6">
-        <h3 className="font-display text-[1.45rem] font-extrabold leading-tight">{c.title}</h3>
+        <h3 className="font-display text-2xl font-extrabold leading-tight">{c.title}</h3>
         {c.when && (
           <p className="mt-2 flex items-start gap-2 font-semibold text-terra-deep">
             <svg viewBox="0 0 24 24" className="mt-[3px] h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
@@ -43,7 +43,7 @@ function ClassCard({ c }: { c: WhatsOnItem }) {
             {c.when}
           </p>
         )}
-        {c.detail && <p className="mt-2 text-[0.95rem] text-ink/70">{c.detail}</p>}
+        {c.detail && <p className="mt-2 text-base text-ink/70">{c.detail}</p>}
         {c.action && (
           <div className="mt-auto pt-5">
             <a href={c.action.href} className="btn btn-gold">

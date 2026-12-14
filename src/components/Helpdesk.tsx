@@ -138,7 +138,7 @@ export default function Helpdesk() {
         {!open && (
           <span
             aria-hidden
-            className={`pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-sm font-bold text-ivory shadow-lg transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${intro ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
+            className={`pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-sm font-bold text-ivory shadow-[0_10px_24px_-10px_rgba(12,36,51,.6)] transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${intro ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
           >
             {ui("open", lang)}
           </span>
@@ -176,7 +176,7 @@ export default function Helpdesk() {
                       setLang(g.id);
                       picked.current = true;
                     }}
-                    className={`rounded-full px-3 py-1 text-[13px] font-bold transition-colors ${lang === g.id ? "bg-gold text-ink" : "bg-ivory/10 text-ivory/75 hover:text-ivory"}`}
+                    className={`rounded-full px-3 py-1 text-sm font-bold transition-colors ${lang === g.id ? "bg-gold text-ink" : "bg-ivory/10 text-ivory/75 hover:text-ivory"}`}
                   >
                     {g.label}
                   </button>
@@ -187,7 +187,7 @@ export default function Helpdesk() {
             <div ref={list} className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
               {msgs.map((m) => (
                 <motion.div key={m.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={m.from === "me" ? "flex justify-end" : "flex"}>
-                  <div className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-[0.95rem] leading-relaxed ${m.from === "me" ? "rounded-br-md bg-ink text-ivory" : "rounded-bl-md bg-sand"}`}>
+                  <div className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-base leading-relaxed ${m.from === "me" ? "rounded-br-md bg-ink text-ivory" : "rounded-bl-md bg-sand"}`}>
                     <p className="whitespace-pre-line">{m.reply.text}</p>
                     {m.reply.links && (
                       <div className="mt-2.5 flex flex-wrap gap-2">
@@ -235,7 +235,7 @@ export default function Helpdesk() {
                 placeholder={ui("placeholder", lang)}
                 aria-label={ui("placeholder", lang)}
                 maxLength={300}
-                className="min-w-0 flex-1 rounded-full bg-sand px-4 py-2.5 text-[16px] outline-none ring-gold/60 placeholder:text-ink/45 focus:ring-2 md:text-[0.95rem]"
+                className="min-w-0 flex-1 rounded-full bg-sand px-4 py-2.5 text-base outline-none ring-gold/60 placeholder:text-ink/45 focus:ring-2 md:text-base"
               />
               <button type="submit" aria-label={ui("send", lang)} disabled={!text.trim() || typing} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold text-ink transition-opacity disabled:opacity-40">
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -243,7 +243,7 @@ export default function Helpdesk() {
                 </svg>
               </button>
             </form>
-            <p className="px-5 pb-3 text-[11px] leading-snug text-ink/50">{ui(aiOn ? "noteAi" : "note", lang)}</p>
+            <p className="px-5 pb-3 text-sm leading-snug text-ink/50">{ui(aiOn ? "noteAi" : "note", lang)}</p>
           </motion.section>
         )}
       </AnimatePresence>

@@ -1,6 +1,23 @@
 @import "tailwindcss";
 
 @theme {
+  /* text scale: four text sizes; titles use the three display sizes below (.t-1, .t-2, .t-hero) */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.2;
+  --text-4xl: clamp(1.9rem, 3.2vw, 2.9rem); /* same as .t-2 */
+  --text-4xl--line-height: 1;
+  --text-5xl: clamp(2.6rem, 5.6vw, 5.4rem); /* same as .t-1 */
+  --text-5xl--line-height: 0.95;
   --color-gold: #e6bc2e;
   --color-gold-soft: #f3dc8c;
   --color-ganga: #3e94b8;
@@ -101,13 +118,13 @@ body {
   letter-spacing: -0.025em;
 }
 .t-3 {
-  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  font-size: var(--text-2xl);
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.015em;
 }
 .t-lede {
-  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-size: var(--text-lg);
   line-height: 1.55;
 }
 .measure {
@@ -127,7 +144,8 @@ body {
   border-radius: 999px;
   padding: 0.85rem 1.4rem;
   font-weight: 650;
-  font-size: 0.98rem;
+  font-size: var(--text-base);
+  white-space: nowrap; /* button labels never wrap onto two lines */
   transition: background-color 0.3s var(--ease-river), color 0.3s var(--ease-river), transform 0.3s var(--ease-river);
   will-change: transform;
 }
@@ -314,5 +332,25 @@ html.world-mode body {
 @layer base {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Eased scrims: a fade with many stops on an ease curve, so there's no visible edge where it ends.
+   Set --scrim to an "r g b" colour (default: night) and --scrim-a to the strongest opacity. */
+@layer utilities {
+  .scrim-up,
+  .scrim-down {
+    --scrim: 12 36 51;
+    --scrim-a: 0.85;
+  }
+  .scrim-up {
+    background-image: linear-gradient(to top, rgb(var(--scrim) / var(--scrim-a)) 0%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.738)) 19%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.541)) 34%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.382)) 47%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.278)) 56.5%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.194)) 65%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.126)) 73%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.075)) 80.2%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.042)) 86.1%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.021)) 91%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.008)) 95.2%, rgb(var(--scrim) / 0) 100%);
+  }
+  .scrim-down {
+    background-image: linear-gradient(to bottom, rgb(var(--scrim) / var(--scrim-a)) 0%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.738)) 19%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.541)) 34%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.382)) 47%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.278)) 56.5%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.194)) 65%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.126)) 73%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.075)) 80.2%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.042)) 86.1%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.021)) 91%, rgb(var(--scrim) / calc(var(--scrim-a) * 0.008)) 95.2%, rgb(var(--scrim) / 0) 100%);
+  }
+  .scrim-hero {
+    --scrim: 11 34 50;
+    --scrim-a: 1;
   }
 }

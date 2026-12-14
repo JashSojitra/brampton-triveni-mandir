@@ -29,7 +29,7 @@ export default function CopyButton({ value, label, toastTitle = "Copied", light 
       }`}
       aria-label={`Copy ${label ?? value}`}
     >
-      <span className="min-w-0 break-all text-[0.95em] leading-snug">{value}</span>
+      <span className="min-w-0 break-all leading-snug">{value}</span>
       <span className={`relative grid h-8 min-w-[5.2rem] shrink-0 place-items-center overflow-hidden rounded-full px-3 text-xs ${done ? "bg-leaf text-ink" : light ? "bg-ivory/10 text-ivory" : "bg-ink text-ivory"}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={done ? "d" : "c"} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.2 }}>

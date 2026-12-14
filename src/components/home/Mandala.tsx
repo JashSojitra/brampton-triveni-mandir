@@ -63,7 +63,7 @@ export default function Mandala() {
   return (
     <section ref={ref} aria-label="Triveni in numbers" className="relative overflow-hidden bg-sand py-24 md:py-32">
       <div className="overflow-hidden border-y border-terra/20 py-5" aria-hidden>
-        <div className="mantra-track flex w-max gap-14 whitespace-nowrap font-deva text-[clamp(1.6rem,3vw,2.6rem)] text-terra">
+        <div className="mantra-track flex w-max gap-14 whitespace-nowrap font-deva text-4xl text-terra">
           {[...mantras, ...mantras, ...mantras, ...mantras].map((m, i) => (
             <span key={i} className="flex items-center gap-14">
               {m}
@@ -91,7 +91,7 @@ export default function Mandala() {
             {settings.stats.map((s) => (
               <div key={s.label} className="flex items-baseline gap-5 border-b border-ink/12 pb-6">
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-[clamp(3rem,6vw,5.2rem)] leading-none text-terra-deep">
+                <dd className="font-display text-5xl leading-none text-terra-deep">
                   <span className="stat-num" data-to={s.value}>
                     {s.value.toLocaleString("en-CA")}
                   </span>

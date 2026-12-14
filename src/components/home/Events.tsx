@@ -126,7 +126,7 @@ export default function Events() {
               {monthly.map((m) => (
                 <li key={m.name} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-ink/15 py-4">
                   <span className="font-display text-xl">{m.name}</span>
-                  <span className="text-[0.95rem] text-ink/65">{m.note}</span>
+                  <span className="text-base text-ink/65">{m.note}</span>
                 </li>
               ))}
             </ul>
@@ -140,7 +140,7 @@ export default function Events() {
                     <Image src={c.image} alt="" fill sizes="(min-width: 768px) 22vw, 45vw" className="object-cover transition-transform duration-[1.1s] ease-[var(--ease-river)] group-hover:scale-105" />
                   </div>
                   <p className="font-display mt-3 text-xl">{c.name}</p>
-                  <p className="text-[0.95rem] text-ink/65">{c.note}</p>
+                  <p className="text-base text-ink/65">{c.note}</p>
                 </li>
               ))}
             </ul>

@@ -91,7 +91,7 @@ export default function FestivalRiver({ showAllLink = false }: { showAllLink?: b
         ref={track}
         tabIndex={0}
         aria-label="Festivals, scroll sideways"
-        className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth md:snap-proximity pb-4 pl-12 pr-5 outline-none [scrollbar-width:none] md:gap-7 md:pl-24 [&::-webkit-scrollbar]:hidden"
+        className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth md:snap-proximity pb-4 pl-12 pr-5 [scrollbar-width:none] md:gap-7 md:pl-24 [&::-webkit-scrollbar]:hidden"
         data-lenis-prevent-horizontal
       >
         {festivals.map((f) => (
@@ -99,15 +99,15 @@ export default function FestivalRiver({ showAllLink = false }: { showAllLink?: b
             <Tilt>
               <div className="group relative h-[430px] overflow-hidden rounded-[1.6rem] bg-night text-ivory">
                 <Image src={f.image} alt="" fill sizes="330px" className="object-cover opacity-80 transition-transform duration-[1.2s] ease-[var(--ease-river)] group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
+                <div className="absolute inset-0 scrim-up [--scrim-a:0.95]" />
                 <span className="absolute left-0 top-0 h-full w-1.5" style={{ background: RIVER_COLORS[f.river as keyof typeof RIVER_COLORS] }} />
                 <div className="absolute inset-x-0 bottom-0 p-6 [transform:translateZ(40px)]">
                   <p className="text-sm font-semibold text-gold-soft">{f.season}</p>
-                  <h3 className="font-display mt-1 text-[1.75rem] font-extrabold leading-tight">{f.name}</h3>
+                  <h3 className="font-display mt-1 text-2xl font-extrabold leading-tight">{f.name}</h3>
                   <p className="mt-1 font-deva text-lg text-ivory/75" lang="hi">
                     {f.devanagari}
                   </p>
-                  <p className="mt-3 text-[0.95rem] text-ivory/85">{f.line}</p>
+                  <p className="mt-3 text-base text-ivory/85">{f.line}</p>
                 </div>
               </div>
             </Tilt>
