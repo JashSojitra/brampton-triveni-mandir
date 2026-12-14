@@ -38,17 +38,13 @@ export default function MadeBy() {
       aria-label={`Made by ${settings.developer.name}, on LinkedIn`}
       initial={false}
       animate={hidden ? { opacity: 0, y: 12, pointerEvents: "none" } : { opacity: 1, y: 0, pointerEvents: "auto" }}
-      className="group fixed bottom-8 left-8 z-30 hidden items-center rounded-full bg-ivory/90 p-1.5 text-xs font-semibold text-ink/70 shadow-[0_8px_24px_-10px_rgba(12,36,51,.45)] ring-1 ring-ink/10 backdrop-blur transition-colors hover:bg-ink hover:text-ivory md:flex"
+      className="group fixed bottom-8 left-8 z-30 hidden items-center gap-2 rounded-full bg-ivory/90 py-2 pl-4 pr-3 text-sm font-semibold text-ink/75 shadow-[0_8px_24px_-10px_rgba(12,36,51,.45)] ring-1 ring-ink/10 backdrop-blur transition-colors hover:bg-ink hover:text-ivory md:flex"
     >
-      <span className="grid h-6 w-6 place-items-center rounded-full bg-[#0a66c2] text-white">
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
-          <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11z" />
-        </svg>
-      </span>
-      {/* just the icon until hovered, so it doesn't sit over the page */}
-      <span className="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-300 group-hover:max-w-[8rem] group-hover:pl-2 group-hover:pr-2 group-focus-visible:max-w-[8rem] group-focus-visible:pl-2 group-focus-visible:pr-2">
-        Made by {first}
-      </span>
+      Made by {first}
+      {/* folded hands, namaste (hands-praying from Phosphor Icons, MIT licence) */}
+      <svg viewBox="0 0 256 256" className="h-5 w-5 text-terra-deep transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-gold" fill="currentColor" aria-hidden>
+        <path d="M235.32,180l-36.24-36.25L162.62,23.46A21.76,21.76,0,0,0,128,12.93,21.76,21.76,0,0,0,93.38,23.46L56.92,143.76,20.68,180a16,16,0,0,0,0,22.62l32.69,32.69a16,16,0,0,0,22.63,0L124.28,187a40.68,40.68,0,0,0,3.72-4.29,40.68,40.68,0,0,0,3.72,4.29L180,235.32a16,16,0,0,0,22.63,0l32.69-32.69A16,16,0,0,0,235.32,180ZM64.68,224,32,191.32l12.69-12.69,32.69,32.69ZM120,158.75a23.85,23.85,0,0,1-7,17L88.68,200,56,167.32l13.65-13.66a8,8,0,0,0,2-3.34l37-122.22A5.78,5.78,0,0,1,120,29.78Zm23,17a23.85,23.85,0,0,1-7-17v-129a5.78,5.78,0,0,1,11.31-1.68l37,122.22a8,8,0,0,0,2,3.34l14.49,14.49-33.4,32ZM191.32,224l-12.56-12.57,33.39-32L224,191.32Z" />
+      </svg>
     </motion.a>
   );
 }
