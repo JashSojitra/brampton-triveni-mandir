@@ -20,7 +20,7 @@ async function Body({ searchParams }: { searchParams: Promise<{ id?: string }> }
           <>
             <h1 className={h1}>Popup</h1>
             <p className="mt-2 max-w-2xl text-ink/70">
-              A popup for one big event. Visitors see it once, a few seconds after they arrive, and it stays away for three days after they close it.
+              One popup at a time: an event with a Register button, or an announcement everyone should see. Visitors see it once, a few seconds after they arrive, and it stays away for three days after they close it.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {all.map((p) => {
@@ -31,6 +31,7 @@ async function Body({ searchParams }: { searchParams: Promise<{ id?: string }> }
                     href={`/admin/popup?id=${p.id}`}
                     className={`rounded-full px-4 py-2 text-sm font-semibold ring-1 ${current?.id === p.id ? "bg-ink text-ivory ring-ink" : "bg-white ring-ink/15 hover:ring-ink"}`}
                   >
+                    {p.kind === "announcement" && <span className="mr-1 opacity-70">Announcement:</span>}
                     {p.title}
                     <span className="ml-2 opacity-70">{p.active && !ended ? "· on" : ended ? "· ended" : "· off"}</span>
                   </Link>

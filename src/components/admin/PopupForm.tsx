@@ -7,7 +7,6 @@ import { deletePopup, savePopup, type Result } from "@/app/admin/actions";
 import { useToast } from "@/components/ui/Toast";
 import type { PopupRow } from "@/lib/content";
 import ImageField from "./ImageField";
-import { BUTTONS, presetFor } from "./presets";
 import { btn, card, hint, input, label } from "./ui";
 
 export default function PopupForm({ popup }: { popup: PopupRow | null }) {
@@ -19,9 +18,10 @@ export default function PopupForm({ popup }: { popup: PopupRow | null }) {
   const [when, setWhen] = useState(popup?.when_text ?? "");
   const [detail, setDetail] = useState(popup?.detail ?? "");
   const [src, setSrc] = useState(popup?.image_url ?? "");
-  const [preset, setPreset] = useState(presetFor(popup?.cta_label ?? "", popup?.cta_href ?? ""));
-  const [ctaLabel, setCtaLabel] = useState(popup?.cta_label ?? "");
+  const [kind, setKind] = useState<"event" | "announcement">(popup?.kind ?? "event");
+  const [ctaLabel, setCtaLabel] = useState(popup?.cta_label || "Register now");
   const [ctaHref, setCtaHref] = useState(popup?.cta_href ?? "");
+  const isEvent = kind === "event";
 
   useEffect(() => {
     if (!state) return;
@@ -30,19 +30,32 @@ export default function PopupForm({ popup }: { popup: PopupRow | null }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
-  const pick = (id: string) => {
-    setPreset(id);
-    const b = BUTTONS.find((x) => x.id === id)!;
-    if (id !== "custom") {
-      setCtaLabel(b.label);
-      setCtaHref(b.href);
-    }
-  };
-
   return (
     <form action={action} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <input type="hidden" name="id" value={popup?.id ?? ""} />
+      <input type="hidden" name="kind" value={kind} />
       <div className="flex flex-col gap-6">
+        <fieldset className={card}>
+          <legend className="sr-only">Type of popup</legend>
+          <p className={label}>What kind of popup?</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {([
+              ["event", "Event", "Flyer, date and a Register button that opens your Google Form."],
+              ["announcement", "Announcement", "A message for everyone, like a spoof call warning. Just a Got it button."],
+            ] as const).map(([v, t, d]) => (
+              <label
+                key={v}
+                className={`flex cursor-pointer gap-3 rounded-xl p-4 ring-1 transition-colors ${kind === v ? "bg-gold/20 ring-2 ring-gold" : "bg-ivory ring-ink/15 hover:ring-ink/40"}`}
+              >
+                <input type="radio" name="kind_pick" value={v} checked={kind === v} onChange={() => setKind(v)} className="mt-1 h-4 w-4 accent-[var(--color-terra)]" />
+                <span>
+                  <span className="block font-semibold">{t}</span>
+                  <span className="block text-sm text-ink/65">{d}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <section className={card}>
           <label className="flex items-start gap-3">
             <input type="checkbox" name="active" defaultChecked={popup?.active ?? true} className="mt-1 h-5 w-5 accent-[var(--color-terra)]" />
@@ -53,42 +66,38 @@ export default function PopupForm({ popup }: { popup: PopupRow | null }) {
           </label>
         </section>
         <section className={card}>
-          <ImageField title="Flyer (optional)" initial={popup?.image_url ? { url: popup.image_url, w: popup.w, h: popup.h } : undefined} onChange={setSrc} />
+          <ImageField title={isEvent ? "Flyer" : "Image (optional)"} initial={popup?.image_url ? { url: popup.image_url, w: popup.w, h: popup.h } : undefined} onChange={setSrc} />
         </section>
         <section className={`${card} grid gap-5`}>
           <div>
-            <label htmlFor="p-title" className={label}>Event name</label>
-            <input id="p-title" name="title" required maxLength={160} value={title} onChange={(e) => setTitle(e.target.value)} className={input} />
+            <label htmlFor="p-title" className={label}>{isEvent ? "Event name" : "Headline"}</label>
+            <input id="p-title" name="title" required maxLength={160} value={title} onChange={(e) => setTitle(e.target.value)} className={input} placeholder={isEvent ? "Bhajan Jam" : "Beware of spoof calls"} />
           </div>
           <div>
-            <label htmlFor="p-when" className={label}>When and where</label>
-            <input id="p-when" name="when" maxLength={120} value={when} onChange={(e) => setWhen(e.target.value)} className={input} placeholder="Saturday, January 9 at the mandir" />
+            <label htmlFor="p-when" className={label}>{isEvent ? "When and where" : "Date or line under the headline (optional)"}</label>
+            <input id="p-when" name="when" maxLength={120} value={when} onChange={(e) => setWhen(e.target.value)} className={input} placeholder={isEvent ? "Saturday, January 9, 6 to 8 pm at the mandir" : "Posted December 2026"} />
           </div>
           <div>
-            <label htmlFor="p-detail" className={label}>A line or two about it</label>
-            <textarea id="p-detail" name="detail" maxLength={800} rows={3} value={detail} onChange={(e) => setDetail(e.target.value)} className={input} />
+            <label htmlFor="p-detail" className={label}>{isEvent ? "A line or two about it" : "Message"}</label>
+            <textarea id="p-detail" name="detail" maxLength={800} rows={isEvent ? 3 : 5} value={detail} onChange={(e) => setDetail(e.target.value)} className={input} />
           </div>
         </section>
-        <section className={`${card} grid gap-5`}>
-          <div>
-            <label htmlFor="p-preset" className={label}>Button</label>
-            <select id="p-preset" value={preset} onChange={(e) => pick(e.target.value)} className={input}>
-              {BUTTONS.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-            </select>
-          </div>
-          {preset !== "none" && (
-            <div className="grid gap-5 sm:grid-cols-2">
+        {isEvent && (
+          <section className={`${card} grid gap-5`}>
+            <div>
+              <label htmlFor="cta_href" className={label}>Registration link (Google Form)</label>
+              <p className={hint}>Paste the form&apos;s link. Leave it empty if people don&apos;t need to register.</p>
+              <input id="cta_href" name="cta_href" type="url" maxLength={1000} value={ctaHref} onChange={(e) => setCtaHref(e.target.value.trim())} className={input} placeholder="https://forms.gle/…" />
+            </div>
+            {ctaHref && (
               <div>
                 <label htmlFor="cta_label" className={label}>Button text</label>
                 <input id="cta_label" name="cta_label" maxLength={60} value={ctaLabel} onChange={(e) => setCtaLabel(e.target.value)} className={input} />
               </div>
-              <div>
-                <label htmlFor="cta_href" className={label}>Link</label>
-                <input id="cta_href" name="cta_href" maxLength={1000} value={ctaHref} onChange={(e) => { setCtaHref(e.target.value); setPreset("custom"); }} className={input} />
-              </div>
-            </div>
-          )}
-        </section>
+            )}
+          </section>
+        )}
+
         <section className={`${card} grid gap-5 sm:grid-cols-2`}>
           <div>
             <label htmlFor="starts_on" className={label}>First day to show it (optional)</label>
@@ -132,14 +141,20 @@ export default function PopupForm({ popup }: { popup: PopupRow | null }) {
           <div className="p-5">
             <p className="flex items-center gap-2 text-sm font-semibold text-terra-deep">
               <span className="h-2 w-2 rounded-full bg-gold" aria-hidden />
-              Coming up at the mandir
+              {isEvent ? "Coming up at the mandir" : "A message from the mandir"}
             </p>
-            <p className="mt-2 font-display text-2xl leading-tight">{title || "Event name"}</p>
+            <p className="mt-2 font-display text-2xl leading-tight">{title || (isEvent ? "Event name" : "Headline")}</p>
             {when && <p className="mt-2 text-sm font-semibold">{when}</p>}
-            {detail && <p className="mt-2 text-sm text-ink/70">{detail}</p>}
+            {detail && <p className="mt-2 whitespace-pre-line text-sm text-ink/70">{detail}</p>}
             <div className="mt-4 flex gap-2">
-              {ctaLabel && <span className="rounded-full bg-gold px-4 py-2 text-sm font-semibold">{ctaLabel}</span>}
-              <span className="px-2 py-2 text-sm font-semibold text-ink/60">Maybe later</span>
+              {isEvent && ctaHref ? (
+                <>
+                  <span className="rounded-full bg-gold px-4 py-2 text-sm font-semibold">{ctaLabel || "Register now"}</span>
+                  <span className="px-2 py-2 text-sm font-semibold text-ink/60">Maybe later</span>
+                </>
+              ) : (
+                <span className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-ivory">Got it</span>
+              )}
             </div>
           </div>
         </div>

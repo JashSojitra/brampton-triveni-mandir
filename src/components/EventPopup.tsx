@@ -115,6 +115,7 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
 
   if (!mounted) return null;
   const wide = popup.w / popup.h > 1.15;
+  const announce = popup.kind === "announcement";
   const external = /^https?:/.test(popup.cta.href);
 
   return createPortal(
@@ -139,7 +140,7 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
             exit={{ y: 40, opacity: 0, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             className={`relative flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-[1.8rem] bg-ivory text-ink shadow-[0_40px_90px_-30px_rgba(7,24,36,.8)] sm:rounded-[1.8rem] ${
-              wide ? "max-w-2xl" : "max-w-3xl md:flex-row"
+              !popup.image ? "max-w-lg" : wide ? "max-w-2xl" : "max-w-3xl md:flex-row"
             }`}
           >
             {popup.image && (
@@ -150,7 +151,7 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
                 </motion.div>
               </div>
             )}
-            <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto p-7 sm:p-9">
+            <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden p-7 sm:p-9">
               <svg className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 opacity-30" viewBox="0 0 100 100" aria-hidden>
                 <path d="M0,30 C30,25 50,45 70,50" fill="none" stroke="#3e94b8" strokeWidth="2" />
                 <path d="M40,0 C50,20 60,35 70,50" fill="none" stroke="#8ca43e" strokeWidth="2" />
@@ -167,8 +168,14 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
                 </svg>
               </button>
               <p className="flex items-center gap-2 pr-12 text-sm font-semibold text-terra-deep">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-gold" aria-hidden />
-                Coming up at the mandir
+                {announce ? (
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
+                  </svg>
+                ) : (
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-gold" aria-hidden />
+                )}
+                {announce ? "A message from the mandir" : "Coming up at the mandir"}
               </p>
               <h2 id="event-popup-title" className="font-display t-2 mt-3 pr-6">
                 {popup.title}
@@ -182,9 +189,9 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
                   {popup.when}
                 </p>
               )}
-              {popup.detail && <p className="mt-4 text-ink/75">{popup.detail}</p>}
+              {popup.detail && <p className={`mt-4 whitespace-pre-line ${announce ? "text-ink/85" : "text-ink/75"}`}>{popup.detail}</p>}
               <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
-                {popup.cta.label && popup.cta.href && (
+                {!announce && popup.cta.label && popup.cta.href && (
                   <a
                     href={popup.cta.href}
                     data-autofocus
@@ -195,9 +202,15 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
                     {popup.cta.label}
                   </a>
                 )}
-                <button type="button" onClick={close} className="btn !px-4 text-ink/70 hover:text-ink" {...(!popup.cta.label ? { "data-autofocus": true } : {})}>
-                  Maybe later
-                </button>
+                {announce || !popup.cta.href ? (
+                  <button type="button" onClick={close} data-autofocus className="btn btn-ink">
+                    Got it
+                  </button>
+                ) : (
+                  <button type="button" onClick={close} className="btn !px-4 text-ink/70 hover:text-ink">
+                    Maybe later
+                  </button>
+                )}
               </div>
             </div>
           </motion.div>

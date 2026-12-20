@@ -32,6 +32,7 @@ export type ItemRow = {
 
 export type PopupRow = {
   id: string;
+  kind: "event" | "announcement";
   title: string;
   when_text: string;
   detail: string;
@@ -67,6 +68,7 @@ export function toItem(r: ItemRow): WhatsOnItem {
 export function toPopup(r: PopupRow): FeaturedPopup {
   return {
     id: r.id,
+    kind: r.kind === "announcement" ? "announcement" : "event",
     title: r.title,
     when: r.when_text,
     detail: r.detail,

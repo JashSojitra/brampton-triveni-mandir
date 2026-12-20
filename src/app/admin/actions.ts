@@ -140,19 +140,20 @@ export async function savePopup(_: Result | null, f: FormData): Promise<Result> 
   return wrap(async () => {
     const me = await requireRole("admin");
     const id = str(f, "id", 64);
+    const kind = str(f, "kind", 20) === "announcement" ? "announcement" : "event";
     const title = str(f, "title", 160);
     if (!title) throw new Error("Add a title.");
     const image = str(f, "image", 1000);
     if (image && !safeImage(image)) throw new Error("Upload the flyer again.");
-    const label = str(f, "cta_label", 60);
-    const href = safeHref(str(f, "cta_href", 1000));
-    if (href === null) throw new Error("The button link must be a page on this site, an https:// address, an email or a phone number.");
-    if (Boolean(label) !== Boolean(href)) throw new Error("A button needs both its text and its link, or neither.");
+    // announcements carry no button; events get a Register button when a link is given
+    const href = kind === "event" ? safeHref(str(f, "cta_href", 1000)) : "";
+    if (href === null) throw new Error("The registration link must start with https:// (paste the Google Form link).");
+    const label = href ? str(f, "cta_label", 60) || "Register now" : "";
     const starts = date(str(f, "starts_on", 10));
     const ends = date(str(f, "ends_on", 10));
     if (starts && ends && starts > ends) throw new Error("The last day must be on or after the first day.");
     const active = f.get("active") === "on";
-    const vals = [title, str(f, "when", 120), str(f, "detail", 800), image, Number(f.get("w")) || 1000, Number(f.get("h")) || 1400, label, href, starts, ends, active, me.id];
+    const vals = [title, str(f, "when", 120), str(f, "detail", 800), image, Number(f.get("w")) || 1000, Number(f.get("h")) || 1400, label, href, starts, ends, active, me.id, kind];
     const client = await pool().connect();
     try {
       await client.query("BEGIN");
@@ -160,13 +161,13 @@ export async function savePopup(_: Result | null, f: FormData): Promise<Result> 
       if (active) await client.query(`UPDATE popups SET active=false WHERE active AND id::text <> $1`, [id || ""]);
       if (id) {
         const r = await client.query(
-          `UPDATE popups SET title=$1,when_text=$2,detail=$3,image_url=$4,w=$5,h=$6,cta_label=$7,cta_href=$8,starts_on=$9,ends_on=$10,active=$11,updated_by=$12,updated_at=now() WHERE id=$13`,
+          `UPDATE popups SET title=$1,when_text=$2,detail=$3,image_url=$4,w=$5,h=$6,cta_label=$7,cta_href=$8,starts_on=$9,ends_on=$10,active=$11,updated_by=$12,kind=$13,updated_at=now() WHERE id=$14`,
           [...vals, id],
         );
         if (!r.rowCount) throw new Error("That popup was deleted by someone else.");
       } else {
         await client.query(
-          `INSERT INTO popups (title,when_text,detail,image_url,w,h,cta_label,cta_href,starts_on,ends_on,active,updated_by) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+          `INSERT INTO popups (title,when_text,detail,image_url,w,h,cta_label,cta_href,starts_on,ends_on,active,updated_by,kind) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
           vals,
         );
       }

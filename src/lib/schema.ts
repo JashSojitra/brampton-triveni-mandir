@@ -75,6 +75,7 @@ CREATE TABLE IF NOT EXISTS audit_log (
 CREATE TABLE IF NOT EXISTS app_meta (key text PRIMARY KEY, value text NOT NULL);
 ALTER TABLE whats_on ADD COLUMN IF NOT EXISTS starts_at timestamptz;
 ALTER TABLE whats_on ADD COLUMN IF NOT EXISTS ends_at timestamptz;
+ALTER TABLE popups ADD COLUMN IF NOT EXISTS kind text NOT NULL DEFAULT 'event';
 `;
 
 // Bump this to swap the stored flyers for the bundled ones once (anything added in /admin is kept).

@@ -63,7 +63,7 @@ Then **Deployments → Redeploy**. Open /admin, sign in, and you're the super ad
 - **Auto take-down**: set "Take it down after" to the event date and it disappears the day after.
 - **Draft**: untick "Show on the website" to prepare something before it goes live.
 - **Order**: the arrows move items up and down the strip.
-- **Popup**: Popup → edit the current one or add a new one. Set the last day to the event day. Only one popup runs at a time. Visitors see it once, and it stays away for three days after they close it.
+- **Popup**: Popup → pick **Event** (flyer, date and a Register button that opens the Google Form) or **Announcement** (a message with just a Got it button, like a spoof call warning). Set the last day to the event day. Only one popup runs at a time. Visitors see it once, and it stays away for three days after they close it.
 - **No prices**: keep fees and rates off the site. Use the "Call the office" or "Email the office" button instead.
 
 ## Moving to the custom domain

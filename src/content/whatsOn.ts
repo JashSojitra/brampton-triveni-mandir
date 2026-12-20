@@ -234,6 +234,8 @@ export const classes: WhatsOnItem[] = [
 // The featured-event popup. Edited in the admin dashboard once the database is connected.
 export type FeaturedPopup = {
   id?: string;
+  /** "event": flyer, date and a Register button (usually a Google Form). "announcement": a message, no button. */
+  kind: "event" | "announcement";
   title: string;
   when: string;
   detail: string;
@@ -248,6 +250,7 @@ export type FeaturedPopup = {
 };
 
 export const featuredPopup: FeaturedPopup = {
+  kind: "event",
   title: "Bhajan Jam",
   when: "Saturday, January 9, 6 to 8 pm at the mandir",
   detail: "The first Bhajan Jam of the year, led by Gauri Madhurie with a full band. Register to save your spot.",
