@@ -24,7 +24,7 @@ function useOpenNow() {
 }
 
 /** Everything a visitor needs today, in one glance: open or closed, next aarti, how to get here. */
-export default function TodayStrip() {
+export default function TodayStrip({ next }: { next?: React.ReactNode }) {
   const open = useOpenNow();
   return (
     <section aria-label="Today at the mandir" className="relative z-10 bg-ivory pt-4 md:pt-6">
@@ -49,8 +49,9 @@ export default function TodayStrip() {
               <p className="text-sm text-ivory/65">Every day, 8 am to 9 pm</p>
             </div>
           </div>
-          <div className="flex items-center border-b border-ivory/10 p-6 md:border-b-0 md:border-r md:p-8">
+          <div className="flex flex-col items-start justify-center gap-3 border-b border-ivory/10 p-6 md:border-b-0 md:border-r md:p-8">
             <AartiChip />
+            {next}
           </div>
           <a href={settings.mapsUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-4 border-b border-ivory/10 p-6 transition-colors hover:bg-white/[0.04] md:border-b-0 md:border-r md:p-8">
             <svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0 text-gold" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>

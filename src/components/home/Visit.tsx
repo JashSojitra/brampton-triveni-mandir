@@ -3,7 +3,7 @@ import { wrapCls } from "@/lib/ui";
 import { AartiDial } from "../AartiClock";
 import { settings } from "@/content/site";
 
-export default function Visit() {
+export default function Visit({ next }: { next?: React.ReactNode }) {
   return (
     <section aria-labelledby="visit" className="relative bg-ivory py-28 md:py-36">
       <div className={`${wrapCls} grid items-center gap-16 md:grid-cols-12`}>
@@ -47,6 +47,7 @@ export default function Visit() {
         <div className="md:col-span-5">
           <AartiDial />
           <p className="mt-4 text-center text-sm text-ink/60">The ring fills through the day. Each dot is an aarti.</p>
+          {next}
         </div>
       </div>
     </section>

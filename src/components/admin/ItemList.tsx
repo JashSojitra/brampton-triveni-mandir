@@ -49,10 +49,10 @@ export default function ItemList({ items, today, canDelete, empty }: { items: It
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" className={btnSmall} disabled={i === 0 || pending} onClick={() => run(() => move(it.id, -1))} aria-label={`Move ${it.title} up`}>
+              <button type="button" className={btnSmall} disabled={i === 0 || pending || !!it.starts_local} onClick={() => run(() => move(it.id, -1))} aria-label={`Move ${it.title} up`}>
                 ↑
               </button>
-              <button type="button" className={btnSmall} disabled={i === items.length - 1 || pending} onClick={() => run(() => move(it.id, 1))} aria-label={`Move ${it.title} down`}>
+              <button type="button" className={btnSmall} disabled={i === items.length - 1 || pending || !!it.starts_local} onClick={() => run(() => move(it.id, 1))} aria-label={`Move ${it.title} down`}>
                 ↓
               </button>
               <button type="button" className={btnSmall} disabled={pending} onClick={() => run(() => setVisible(it.id, !it.visible))}>

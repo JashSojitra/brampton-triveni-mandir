@@ -22,6 +22,11 @@ export type ItemRow = {
   sort: number;
   visible: boolean;
   hide_after: string | null;
+  /** Toronto wall-clock time, "YYYY-MM-DDTHH:MM", for the admin form */
+  starts_local: string | null;
+  ends_local: string | null;
+  starts_at: Date | string | null;
+  ends_at: Date | string | null;
   updated_at: string;
 };
 
@@ -54,6 +59,8 @@ export function toItem(r: ItemRow): WhatsOnItem {
     w: r.w,
     h: r.h,
     action: r.action_label && r.action_href ? { label: r.action_label, href: r.action_href } : undefined,
+    startsAt: r.starts_at ? new Date(r.starts_at).toISOString() : undefined,
+    endsAt: r.ends_at ? new Date(r.ends_at).toISOString() : undefined,
   };
 }
 
@@ -74,7 +81,9 @@ export function toPopup(r: PopupRow): FeaturedPopup {
 }
 
 // dates come back as YYYY-MM-DD strings rather than JS dates
-export const DATE_SQL = `to_char(hide_after, 'YYYY-MM-DD') AS hide_after`;
+export const DATE_SQL = `to_char(hide_after, 'YYYY-MM-DD') AS hide_after,
+  to_char(starts_at AT TIME ZONE 'America/Toronto', 'YYYY-MM-DD"T"HH24:MI') AS starts_local,
+  to_char(ends_at AT TIME ZONE 'America/Toronto', 'YYYY-MM-DD"T"HH24:MI') AS ends_local`;
 
 export type WhatsOnData = { events: WhatsOnItem[]; announcements: WhatsOnItem[]; classes: WhatsOnItem[] };
 
@@ -91,7 +100,7 @@ export async function getWhatsOn(): Promise<WhatsOnData> {
     const rows = await q<ItemRow>(
       `SELECT *, ${DATE_SQL} FROM whats_on
        WHERE visible AND (hide_after IS NULL OR hide_after >= $1::date)
-       ORDER BY sort, updated_at DESC`,
+       ORDER BY (starts_at IS NULL), starts_at, sort, updated_at DESC`,
       [torontoToday()],
     );
     const of = (k: Kind) => rows.filter((r) => r.kind === k).map(toItem);

@@ -59,6 +59,7 @@ Then **Deployments → Redeploy**. Open /admin, sign in, and you're the super ad
 ## Day to day
 
 - **New flyer**: Events and notices → Add an event → drop the flyer image in → title, when, details → Add to the site. Phone photos and big images are shrunk automatically.
+- **Next-event timer**: give an event a start (and end) time and it shows in the "Next" timer beside the aarti timer, on the home page and the Visit page. With nothing special coming up, the timer shows the usual weekly programs (Sunday satsang, Monday Shiva puja, Tuesday Hanuman puja, Saturday Navgraha puja). A special event at the same time as a weekly program takes its place. The monthly Sundarkand Path dates for 2027 are built in at 5 to 7 pm (in `src/content/whatsOn.ts`).
 - **Auto take-down**: set "Take it down after" to the event date and it disappears the day after.
 - **Draft**: untick "Show on the website" to prepare something before it goes live.
 - **Order**: the arrows move items up and down the strip.

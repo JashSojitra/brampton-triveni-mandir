@@ -77,6 +77,8 @@ export const glossary: Record<string, string> = {
 export type Program = {
   day: string;
   time: string;
+  /** exact weekly slot for the "next at the mandir" timer: day of week (0 = Sunday), 24-hour times */
+  slot?: { dow: number; start: string; end: string };
   title: string;
   devanagari: string;
   detail: string;
@@ -89,6 +91,7 @@ export const weeklyPrograms: Program[] = [
     day: "Sunday",
     time: "9:30 to 11:30 am",
     title: "Sunday satsang",
+    slot: { dow: 0, start: "09:30", end: "11:30" },
     devanagari: "रविवार सत्संग",
     detail: "Puja, kirtan, pravachan, bhog and aarti, then bhojan together.",
     image: "/img/festival-crowd-2.webp",
@@ -98,6 +101,7 @@ export const weeklyPrograms: Program[] = [
     day: "Monday",
     time: "6:30 to 7:45 pm",
     title: "Shiva puja",
+    slot: { dow: 1, start: "18:30", end: "19:45" },
     devanagari: "शिव पूजा",
     detail: "Puja to Bhagwan Shiva, kirtan and Maha Shiv Puran katha, aarti and bhojan.",
     image: "/img/aarti-murtis.webp",
@@ -107,6 +111,7 @@ export const weeklyPrograms: Program[] = [
     day: "Tuesday",
     time: "6:30 to 7:45 pm",
     title: "Hanuman puja",
+    slot: { dow: 2, start: "18:30", end: "19:45" },
     devanagari: "हनुमान पूजा",
     detail: "Hanuman Swami puja, Hanuman Chalisa and Sundar Kaand, aarti and bhojan.",
     image: "/img/katha-crowd.webp",
@@ -116,6 +121,7 @@ export const weeklyPrograms: Program[] = [
     day: "Saturday",
     time: "10:00 to 10:30 am",
     title: "Navgraha puja",
+    slot: { dow: 6, start: "10:00", end: "10:30" },
     devanagari: "नवग्रह पूजा",
     detail: "A group puja for families, booked through the mandir office.",
     image: "/img/puja-closeup.webp",

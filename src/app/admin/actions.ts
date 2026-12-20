@@ -12,6 +12,8 @@ const KINDS: Kind[] = ["event", "notice", "class"];
 const KIND_NAME: Record<Kind, string> = { event: "event", notice: "notice", class: "class" };
 const str = (f: FormData, k: string, max: number) => String(f.get(k) ?? "").trim().slice(0, max);
 const date = (v: string) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+// a "YYYY-MM-DDTHH:MM" from a datetime box, read as Toronto time
+const local = (v: string) => (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v) ? v : null);
 
 // Links must go somewhere sensible: a page on this site, a web address, an email or a phone number.
 function safeHref(v: string) {
@@ -52,19 +54,28 @@ export async function saveItem(_: Result | null, f: FormData): Promise<Result> {
     const href = safeHref(str(f, "action_href", 1000));
     if (href === null) throw new Error("The button link must be a page on this site, an https:// address, an email or a phone number.");
     if (Boolean(label) !== Boolean(href)) throw new Error("A button needs both its text and its link, or neither.");
-    const vals = [kind, title, str(f, "when", 120), str(f, "detail", 1200), str(f, "tag", 30), image, w, h, label, href, f.get("visible") === "on", date(str(f, "hide_after", 10)), me.id];
+    const starts = local(str(f, "starts_local", 16));
+    const ends = local(str(f, "ends_local", 16));
+    if (ends && !starts) throw new Error("Add a start time, or clear the end time.");
+    if (starts && ends && ends <= starts) throw new Error("The end time must be after the start time.");
+    let hideAfter = date(str(f, "hide_after", 10));
+    if (!hideAfter && kind !== "class" && starts) hideAfter = (ends ?? starts).slice(0, 10);
+    const vals = [kind, title, str(f, "when", 120), str(f, "detail", 1200), str(f, "tag", 30), image, w, h, label, href, f.get("visible") === "on", hideAfter, me.id, starts, ends];
+    const TS = `($14::timestamp AT TIME ZONE 'America/Toronto')`;
+    const TE = `COALESCE($15::timestamp, $14::timestamp + interval '2 hours') AT TIME ZONE 'America/Toronto'`;
     if (id) {
       const r = await q(
-        `UPDATE whats_on SET kind=$1,title=$2,when_text=$3,detail=$4,tag=$5,image_url=$6,w=$7,h=$8,action_label=$9,action_href=$10,visible=$11,hide_after=$12,updated_by=$13,updated_at=now()
-         WHERE id=$14 RETURNING id`,
+        `UPDATE whats_on SET kind=$1,title=$2,when_text=$3,detail=$4,tag=$5,image_url=$6,w=$7,h=$8,action_label=$9,action_href=$10,visible=$11,hide_after=$12,updated_by=$13,
+           starts_at=${TS}, ends_at=CASE WHEN $14::timestamp IS NULL THEN NULL ELSE ${TE} END, updated_at=now()
+         WHERE id=$16 RETURNING id`,
         [...vals, id],
       );
       if (!r.length) throw new Error("That item was deleted by someone else.");
       await audit(me, `Edited ${KIND_NAME[kind]}`, title);
     } else {
       await q(
-        `INSERT INTO whats_on (kind,title,when_text,detail,tag,image_url,w,h,action_label,action_href,visible,hide_after,updated_by,sort)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,(SELECT COALESCE(MIN(sort),10)-10 FROM whats_on WHERE kind=$1))`,
+        `INSERT INTO whats_on (kind,title,when_text,detail,tag,image_url,w,h,action_label,action_href,visible,hide_after,updated_by,starts_at,ends_at,sort)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,${TS},CASE WHEN $14::timestamp IS NULL THEN NULL ELSE ${TE} END,(SELECT COALESCE(MIN(sort),10)-10 FROM whats_on WHERE kind=$1))`,
         vals,
       );
       await audit(me, `Added ${KIND_NAME[kind]}`, title);

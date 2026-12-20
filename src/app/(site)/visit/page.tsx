@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import Visit from "@/components/home/Visit";
-import { WhatsOnLive as WhatsOn } from "@/components/Live";
+import { NextEventCardLive, WhatsOnLive as WhatsOn } from "@/components/Live";
 import Accordion from "@/components/ui/Accordion";
 import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
@@ -41,7 +41,7 @@ export default function VisitPage() {
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call {settings.phone}</a>
       </PageHero>
       <RiverThread>
-        <Visit />
+        <Visit next={<NextEventCardLive />} />
         <WhatsOn id="visit-whats-on" />
         <section aria-label="Map" className="bg-ivory pb-24">
           <div className={wrapCls}>

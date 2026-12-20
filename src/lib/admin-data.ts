@@ -4,7 +4,7 @@ import { DATE_SQL, type ItemRow, type Kind, type PopupRow } from "./content";
 import type { Role } from "./staff";
 
 export const listItems = (kind: Kind) =>
-  q<ItemRow>(`SELECT *, ${DATE_SQL} FROM whats_on WHERE kind = $1 ORDER BY sort, updated_at DESC`, [kind]);
+  q<ItemRow>(`SELECT *, ${DATE_SQL} FROM whats_on WHERE kind = $1 ORDER BY (starts_at IS NULL), starts_at, sort, updated_at DESC`, [kind]);
 
 export const getItem = async (id: string) =>
   /^[0-9a-f-]{36}$/i.test(id) ? (await q<ItemRow>(`SELECT *, ${DATE_SQL} FROM whats_on WHERE id = $1`, [id]))[0] ?? null : null;

@@ -102,6 +102,28 @@ export default function ItemForm({ item, kind: startKind }: { item?: ItemRow | n
           )}
         </section>
 
+        {kind !== "class" && (
+          <section className={`${card} grid gap-5`}>
+            <div>
+              <p className={label}>Date and time (optional)</p>
+              <p className={hint}>
+                Fill this in for anything happening on a set day. It shows in the &quot;Next at the mandir&quot; timer, and the flyer comes down on its own after the day.
+              </p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="starts_local" className={label}>Starts</label>
+                <input id="starts_local" name="starts_local" type="datetime-local" defaultValue={item?.starts_local ?? ""} className={input} />
+              </div>
+              <div>
+                <label htmlFor="ends_local" className={label}>Ends</label>
+                <input id="ends_local" name="ends_local" type="datetime-local" defaultValue={item?.ends_local ?? ""} className={input} />
+                <p className={hint}>Leave empty and it counts as two hours.</p>
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className={`${card} grid gap-5 sm:grid-cols-2`}>
           <label className="flex items-start gap-3">
             <input type="checkbox" name="visible" defaultChecked={item?.visible ?? true} className="mt-1 h-5 w-5 accent-[var(--color-terra)]" />
@@ -112,7 +134,7 @@ export default function ItemForm({ item, kind: startKind }: { item?: ItemRow | n
           </label>
           <div>
             <label htmlFor="hide_after" className={label}>Take it down after (optional)</label>
-            <p className={hint}>It disappears on its own the day after this date.</p>
+            <p className={hint}>It disappears on its own the day after this date. Events with a date do this automatically.</p>
             <input id="hide_after" name="hide_after" type="date" defaultValue={item?.hide_after ?? ""} className={input} />
           </div>
         </section>

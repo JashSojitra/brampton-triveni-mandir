@@ -73,21 +73,29 @@ CREATE TABLE IF NOT EXISTS audit_log (
   at timestamptz NOT NULL DEFAULT now()
 );
 CREATE TABLE IF NOT EXISTS app_meta (key text PRIMARY KEY, value text NOT NULL);
+ALTER TABLE whats_on ADD COLUMN IF NOT EXISTS starts_at timestamptz;
+ALTER TABLE whats_on ADD COLUMN IF NOT EXISTS ends_at timestamptz;
 `;
 
+// Bump this to swap the stored flyers for the bundled ones once (anything added in /admin is kept).
+const CONTENT_VERSION = "2026-12-20";
+
 async function seed() {
-  const done = await q(`SELECT 1 FROM app_meta WHERE key = 'seeded'`);
-  if (done.length) return;
+  const done = await q(`SELECT value FROM app_meta WHERE key = 'content_version'`);
+  if (done[0]?.value === CONTENT_VERSION) return;
   const client = await pool().connect();
   try {
     await client.query("BEGIN");
     // two servers starting at once must not both copy the content in
     await client.query("SELECT pg_advisory_xact_lock(4207)");
-    const again = await client.query(`SELECT 1 FROM app_meta WHERE key = 'seeded'`);
-    if (again.rowCount) {
+    const again = await client.query(`SELECT value FROM app_meta WHERE key = 'content_version'`);
+    if (again.rows[0]?.value === CONTENT_VERSION) {
       await client.query("ROLLBACK");
       return;
     }
+    // replace the earlier bundled content (rows nobody has edited in /admin); keep everything staff added
+    await client.query(`DELETE FROM whats_on WHERE updated_by IS NULL`);
+    await client.query(`DELETE FROM popups WHERE updated_by IS NULL`);
     const rows: [string, WhatsOnItem][] = [
       ...events.map((e) => ["event", e] as [string, WhatsOnItem]),
       ...announcements.map((e) => ["notice", e] as [string, WhatsOnItem]),
@@ -96,18 +104,21 @@ async function seed() {
     let i = 0;
     for (const [kind, it] of rows) {
       await client.query(
-        `INSERT INTO whats_on (kind,title,when_text,detail,tag,image_url,w,h,action_label,action_href,sort)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
-        [kind, it.title, it.when ?? "", it.detail ?? "", it.tag ?? "", it.image, it.w, it.h, it.action?.label ?? "", it.action?.href ?? "", (i += 10)],
+        `INSERT INTO whats_on (kind,title,when_text,detail,tag,image_url,w,h,action_label,action_href,sort,starts_at,ends_at,hide_after)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+        [kind, it.title, it.when ?? "", it.detail ?? "", it.tag ?? "", it.image, it.w, it.h, it.action?.label ?? "", it.action?.href ?? "", (i += 10), it.startsAt ?? null, it.endsAt ?? null, it.hideAfter ?? null],
       );
     }
     const p = featuredPopup;
     await client.query(
       `INSERT INTO popups (title,when_text,detail,image_url,w,h,cta_label,cta_href,starts_on,ends_on,active)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,true)`,
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, NOT EXISTS (SELECT 1 FROM popups WHERE active))`,
       [p.title, p.when, p.detail, p.image, p.w, p.h, p.cta.label, p.cta.href, p.startsOn || null, p.endsOn || null],
     );
-    await client.query(`INSERT INTO app_meta (key, value) VALUES ('seeded', now()::text) ON CONFLICT DO NOTHING`);
+    await client.query(
+      `INSERT INTO app_meta (key, value) VALUES ('content_version', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,
+      [CONTENT_VERSION],
+    );
     await client.query("COMMIT");
   } catch (e) {
     await client.query("ROLLBACK");

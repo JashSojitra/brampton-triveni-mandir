@@ -17,6 +17,9 @@ const COVERED: Record<string, string[]> = {
   English: ["English"],
   Sanskrit: ["Sanskrit"],
   Meditation: ["Yoga and meditation"],
+  Violin: ["Violin"],
+  Guitar: ["Guitar"],
+  Sitar: ["Sitar"],
   "Coding and robotics": ["STEAM"],
 };
 
