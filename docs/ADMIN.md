@@ -18,7 +18,7 @@ Saved changes show on the site straight away.
 | Admin | Everything an editor can, plus delete items and run the popup. |
 | Super admin | Everything, plus approve people and change anyone's access. There is always at least one. |
 
-New people sign in, see their account ID and send a request. A super admin approves them under **People and access** and picks a role, or pastes their ID into "Give, change or remove access by ID". Removing access signs them out everywhere.
+In Google's Testing mode, a new person's Google email must first be added under Audience → Test users in the Google Cloud project "Triveni Mandir Website". Then they sign in, see their account ID and send a request. A super admin approves them under **People and access** and picks a role, or pastes their ID into "Give, change or remove access by ID". Removing access signs them out everywhere.
 
 ## One-time setup (about 15 minutes)
 
@@ -34,7 +34,8 @@ Any Postgres works (Supabase, for example): just set `DATABASE_URL` to its conne
 ### 2. Google sign-in
 
 1. Go to <https://console.cloud.google.com>, signed in with the mandir's Google account, and create a project named "Triveni Mandir website".
-2. **APIs & Services → OAuth consent screen**: choose External, app name "Brampton Triveni Mandir", support email info@trivenimandir.ca. Only the basic scopes (email, profile) are needed. Publish the app so anyone can sign in (they still need your approval to edit).
+2. **APIs & Services → OAuth consent screen**: choose External, app name "Brampton Triveni Mandir", support email info@trivenimandir.ca. Only the basic scopes (email, profile) are needed. The app stays in **Testing** mode: Google only publishes apps that have a privacy policy page and a verified domain, which can wait until the site moves to bramptontrivenimandir.com.
+   - In Testing mode, only emails listed under **Audience → Test users** can sign in (up to 100). Add each staff member's Google email there first, then approve them in the dashboard.
 3. **Credentials → Create credentials → OAuth client ID → Web application**. Under **Authorized redirect URIs**, add one for each address the site uses:
    - `https://brampton-triveni-mandir.vercel.app/api/auth/callback/google`
    - `https://bramptontrivenimandir.com/api/auth/callback/google` (once the domain is moved)
