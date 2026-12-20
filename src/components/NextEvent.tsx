@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { weeklyPrograms } from "@/content/site";
-import { sundarkand2027 } from "@/content/whatsOn";
+import { useTimers } from "./TimerSettings";
+import type { TimerSettings } from "@/content/timers";
 
 /** A dated event from the dashboard (events and notices with a start time). */
 export type Special = { title: string; startsAt: string; endsAt?: string };
@@ -29,25 +29,28 @@ function toronto(y: number, mo: number, d: number, hm: string) {
   return guess - offset(guess - offset(guess));
 }
 
-function upcoming(specials: Special[], now: number): Next | null {
+function upcoming(specials: Special[], t: TimerSettings, now: number): Next | null {
   const list: Slot[] = specials.map((s) => {
     const start = Date.parse(s.startsAt);
     return { title: s.title, start, end: s.endsAt ? Date.parse(s.endsAt) : start + 2 * 36e5, special: true };
   });
-  // the monthly Sundarkand Path from the 2027 schedule, 5 to 7 pm, unless the dashboard already lists that day
-  for (const md of sundarkand2027) {
-    const [mo, d] = md.split("-").map(Number);
-    const start = toronto(2027, mo - 1, d, "17:00");
-    if (!list.some((x) => Math.abs(x.start - start) < 12 * 36e5)) list.push({ title: "Sundarkand Path", start, end: start + 2 * 36e5, special: true });
+  // date series from /admin/timers (like the monthly Sundarkand Path), unless an event already covers that time
+  for (const s of t.series) {
+    for (const ymd of s.dates) {
+      const [y, mo, d] = ymd.split("-").map(Number);
+      const start = toronto(y, mo - 1, d, s.start);
+      const end = toronto(y, mo - 1, d, s.end);
+      if (!list.some((x) => x.start < end && x.end > start)) list.push({ title: s.title, start, end, special: true });
+    }
   }
   // the usual weekly programs for the next two weeks, skipped when something special is on at the same time
   const today = new Date(now + offset(now));
   for (let i = 0; i < 15; i++) {
     const day = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + i));
-    for (const p of weeklyPrograms) {
-      if (!p.slot || p.slot.dow !== day.getUTCDay()) continue;
-      const start = toronto(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), p.slot.start);
-      const end = toronto(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), p.slot.end);
+    for (const p of t.weekly) {
+      if (!p.on || p.dow !== day.getUTCDay()) continue;
+      const start = toronto(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), p.start);
+      const end = toronto(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), p.end);
       if (list.some((x) => x.special && x.start < end && x.end > start)) continue;
       list.push({ title: p.title, start, end, special: false });
     }
@@ -57,13 +60,14 @@ function upcoming(specials: Special[], now: number): Next | null {
 }
 
 function useNext(specials: Special[]) {
+  const timers = useTimers();
   const [n, setN] = useState<Next | null | undefined>(undefined);
   useEffect(() => {
-    const tick = () => setN(upcoming(specials, Date.now()));
+    const tick = () => setN(upcoming(specials, timers, Date.now()));
     tick();
     const id = setInterval(tick, 20000);
     return () => clearInterval(id);
-  }, [specials]);
+  }, [specials, timers]);
   return n;
 }
 

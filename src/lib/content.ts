@@ -4,6 +4,7 @@ import { hasDb, q } from "./db";
 import { ensureSchema } from "./schema";
 import * as bundled from "@/content/whatsOn";
 import type { FeaturedPopup, WhatsOnItem } from "@/content/whatsOn";
+import { cleanTimers, defaultTimers, type TimerSettings } from "@/content/timers";
 
 export type Kind = "event" | "notice" | "class";
 
@@ -135,5 +136,21 @@ export async function getPopup(): Promise<FeaturedPopup | null> {
   } catch (e) {
     console.error("popup: none shown", e);
     return null;
+  }
+}
+
+/** Aarti times, weekly programs and date series for the clocks. Cached until someone saves /admin/timers. */
+export async function getTimers(): Promise<TimerSettings> {
+  "use cache";
+  cacheTag("timers");
+  cacheLife("hours");
+  if (!hasDb) return defaultTimers;
+  try {
+    await ensureSchema();
+    const [row] = await q<{ value: string }>(`SELECT value FROM app_meta WHERE key = 'timers'`);
+    return row ? cleanTimers(JSON.parse(row.value)) : defaultTimers;
+  } catch (e) {
+    console.error("timers: using defaults", e);
+    return defaultTimers;
   }
 }

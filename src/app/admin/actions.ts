@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { pool, q } from "@/lib/db";
 import { audit, requireRole, getMe, ROLES, type Role } from "@/lib/staff";
 import type { Kind } from "@/lib/content";
+import { cleanTimers } from "@/content/timers";
 
 export type Result = { ok: true; message: string } | { ok: false; message: string };
 
@@ -192,6 +193,19 @@ export async function deletePopup(id: string): Promise<Result> {
     await audit(me, "Deleted popup", r.title);
     updateTag("popup");
     return `Deleted “${r.title}”.`;
+  });
+}
+
+/* ---------------- timers ---------------- */
+
+export async function saveTimers(raw: unknown): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    const clean = cleanTimers(raw);
+    await q(`INSERT INTO app_meta (key, value) VALUES ('timers', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify(clean)]);
+    await audit(me, "Updated the timers", `${clean.aarti.length} aartis, ${clean.weekly.filter((w) => w.on).length} weekly programs`);
+    updateTag("timers");
+    return "Saved. The clocks on the site use the new times now.";
   });
 }
 

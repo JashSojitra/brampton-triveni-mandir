@@ -28,7 +28,8 @@ export function authOptions() {
       },
     },
     account: { accountLinking: { enabled: false } },
-    session: { expiresIn: 60 * 60 * 24 * 14, updateAge: 60 * 60 * 24 },
+    // the signed session cookie is trusted for 5 minutes, so most clicks skip the session lookup
+    session: { expiresIn: 60 * 60 * 24 * 14, updateAge: 60 * 60 * 24, cookieCache: { enabled: true, maxAge: 5 * 60 } },
     advanced: { cookiePrefix: "mandir" },
     plugins: [nextCookies()],
   };

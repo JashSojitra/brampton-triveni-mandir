@@ -262,6 +262,6 @@ export const featuredPopup: FeaturedPopup = {
   endsOn: "2027-01-09",
 };
 
-// Monthly Sundarkand Path dates from the 2027 schedule flyer. The flyer gives no time, so the
-// timer assumes the usual 5 to 7 pm path; change it here if a date runs differently.
+// Monthly Sundarkand Path dates from the 2027 schedule flyer: the starting list for /admin/timers.
+// The flyer gives no time, so it starts at 5 to 7 pm; edit both on the Timers page.
 export const sundarkand2027 = ["02-27", "03-13", "04-20", "05-15", "06-26", "07-24", "08-21", "09-18", "10-27", "11-13", "12-11"];

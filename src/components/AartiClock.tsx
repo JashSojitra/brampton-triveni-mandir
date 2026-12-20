@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { settings } from "@/content/site";
+import { useTimers } from "./TimerSettings";
+import { fmtClock, type AartiTime } from "@/content/timers";
 
 type Next = { label: string; at: Date; minutes: number; progress: number; now: Date };
 
@@ -11,12 +12,15 @@ function torontoNow() {
   return new Date(s);
 }
 
-function compute(): Next {
+const hm = (t: string) => t.split(":").map(Number) as [number, number];
+
+function compute(aarti: AartiTime[]): Next {
   const now = torontoNow();
-  const slots = settings.aarti.map((a) => {
+  const slots = aarti.map((a) => {
     const d = new Date(now);
-    d.setHours(a.h, a.m, 0, 0);
-    return { ...a, d };
+    const [h, m] = hm(a.time);
+    d.setHours(h, m, 0, 0);
+    return { label: a.label, d };
   });
   let idx = slots.findIndex((s) => s.d.getTime() > now.getTime());
   let at: Date;
@@ -46,13 +50,20 @@ function fmtIn(m: number) {
 }
 
 function useNextAarti() {
+  const { aarti } = useTimers();
   const [n, setN] = useState<Next | null>(null);
   useEffect(() => {
-    setN(compute());
-    const id = setInterval(() => setN(compute()), 20000);
+    setN(compute(aarti));
+    const id = setInterval(() => setN(compute(aarti)), 20000);
     return () => clearInterval(id);
-  }, []);
+  }, [aarti]);
   return n;
+}
+
+function useAartiList() {
+  const { aarti } = useTimers();
+  const t = aarti.map((a) => fmtClock(a.time));
+  return t.length > 1 ? `${t.slice(0, -1).join(", ")} and ${t[t.length - 1]}` : (t[0] ?? "");
 }
 
 function Flame({ near, className = "" }: { near: boolean; className?: string }) {
@@ -78,6 +89,7 @@ function Flame({ near, className = "" }: { near: boolean; className?: string }) 
 /** Compact chip for the hero. */
 export function AartiChip() {
   const n = useNextAarti();
+  const list = useAartiList();
   return (
     <div className="inline-flex items-center gap-3 rounded-full bg-white/8 py-2 pl-3 pr-5 text-ivory ring-1 ring-ivory/15 backdrop-blur-sm" aria-live="polite">
       <Flame near={!!n && n.minutes < 30} className="h-7 w-5" />
@@ -90,7 +102,7 @@ export function AartiChip() {
             <span className="text-ivory/70">{fmtIn(n.minutes)}</span>
           </>
         ) : (
-          <span className="block font-semibold">Aarti at 8 am, 12 pm and 7 pm</span>
+          <span className="block font-semibold">Aarti at {list}</span>
         )}
       </span>
     </div>
@@ -100,11 +112,13 @@ export function AartiChip() {
 /** The full dial: a ring for the day with the three aartis marked and a flame riding toward the next one. */
 export function AartiDial() {
   const n = useNextAarti();
+  const { aarti } = useTimers();
+  const list = useAartiList();
   const R = 120;
   const C = 2 * Math.PI * R;
   const dayFrac = n ? (n.now.getHours() * 60 + n.now.getMinutes()) / 1440 : 0;
   const near = !!n && n.minutes < 30;
-  const markers = settings.aarti.map((a) => (a.h * 60 + a.m) / 1440);
+  const markers = aarti.map((a) => (hm(a.time)[0] * 60 + hm(a.time)[1]) / 1440);
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[340px]">
@@ -148,7 +162,7 @@ export function AartiDial() {
               <p className="text-sm font-semibold text-terra-deep">{fmtIn(n.minutes)}</p>
             </>
           ) : (
-            <p className="font-display text-2xl">8 am, 12 pm, 7 pm</p>
+            <p className="font-display text-2xl">{list}</p>
           )}
         </div>
       </div>

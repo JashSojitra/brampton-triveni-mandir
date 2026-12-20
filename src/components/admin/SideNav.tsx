@@ -15,6 +15,7 @@ const ICONS: Record<string, string> = {
   popup: "M4 5h16v11H8l-4 4zM8 9h8M8 12h5",
   access: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6",
   activity: "M3 12h4l3-8 4 16 3-8h4",
+  timers: "M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2.5 2.5M9 2h6",
 };
 
 function Icon({ d }: { d: string }) {

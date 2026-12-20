@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { isAuthConfigured } from "@/lib/auth";
 import { getMe } from "@/lib/staff";
 import GoogleButton from "@/components/admin/GoogleButton";
-import { AdminLoading, SetupNeeded } from "@/components/admin/Gate";
+import { SetupNeeded } from "@/components/admin/Gate";
 
 export const metadata = { title: "Sign in" };
 
@@ -34,7 +34,7 @@ async function SignIn({ searchParams }: { searchParams: Promise<{ error?: string
 
 export default function Page(props: { searchParams: Promise<{ error?: string }> }) {
   return (
-    <Suspense fallback={<AdminLoading />}>
+    <Suspense fallback={<div className="min-h-svh bg-night" />}>
       <SignIn {...props} />
     </Suspense>
   );

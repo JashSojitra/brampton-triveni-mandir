@@ -129,7 +129,14 @@ async function seed() {
   }
 }
 
+// Bump when the tables change. While it matches, startup is one quick query instead of a full check.
+const SCHEMA_VERSION = "3";
+
 async function migrate() {
+  const ready = await q<{ s: string | null; c: string | null }>(
+    `SELECT (SELECT value FROM app_meta WHERE key = 'schema_version') AS s, (SELECT value FROM app_meta WHERE key = 'content_version') AS c`,
+  ).catch(() => null);
+  if (ready?.[0]?.s === SCHEMA_VERSION && ready[0].c === CONTENT_VERSION) return;
   const { runMigrations } = await getMigrations(authOptions());
   const c = await pool().connect();
   try {
@@ -141,6 +148,7 @@ async function migrate() {
     c.release();
   }
   await seed();
+  await q(`INSERT INTO app_meta (key, value) VALUES ('schema_version', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [SCHEMA_VERSION]);
 }
 
 const g = globalThis as unknown as { __mandirSchema?: Promise<void> };

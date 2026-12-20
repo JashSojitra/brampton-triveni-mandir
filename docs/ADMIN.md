@@ -15,7 +15,7 @@ Saved changes show on the site straight away.
 | Role | Can |
 | --- | --- |
 | Editor | Add and edit flyers, events and classes, hide and reorder them. Can't delete or touch the popup. |
-| Admin | Everything an editor can, plus delete items and run the popup. |
+| Admin | Everything an editor can, plus delete items, run the popup and change the timers. |
 | Super admin | Everything, plus approve people and change anyone's access. There is always at least one. |
 
 In Google's Testing mode, a new person's Google email must first be added under Audience → Test users in the Google Cloud project "Triveni Mandir Website". Then they sign in, see their account ID and send a request. A super admin approves them under **People and access** and picks a role, or pastes their ID into "Give, change or remove access by ID". Removing access signs them out everywhere.
@@ -59,7 +59,8 @@ Then **Deployments → Redeploy**. Open /admin, sign in, and you're the super ad
 ## Day to day
 
 - **New flyer**: Events and notices → Add an event → drop the flyer image in → title, when, details → Add to the site. Phone photos and big images are shrunk automatically.
-- **Next-event timer**: give an event a start (and end) time and it shows in the "Next" timer beside the aarti timer, on the home page and the Visit page. With nothing special coming up, the timer shows the usual weekly programs (Sunday satsang, Monday Shiva puja, Tuesday Hanuman puja, Saturday Navgraha puja). A special event at the same time as a weekly program takes its place. The monthly Sundarkand Path dates for 2027 are built in at 5 to 7 pm (in `src/content/whatsOn.ts`).
+- **Next-event timer**: give an event a start (and end) time and it shows in the "Next" timer beside the aarti timer, on the home page and the Visit page. A special event at the same time as a weekly program takes its place.
+- **Timers page** (admins): change the daily aarti times, the weekly programs (day, start, end, or switch one off during a break) and programs on set dates like the monthly Sundarkand Path. Press **Save timers** and the clocks update straight away.
 - **Auto take-down**: set "Take it down after" to the event date and it disappears the day after.
 - **Draft**: untick "Show on the website" to prepare something before it goes live.
 - **Order**: the arrows move items up and down the strip.

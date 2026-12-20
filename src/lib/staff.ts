@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { headers } from "next/headers";
 import { auth, isAuthConfigured } from "./auth";
 import { q } from "./db";
@@ -32,7 +33,8 @@ const superEmails = () =>
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
 
-export async function getMe(): Promise<Me | null> {
+// one lookup per request, however many components ask
+export const getMe = cache(async function getMe(): Promise<Me | null> {
   if (!isAuthConfigured) return null;
   await ensureSchema();
   const session = await auth().api.getSession({ headers: await headers() });
@@ -51,7 +53,7 @@ export async function getMe(): Promise<Me | null> {
     row = { role: "super_admin", state: row?.state ?? null };
   }
   return { id: u.id, name: u.name, email: u.email, image: u.image ?? null, role: row?.role ?? null, request: row?.state ?? null };
-}
+});
 
 export class Forbidden extends Error {}
 

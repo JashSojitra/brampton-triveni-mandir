@@ -9,7 +9,12 @@ import Preloader from "@/components/Preloader";
 import Cursor from "@/components/Cursor";
 import ScrollChrome from "@/components/ui/ScrollChrome";
 import EventPopup from "@/components/EventPopup";
-import { getPopup } from "@/lib/content";
+import { getPopup, getTimers } from "@/lib/content";
+import { TimerProvider } from "@/components/TimerSettings";
+
+async function Timers({ children }: { children: React.ReactNode }) {
+  return <TimerProvider value={await getTimers()}>{children}</TimerProvider>;
+}
 
 async function Popup() {
   const popup = await getPopup();
@@ -19,6 +24,7 @@ async function Popup() {
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <Timers>
       <SmoothScroll>
         <Header />
         <ViewTransition default="page">
@@ -30,6 +36,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <MadeBy />
         <ScrollChrome />
       </SmoothScroll>
+      </Timers>
       <Suspense>
         <Popup />
       </Suspense>
