@@ -4,7 +4,17 @@
 // anything it doesn't cover. Translations should be proofread by a native speaker.
 
 import { services, settings, weeklyPrograms } from "@/content/site";
-import { classes, events } from "@/content/whatsOn";
+import * as bundled from "@/content/whatsOn";
+import type { WhatsOnItem } from "@/content/whatsOn";
+
+// The scripted answers read the same flyers and classes the office edits in /admin.
+let classes: WhatsOnItem[] = bundled.classes;
+let events: WhatsOnItem[] = bundled.events;
+export function setLiveContent(live?: { events: WhatsOnItem[]; classes: WhatsOnItem[] }) {
+  if (!live) return;
+  classes = live.classes;
+  events = live.events;
+}
 
 export type Lang = "en" | "hi" | "gu" | "pa";
 export type Link = { label: string; href: string };

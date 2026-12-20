@@ -2,11 +2,13 @@
 // It is rebuilt from the same files the pages use, so updating an event updates the helpdesk.
 
 import { festivals, halls, hallAmenities, services, settings, weeklyPrograms } from "@/content/site";
-import { announcements, classes, events } from "@/content/whatsOn";
+import * as bundled from "@/content/whatsOn";
+import type { WhatsOnItem } from "@/content/whatsOn";
 
 const line = (parts: (string | undefined)[]) => parts.filter(Boolean).join(" | ");
 
-export function mandirKnowledge() {
+export function mandirKnowledge(live?: { events: WhatsOnItem[]; announcements: WhatsOnItem[]; classes: WhatsOnItem[] }) {
+  const { events, announcements, classes } = live ?? bundled;
   return [
     `# ${settings.fullName}`,
     `Address: ${settings.address}`,

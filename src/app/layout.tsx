@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { ViewTransition } from "react";
 import "@fontsource-variable/fraunces/full.css";
 import "@fontsource-variable/manrope";
 import "@fontsource/rozha-one/devanagari-400.css";
@@ -8,16 +7,7 @@ import "@fontsource/tiro-devanagari-hindi/devanagari-400.css";
 import "@fontsource/noto-serif-devanagari/400.css";
 import "@fontsource/noto-serif-devanagari/600.css";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import Header from "@/components/Header";
-import Helpdesk from "@/components/Helpdesk";
-import MadeBy from "@/components/MadeBy";
-import MobileDock from "@/components/MobileDock";
-import Footer from "@/components/Footer";
-import Preloader from "@/components/Preloader";
-import Cursor from "@/components/Cursor";
 import { ToastProvider } from "@/components/ui/Toast";
-import ScrollChrome from "@/components/ui/ScrollChrome";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import { settings } from "@/content/site";
 
@@ -80,22 +70,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </clipPath>
           </defs>
         </svg>
-        <ToastProvider>
-          <SmoothScroll>
-            <Header />
-            <ViewTransition default="page">
-              <main id="main">{children}</main>
-            </ViewTransition>
-            <Footer />
-            <MobileDock />
-            <Helpdesk />
-            <MadeBy />
-            <ScrollChrome />
-          </SmoothScroll>
-        </ToastProvider>
+        <ToastProvider>{children}</ToastProvider>
         <SiteAnalytics />
-        <Preloader />
-        <Cursor />
         <div className="film-grain" aria-hidden />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>

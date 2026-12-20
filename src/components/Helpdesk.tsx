@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { answer, answerTopic, chips, detectLang, helloReply, LANGS, officeLinks, ui, type Lang, type Reply } from "@/lib/helpdesk";
+import type { WhatsOnItem } from "@/content/whatsOn";
+import { setLiveContent, answer, answerTopic, chips, detectLang, helloReply, LANGS, officeLinks, ui, type Lang, type Reply } from "@/lib/helpdesk";
 
 type Msg = { from: "me" | "desk"; reply: Reply; id: number };
 
 const isInternal = (href: string) => href.startsWith("/");
 
 /** Floating "Ask the mandir" helpdesk: scripted answers in four languages, no AI. */
-export default function Helpdesk() {
+export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; classes: WhatsOnItem[] } }) {
+  setLiveContent(live);
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
   const [msgs, setMsgs] = useState<Msg[]>([]);

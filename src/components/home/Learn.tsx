@@ -6,9 +6,8 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { classes as groups, settings } from "@/content/site";
-import { classes, type WhatsOnItem } from "@/content/whatsOn";
+import { classes as bundledClasses, type WhatsOnItem } from "@/content/whatsOn";
 
-const TAGS = ["All", ...Array.from(new Set(classes.map((c) => c.tag).filter(Boolean)))] as string[];
 
 // Classes the school teaches that don't have a current flyer, so the list stays complete without repeating a card.
 // Each flyer covers the listed names on the right.
@@ -20,8 +19,6 @@ const COVERED: Record<string, string[]> = {
   Meditation: ["Yoga and meditation"],
   "Coding and robotics": ["STEAM"],
 };
-const covered = new Set(Object.entries(COVERED).flatMap(([flyer, names]) => (classes.some((c) => c.title.includes(flyer)) ? names : [])));
-const alsoTaught = groups.flatMap((g) => g.items).filter((n) => !covered.has(n));
 
 function ClassCard({ c }: { c: WhatsOnItem }) {
   const ratio = Math.min(1.25, Math.max(0.72, c.w / c.h));
@@ -57,7 +54,10 @@ function ClassCard({ c }: { c: WhatsOnItem }) {
 }
 
 /** Triveni Vidya: every current class with its real schedule and how to register. */
-export default function Learn() {
+export default function Learn({ classes = bundledClasses }: { classes?: WhatsOnItem[] }) {
+  const TAGS = ["All", ...Array.from(new Set(classes.map((c) => c.tag).filter(Boolean)))] as string[];
+  const covered = new Set(Object.entries(COVERED).flatMap(([flyer, names]) => (classes.some((c) => c.title.includes(flyer)) ? names : [])));
+  const alsoTaught = groups.flatMap((g) => g.items).filter((n) => !covered.has(n));
   const [filter, setFilter] = useState("All");
   const shown = filter === "All" ? classes : classes.filter((c) => c.tag === filter);
 

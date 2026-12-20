@@ -7,7 +7,8 @@ import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import Deva from "./ui/Deva";
 import { wrapCls } from "@/lib/ui";
-import { announcements, classes, events, type WhatsOnItem } from "@/content/whatsOn";
+import * as bundled from "@/content/whatsOn";
+import type { WhatsOnItem } from "@/content/whatsOn";
 
 // Frames never get wider or taller than these ratios; anything beyond sits on a blurred copy of itself.
 const MAX_RATIO = 1.9;
@@ -231,13 +232,17 @@ export default function WhatsOn({
   className = "",
   only,
   heading = "What's on at Triveni",
+  data,
 }: {
+  /** live content from the admin dashboard; the bundled content when the database isn't connected */
+  data?: { events: WhatsOnItem[]; announcements: WhatsOnItem[]; classes: WhatsOnItem[] };
   id?: string;
   className?: string;
   /** show a single strip, e.g. just the events on the Events page */
   only?: "events" | "classes";
   heading?: string;
 }) {
+  const { events, announcements, classes } = data ?? bundled;
   const allRows = [
     {
       id: `${id}-events`,

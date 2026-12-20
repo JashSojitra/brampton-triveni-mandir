@@ -1,11 +1,13 @@
 // What's on: the three carousels the site is mostly used for.
 // Taken from the flyers on the current site (Dec 2026). Each item keeps its image's real
 // width and height so tall, square and wide flyers all sit in the strip without cropping.
-// When Sanity is added this becomes a "whatsOn" document type the office edits directly.
+// This is the starting content. Once the database is connected, the admin dashboard (/admin)
+// copies it in on first run and the office edits it there; the site then reads the database.
 
 import { settings } from "./site";
 
 export type WhatsOnItem = {
+  id?: string;
   title: string;
   when?: string;
   detail?: string;
@@ -50,13 +52,14 @@ export const events: WhatsOnItem[] = [
     action: { label: "Watch on YouTube", href: settings.social.youtube },
   },
   {
-    title: "Bhajan jamming",
-    when: "Dates on the WhatsApp channel",
+    title: "Bhajan Jam",
+    when: "Saturday, January 9",
+    tag: "Featured",
     detail: "An open night of bhajans with harmonium, dholak and tabla. Sing along or bring an instrument.",
     image: "/img/bhajan-musicians.webp",
     w: 1600,
     h: 1600,
-    action: { label: "Get the next date", href: settings.social.whatsapp },
+    action: { label: "Get updates on WhatsApp", href: settings.social.whatsapp },
   },
   {
     title: "Sunday satsang",
@@ -200,3 +203,31 @@ export const announcements: WhatsOnItem[] = [
     action: { label: "Watch on YouTube", href: settings.social.youtube },
   },
 ];
+
+// The featured-event popup. Edited in the admin dashboard once the database is connected.
+export type FeaturedPopup = {
+  id?: string;
+  title: string;
+  when: string;
+  detail: string;
+  image: string;
+  w: number;
+  h: number;
+  cta: { label: string; href: string };
+  /** YYYY-MM-DD, Toronto time; empty means no limit */
+  startsOn: string;
+  endsOn: string;
+  version?: string;
+};
+
+export const featuredPopup: FeaturedPopup = {
+  title: "Bhajan Jam",
+  when: "Saturday, January 9 at the mandir",
+  detail: "An evening of bhajans with harmonium, dholak and tabla. Sing along, clap along or bring an instrument. Everyone is welcome.",
+  image: "/img/bhajan-musicians.webp",
+  w: 1600,
+  h: 1600,
+  cta: { label: "Get updates on WhatsApp", href: settings.social.whatsapp },
+  startsOn: "",
+  endsOn: "2027-01-09",
+};

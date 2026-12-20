@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import Visit from "@/components/home/Visit";
-import WhatsOn from "@/components/WhatsOn";
+import { WhatsOnLive as WhatsOn } from "@/components/Live";
 import Accordion from "@/components/ui/Accordion";
 import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";

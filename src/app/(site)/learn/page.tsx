@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
-import Learn from "@/components/home/Learn";
+import { LearnLive as Learn } from "@/components/Live";
 import { settings } from "@/content/site";
 
 export const metadata: Metadata = { title: "Learn", description: "Triveni Vidya classes in music, dance, Hindi, Sanskrit, dharma, yoga and STEAM at Brampton Triveni Mandir." };

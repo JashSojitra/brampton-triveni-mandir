@@ -1,7 +1,7 @@
 import Opening from "@/components/home/Opening";
 import RiverThread from "@/components/RiverThread";
 import TodayStrip from "@/components/home/TodayStrip";
-import WhatsOn from "@/components/WhatsOn";
+import { WhatsOnLive as WhatsOn } from "@/components/Live";
 import ServicesHub from "@/components/home/ServicesHub";
 import StoryTeaser from "@/components/home/StoryTeaser";
 import GalleryMarquee from "@/components/home/GalleryMarquee";

@@ -1,4 +1,5 @@
 import { HELPDESK_RULES, mandirKnowledge } from "@/lib/helpdesk-knowledge";
+import { getWhatsOn } from "@/lib/content";
 
 /**
  * AI helpdesk. Answers a typed question from the mandir's information using Claude Haiku.
@@ -82,7 +83,7 @@ export async function POST(request: Request) {
         model: MODEL,
         max_tokens: 400,
         temperature: 0.2,
-        system: [{ type: "text", text: `${HELPDESK_RULES}\n\n<mandir_information>\n${mandirKnowledge()}\n</mandir_information>`, cache_control: { type: "ephemeral" } }],
+        system: [{ type: "text", text: `${HELPDESK_RULES}\n\n<mandir_information>\n${mandirKnowledge(await getWhatsOn())}\n</mandir_information>`, cache_control: { type: "ephemeral" } }],
         messages,
       }),
       cache: "no-store",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import Events from "@/components/home/Events";
-import WhatsOn from "@/components/WhatsOn";
+import { WhatsOnLive as WhatsOn } from "@/components/Live";
 import WeeklyRhythm from "@/components/home/WeeklyRhythm";
 import FestivalRiver from "@/components/home/FestivalRiver";
 import { settings } from "@/content/site";
