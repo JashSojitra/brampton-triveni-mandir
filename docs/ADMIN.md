@@ -59,8 +59,11 @@ Then **Deployments → Redeploy**. Open /admin, sign in, and you're the super ad
 ## Day to day
 
 - **New flyer**: Events and notices → Add an event → drop the flyer image in → title, when, details → Add to the site. Phone photos and big images are shrunk automatically.
-- **Next-event timer**: give an event a start (and end) time and it shows in the "Next" timer beside the aarti timer, on the home page and the Visit page. A special event at the same time as a weekly program takes its place.
+- **Next-event timer**: write the date and time in the event's When line (for example "Saturday, January 9 · 6 to 8 pm") and the Starts and Ends boxes fill themselves. Check them, or set them by hand. The event then shows in the "Next" timer beside the aarti timer, on the home page and the Visit page. A special event at the same time as a weekly program takes its place.
 - **Timers page** (admins): change the daily aarti times, the weekly programs (day, start, end, or switch one off during a break) and programs on set dates like the monthly Sundarkand Path. Press **Save timers** and the clocks update straight away.
+- **Timers page, From events and flyers**: lists every dated event feeding the timer, and flags events that have no date yet.
+- **Site images** (admins): every photo on the site, grouped by page. Replace one by clicking Replace or dropping a file on it; it changes everywhere that photo shows. "Put back the original" undoes it. Cut-out layers (logo, the opening scene's mandir and foreground) need a PNG or WebP with a see-through background.
+- **AI knowledge** (admins): the facts the AI helpdesk answers from. Entries marked Automatic are written from events, classes, timers and the site's pages, and update on every change. Edit one and it stops auto-updating until you press "Back to automatic". Switch entries off, or add your own questions and answers. "See what the AI reads" shows the exact text. Until the AI key (ANTHROPIC_API_KEY) is set, the helpdesk uses its built-in answers.
 - **Auto take-down**: set "Take it down after" to the event date and it disappears the day after.
 - **Draft**: untick "Show on the website" to prepare something before it goes live.
 - **Order**: the arrows move items up and down the strip.

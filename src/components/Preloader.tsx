@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useImg } from "@/components/SiteImages";
+import Image from "@/components/ui/SiteImage";
 import { AnimatePresence, motion } from "motion/react";
 
 const ASSETS = ["/img/approach/back.webp", "/img/approach/mandir.webp", "/img/approach/fore.webp", "/img/seal-white.png"];
@@ -10,6 +11,7 @@ const ASSETS = ["/img/approach/back.webp", "/img/approach/mandir.webp", "/img/ap
 export default function Preloader() {
   const [pct, setPct] = useState(0);
   const [done, setDone] = useState(false);
+  const resolve = useImg();
 
   useEffect(() => {
     const finish = () => {
@@ -39,11 +41,11 @@ export default function Preloader() {
     ASSETS.forEach((src) => {
       const img = new window.Image();
       img.onload = img.onerror = () => loaded++;
-      img.src = src;
+      img.src = resolve(src);
     });
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [resolve]);
 
   return (
     <AnimatePresence>

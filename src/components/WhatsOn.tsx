@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import Deva from "./ui/Deva";

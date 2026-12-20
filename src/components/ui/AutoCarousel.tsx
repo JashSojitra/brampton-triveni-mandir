@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { AnimatePresence, motion } from "motion/react";
 import type { Photo } from "@/content/site";
 

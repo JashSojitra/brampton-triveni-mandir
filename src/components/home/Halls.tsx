@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";

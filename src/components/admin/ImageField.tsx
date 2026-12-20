@@ -53,6 +53,23 @@ async function prepare(file: File) {
   return { blob: file as Blob, w: img.naturalWidth, h: img.naturalHeight };
 }
 
+/** Shrinks a photo in the browser and stores it. Returns its new address and size. */
+export async function uploadImage(file: File): Promise<{ url: string; w: number; h: number }> {
+  if (file.type && !/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Use a JPG, PNG or WebP image. iPhone HEIC photos: share them as JPG first.");
+  const { blob, w, h } = await prepare(file);
+  const ext = { "image/webp": ".webp", "image/jpeg": ".jpg", "image/png": ".png" }[blob.type] ?? ".jpg";
+  const fd = new FormData();
+  fd.append("file", new File([blob], file.name.replace(/\.\w+$/, "") + ext, { type: blob.type }));
+  fd.append("w", String(w));
+  fd.append("h", String(h));
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 60000);
+  const res = await fetch("/api/admin/upload", { method: "POST", body: fd, signal: ctrl.signal }).finally(() => clearTimeout(timer));
+  const json = await res.json().catch(() => ({ error: res.status === 413 ? "That image is too big. Try a smaller copy." : "Upload failed. Try again." }));
+  if (!res.ok) throw new Error(json.error ?? "Upload failed.");
+  return json;
+}
+
 export default function ImageField({
   initial,
   name = "image",
@@ -76,17 +93,7 @@ export default function ImageField({
     setBusy(true);
     setError("");
     try {
-      const { blob, w, h } = await prepare(file);
-      const ext = { "image/webp": ".webp", "image/jpeg": ".jpg", "image/png": ".png" }[blob.type] ?? ".jpg";
-      const fd = new FormData();
-      fd.append("file", new File([blob], file.name.replace(/\.\w+$/, "") + ext, { type: blob.type }));
-      fd.append("w", String(w));
-      fd.append("h", String(h));
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 60000);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: fd, signal: ctrl.signal }).finally(() => clearTimeout(timer));
-      const json = await res.json().catch(() => ({ error: res.status === 413 ? "That image is too big. Try a smaller copy." : "Upload failed. Try again." }));
-      if (!res.ok) throw new Error(json.error ?? "Upload failed.");
+      const json = await uploadImage(file);
       setImg(json);
       onChange?.(json.url);
     } catch (e) {

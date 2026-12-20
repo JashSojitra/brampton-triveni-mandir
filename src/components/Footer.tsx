@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import { settings } from "@/content/site";
 import NewsletterForm from "./NewsletterForm";
 import { BrandIcon, type Brand } from "./ui/SocialIcons";

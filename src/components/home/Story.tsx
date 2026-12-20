@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SiteImage";
 import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import ArchPhoto from "../ui/ArchPhoto";

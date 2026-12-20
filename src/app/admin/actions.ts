@@ -1,11 +1,22 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { pool, q } from "@/lib/db";
 import { audit, requireRole, getMe, ROLES, type Role } from "@/lib/staff";
 import type { Kind } from "@/lib/content";
 import { cleanTimers } from "@/content/timers";
+import { isImageSlot } from "@/content/images";
+import { syncKnowledge, SECTIONS } from "@/lib/knowledge";
+
+// keep the AI knowledge in step with the site; never let it block a save
+async function refreshKnowledge() {
+  try {
+    await syncKnowledge();
+  } catch (e) {
+    console.error("knowledge sync failed", e);
+  }
+}
 
 export type Result = { ok: true; message: string } | { ok: false; message: string };
 
@@ -82,6 +93,7 @@ export async function saveItem(_: Result | null, f: FormData): Promise<Result> {
       await audit(me, `Added ${KIND_NAME[kind]}`, title);
     }
     updateTag("whats-on");
+    await refreshKnowledge();
     return id ? "Saved. The site shows the change now." : "Added to the top of the list. It's live on the site.";
   });
 }
@@ -93,6 +105,7 @@ export async function setVisible(id: string, visible: boolean): Promise<Result> 
     if (!r) throw new Error("That item no longer exists.");
     await audit(me, visible ? "Showed" : "Hid", r.title);
     updateTag("whats-on");
+    await refreshKnowledge();
     return visible ? `“${r.title}” is showing on the site.` : `“${r.title}” is hidden from the site.`;
   });
 }
@@ -119,6 +132,7 @@ export async function move(id: string, dir: -1 | 1): Promise<Result> {
       client.release();
     }
     updateTag("whats-on");
+    await refreshKnowledge();
     void me;
     return "Order updated.";
   });
@@ -131,6 +145,7 @@ export async function deleteItem(id: string): Promise<Result> {
     if (!r) throw new Error("That item was already deleted.");
     await audit(me, "Deleted", r.title);
     updateTag("whats-on");
+    await refreshKnowledge();
     return `Deleted “${r.title}”.`;
   });
 }
@@ -205,7 +220,114 @@ export async function saveTimers(raw: unknown): Promise<Result> {
     await q(`INSERT INTO app_meta (key, value) VALUES ('timers', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify(clean)]);
     await audit(me, "Updated the timers", `${clean.aarti.length} aartis, ${clean.weekly.filter((w) => w.on).length} weekly programs`);
     updateTag("timers");
+    await refreshKnowledge();
     return "Saved. The clocks on the site use the new times now.";
+  });
+}
+
+/* ---------------- site images ---------------- */
+
+export async function setSiteImage(src: string, url: string): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    if (!isImageSlot(src)) throw new Error("That image isn't on the list.");
+    if (!/^\/media\/[\w-]+\.(webp|jpg|png)$/.test(url)) throw new Error("Upload the new image first.");
+    await q(
+      `INSERT INTO image_overrides (src, url, updated_by) VALUES ($1,$2,$3)
+       ON CONFLICT (src) DO UPDATE SET url = EXCLUDED.url, updated_by = EXCLUDED.updated_by, updated_at = now()`,
+      [src, url, me.id],
+    );
+    await audit(me, "Replaced a site image", src.replace("/img/", ""));
+    updateTag("images");
+    refresh();
+    return "Replaced. The site shows the new image now.";
+  });
+}
+
+export async function resetSiteImage(src: string): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    const r = await q(`DELETE FROM image_overrides WHERE src = $1 RETURNING src`, [src]);
+    if (!r.length) return "It's already the original.";
+    await audit(me, "Put back an original site image", src.replace("/img/", ""));
+    updateTag("images");
+    refresh();
+    return "The original image is back.";
+  });
+}
+
+/* ---------------- AI knowledge ---------------- */
+
+export async function saveKnowledge(_: Result | null, f: FormData): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    const id = str(f, "id", 64);
+    const section = str(f, "section", 80) || "Questions and answers";
+    const title = str(f, "title", 160);
+    const body = String(f.get("body") ?? "").trim().slice(0, 4000);
+    if (!title) throw new Error("Add a title or question.");
+    if (!body) throw new Error("Add the answer or facts.");
+    if (id) {
+      const r = await q(
+        `UPDATE knowledge SET section=$1, title=$2, body=$3, edited = (auto_key IS NOT NULL), updated_by=$4, updated_at=now() WHERE id=$5 RETURNING id`,
+        [section, title, body, me.id, id],
+      );
+      if (!r.length) throw new Error("That entry was deleted by someone else.");
+      await audit(me, "Edited AI knowledge", title);
+    refresh();
+      return "Saved. The assistant uses this from now on.";
+    }
+    await q(`INSERT INTO knowledge (section, title, body, sort, updated_by) VALUES ($1,$2,$3,$4,$5)`, [
+      section, title, body, ((SECTIONS as readonly string[]).indexOf(section) + 1 || SECTIONS.length) * 1000 + 900, me.id,
+    ]);
+    await audit(me, "Added AI knowledge", title);
+    refresh();
+    return "Added. The assistant uses this from now on.";
+  });
+}
+
+export async function toggleKnowledge(id: string, enabled: boolean): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    const [r] = await q<{ title: string }>(`UPDATE knowledge SET enabled=$1, updated_at=now() WHERE id=$2 RETURNING title`, [enabled, id]);
+    if (!r) throw new Error("That entry is gone.");
+    await audit(me, enabled ? "Switched on AI knowledge" : "Switched off AI knowledge", r.title);
+    refresh();
+    return enabled ? "Switched on." : "Switched off. The assistant won't use it.";
+  });
+}
+
+export async function deleteKnowledge(id: string): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    const [r] = await q<{ title: string }>(`DELETE FROM knowledge WHERE id=$1 AND auto_key IS NULL RETURNING title`, [id]);
+    if (!r) throw new Error("Automatic entries can't be deleted. Switch it off instead.");
+    await audit(me, "Deleted AI knowledge", r.title);
+    refresh();
+    return `Deleted “${r.title}”.`;
+  });
+}
+
+/** Undo an admin's edit, so the entry follows the site again. */
+export async function resetKnowledge(id: string): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    const [r] = await q<{ title: string }>(`UPDATE knowledge SET edited=false WHERE id=$1 AND auto_key IS NOT NULL RETURNING title`, [id]);
+    if (!r) throw new Error("That entry is gone.");
+    await syncKnowledge();
+    await audit(me, "Put AI knowledge back to automatic", r.title);
+    refresh();
+    return "Back to automatic. It updates with the site again.";
+  });
+}
+
+export async function rebuildKnowledge(): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    const keys = await syncKnowledge();
+    await audit(me, "Refreshed AI knowledge from the site");
+    refresh();
+    return `Up to date: ${keys.length} automatic entries checked.`;
   });
 }
 

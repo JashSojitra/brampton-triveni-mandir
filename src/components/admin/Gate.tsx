@@ -36,6 +36,8 @@ const NAV = [
   { href: "/admin/classes", label: "Classes", icon: "classes", min: "editor" },
   { href: "/admin/popup", label: "Popup", icon: "popup", min: "admin" },
   { href: "/admin/timers", label: "Timers", icon: "timers", min: "admin" },
+  { href: "/admin/images", label: "Site images", icon: "images", min: "admin" },
+  { href: "/admin/knowledge", label: "AI knowledge", icon: "knowledge", min: "admin" },
   { href: "/admin/access", label: "People and access", icon: "access", min: "super_admin" },
   { href: "/admin/activity", label: "Activity", icon: "activity", min: "editor" },
 ] as const;

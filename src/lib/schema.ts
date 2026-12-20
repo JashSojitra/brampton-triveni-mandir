@@ -76,6 +76,25 @@ CREATE TABLE IF NOT EXISTS app_meta (key text PRIMARY KEY, value text NOT NULL);
 ALTER TABLE whats_on ADD COLUMN IF NOT EXISTS starts_at timestamptz;
 ALTER TABLE whats_on ADD COLUMN IF NOT EXISTS ends_at timestamptz;
 ALTER TABLE popups ADD COLUMN IF NOT EXISTS kind text NOT NULL DEFAULT 'event';
+CREATE TABLE IF NOT EXISTS image_overrides (
+  src text PRIMARY KEY,
+  url text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by text
+);
+CREATE TABLE IF NOT EXISTS knowledge (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  section text NOT NULL CHECK (length(section) BETWEEN 1 AND 80),
+  title text NOT NULL CHECK (length(title) BETWEEN 1 AND 160),
+  body text NOT NULL DEFAULT '' CHECK (length(body) <= 4000),
+  auto_key text UNIQUE,
+  edited boolean NOT NULL DEFAULT false,
+  enabled boolean NOT NULL DEFAULT true,
+  sort int NOT NULL DEFAULT 0,
+  expires_on date,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by text
+);
 `;
 
 // Bump this to swap the stored flyers for the bundled ones once (anything added in /admin is kept).
@@ -130,7 +149,7 @@ async function seed() {
 }
 
 // Bump when the tables change. While it matches, startup is one quick query instead of a full check.
-const SCHEMA_VERSION = "3";
+const SCHEMA_VERSION = "4";
 
 async function migrate() {
   const ready = await q<{ s: string | null; c: string | null }>(

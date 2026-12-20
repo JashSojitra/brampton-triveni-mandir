@@ -16,6 +16,8 @@ const ICONS: Record<string, string> = {
   access: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6",
   activity: "M3 12h4l3-8 4 16 3-8h4",
   timers: "M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2.5 2.5M9 2h6",
+  images: "M4 5h16v14H4zM4 15l4.5-4.5 4 4 2.5-2.5L20 17M15 9.5a1 1 0 100-.01",
+  knowledge: "M5 4h10l4 4v12H5zM15 4v4h4M8.5 12h7M8.5 15.5h7",
 };
 
 function Icon({ d }: { d: string }) {

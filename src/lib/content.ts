@@ -154,3 +154,19 @@ export async function getTimers(): Promise<TimerSettings> {
     return defaultTimers;
   }
 }
+
+/** Built-in photos replaced from the dashboard: original path -> uploaded copy. */
+export async function getImageMap(): Promise<Record<string, string>> {
+  "use cache";
+  cacheTag("images");
+  cacheLife("hours");
+  if (!hasDb) return {};
+  try {
+    await ensureSchema();
+    const rows = await q<{ src: string; url: string }>(`SELECT src, url FROM image_overrides`);
+    return Object.fromEntries(rows.map((r) => [r.src, r.url]));
+  } catch (e) {
+    console.error("images: using the built-in photos", e);
+    return {};
+  }
+}

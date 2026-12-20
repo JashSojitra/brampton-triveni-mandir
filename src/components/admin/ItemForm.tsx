@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { parseWhen } from "@/lib/parse-when";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -26,6 +27,19 @@ export default function ItemForm({ item, kind: startKind }: { item?: ItemRow | n
   const [btnLabel, setBtnLabel] = useState(item?.action_label ?? "");
   const [btnHref, setBtnHref] = useState(item?.action_href ?? "");
   const [src, setSrc] = useState(item?.image_url ?? "");
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
+  const [startVal, setStartVal] = useState(item?.starts_local ?? "");
+  const [endVal, setEndVal] = useState(item?.ends_local ?? "");
+  // dates follow the When line until someone sets them by hand
+  const [auto, setAuto] = useState(() => !item?.starts_local || parseWhen(item.when_text, today)?.start === item.starts_local);
+  const parsed = kind === "class" ? null : parseWhen(when, today);
+  const onWhen = (v: string) => {
+    setWhen(v);
+    if (!auto || kind === "class") return;
+    const p = parseWhen(v, today);
+    setStartVal(p?.start ?? "");
+    setEndVal(p?.start ? p.end ?? "" : "");
+  };
 
   useEffect(() => {
     if (!state) return;
@@ -67,7 +81,16 @@ export default function ItemForm({ item, kind: startKind }: { item?: ItemRow | n
           <div>
             <label htmlFor="when" className={label}>When</label>
             <p className={hint}>Write it the way people say it, e.g. &quot;Sundays, 3 to 4:30 pm&quot; or &quot;Saturday, January 9&quot;.</p>
-            <input id="when" name="when" maxLength={120} value={when} onChange={(e) => setWhen(e.target.value)} className={input} />
+            <input id="when" name="when" maxLength={120} value={when} onChange={(e) => onWhen(e.target.value)} className={input} />
+            {kind !== "class" && parsed && (
+              <p className="mt-2 text-sm text-ink/70">
+                {parsed.start
+                  ? auto
+                    ? <>Timer: <strong>{fmtLocal(parsed.start)}{parsed.end ? `, until ${fmtTime(parsed.end)}` : ""}</strong>. Filled in below for you.</>
+                    : <>We read <strong>{fmtLocal(parsed.start)}</strong> here. <button type="button" className="underline" onClick={() => { setAuto(true); setStartVal(parsed.start!); setEndVal(parsed.end ?? ""); }}>Use it for the timer</button></>
+                  : <>Found the date ({fmtDay(parsed.date)}). Add a time, like &quot;6 to 8 pm&quot;, to put it on the timer.</>}
+              </p>
+            )}
           </div>
           <div>
             <label htmlFor="detail" className={label}>Details</label>
@@ -107,17 +130,17 @@ export default function ItemForm({ item, kind: startKind }: { item?: ItemRow | n
             <div>
               <p className={label}>Date and time (optional)</p>
               <p className={hint}>
-                Fill this in for anything happening on a set day. It shows in the &quot;Next at the mandir&quot; timer, and the flyer comes down on its own after the day.
+                Filled in from the When line when it has a date and time. It shows in the &quot;Next at the mandir&quot; timer, and the flyer comes down on its own after the day. Change it here if the reading is wrong.
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="starts_local" className={label}>Starts</label>
-                <input id="starts_local" name="starts_local" type="datetime-local" defaultValue={item?.starts_local ?? ""} className={input} />
+                <input id="starts_local" name="starts_local" type="datetime-local" value={startVal} onChange={(e) => { setAuto(false); setStartVal(e.target.value); }} className={input} />
               </div>
               <div>
                 <label htmlFor="ends_local" className={label}>Ends</label>
-                <input id="ends_local" name="ends_local" type="datetime-local" defaultValue={item?.ends_local ?? ""} className={input} />
+                <input id="ends_local" name="ends_local" type="datetime-local" value={endVal} onChange={(e) => { setAuto(false); setEndVal(e.target.value); }} className={input} />
                 <p className={hint}>Leave empty and it counts as two hours.</p>
               </div>
             </div>
@@ -152,6 +175,11 @@ export default function ItemForm({ item, kind: startKind }: { item?: ItemRow | n
     </form>
   );
 }
+
+const fmtLocal = (v: string) =>
+  new Date(`${v}:00Z`).toLocaleString("en-CA", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const fmtTime = (v: string) => new Date(`${v}:00Z`).toLocaleTimeString("en-CA", { timeZone: "UTC", hour: "numeric", minute: "2-digit" });
+const fmtDay = (v: string) => new Date(`${v}T00:00:00Z`).toLocaleDateString("en-CA", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
 
 function Preview({ src, title, when, tag }: { src: string; title: string; when: string; tag: string }) {
   return (    <div className="mt-2 overflow-hidden rounded-[1.4rem] bg-night text-ivory shadow-[0_20px_40px_-24px_rgba(12,36,51,.7)]">
