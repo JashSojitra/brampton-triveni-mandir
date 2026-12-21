@@ -29,7 +29,7 @@ export default function GetInvolvedPage() {
             </div>
             <div className="rounded-[2rem] bg-sand p-8">
               <h3 className="font-display t-2">Seniors group</h3>
-              <p className="mt-2 text-ink/75">A Sunday program at the mandir with gentle exercise, satsang and friendship.</p>
+              <p className="mt-2 text-ink/75">A Sunday program at the mandir with light exercise, activities and good company.</p>
               <a href={`mailto:${settings.email}?subject=Seniors%20group`} className="btn btn-ink mt-6">Ask about the seniors group</a>
             </div>
             <div className="on-night grid grid-cols-1 gap-6 rounded-[2rem] bg-night p-6 text-ivory sm:p-8 md:col-span-2 md:grid-cols-2 md:items-center md:p-10">

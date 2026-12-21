@@ -241,7 +241,7 @@ export const monthly = [
 ];
 
 export const community: { name: string; note: string; image: string; wide?: boolean }[] = [
-  { name: "Seniors Sunday program", note: "Every Sunday the seniors group fills the hall for gentle exercise, friendship and time together.", image: "/img/seniors-sunday.webp", wide: true },
+  { name: "Seniors Sunday program", note: "Our seniors come together on Sundays for light exercise, activities and good company. Ask the office to join.", image: "/img/seniors-sunday.webp", wide: true },
   { name: "Annadaanam", note: "Volunteers cook and serve free meals to all.", image: "/img/sewa-volunteers.webp" },
   { name: "Student shows", note: "Singing, tabla, Kathak, Bollywood and Bharatanatyam on stage.", image: "/img/music-night.webp" },
 ];
