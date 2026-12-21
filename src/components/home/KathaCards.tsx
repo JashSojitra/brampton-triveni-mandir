@@ -10,7 +10,7 @@ import { weeklyKatha } from "@/content/site";
 const faces: Record<string, { tone: string; accent: string; dir: string }> = {
   Sunday: { tone: "bg-gold text-ink", accent: "text-terra-deep", dir: "bottom-left" },
   Monday: { tone: "bg-ganga-deep text-ivory", accent: "text-gold-soft", dir: "bottom" },
-  Tuesday: { tone: "bg-terra-deep text-ivory", accent: "text-gold-soft", dir: "bottom-right" },
+  Tuesday: { tone: "bg-[#a3261d] text-ivory", accent: "text-gold-soft", dir: "bottom-right" },
 };
 
 /** Times come from the dashboard's Timers page, so a change there shows here too. */
