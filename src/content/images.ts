@@ -48,6 +48,15 @@ export const imageGroups: ImageGroup[] = [
     ],
   },
   {
+    id: "katha",
+    title: "Weekly katha",
+    slots: [
+      { src: "/img/katha/sunday.webp", label: "Sunday, Bhagwat Puran Katha", where: ["Home weekly programs", "Events page, Every week"] },
+      { src: "/img/katha/monday.webp", label: "Monday, Maha Shiv Puran Katha", where: ["Home weekly programs", "Events page, Every week"] },
+      { src: "/img/katha/tuesday.webp", label: "Tuesday, Ramayan Katha", where: ["Home weekly programs", "Events page, Every week"] },
+    ],
+  },
+  {
     id: "community",
     title: "Community and volunteering",
     slots: [

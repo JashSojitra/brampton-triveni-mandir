@@ -28,6 +28,12 @@ export function fmtClock(t: string) {
   return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`;
 }
 
+/** "6:30 to 7:45 pm", or "9:30 am to 12 pm" when the halves differ. */
+export function fmtRange(start: string, end: string) {
+  const a = fmtClock(start), b = fmtClock(end);
+  return a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)} to ${b}` : `${a} to ${b}`;
+}
+
 const HM = /^([01]\d|2[0-3]):[0-5]\d$/;
 const YMD = /^\d{4}-\d{2}-\d{2}$/;
 const text = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);

@@ -6,6 +6,13 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react
 import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import Magnetic from "../Magnetic";
+import dynamic from "next/dynamic";
+
+// Swiper reads the clock while it sets up, so it only runs in the browser
+const Coverflow = dynamic(() => import("../ui/Coverflow"), {
+  ssr: false,
+  loading: () => <div className="mx-auto aspect-[4/3] w-[78vw] max-w-[440px] rounded-[1.4rem] bg-night-2" aria-hidden />,
+});
 import { hallAmenities, halls, occasions, settings } from "@/content/site";
 
 function HallCard({ hall, index }: { hall: (typeof halls)[number]; index: number }) {
@@ -128,6 +135,20 @@ export default function Halls() {
           {halls.map((h, i) => (
             <HallCard key={h.name} hall={h} index={i} />
           ))}
+        </div>
+
+        <div className="mt-24">
+          <h3 className="font-display t-2">Look around</h3>
+          <p className="mt-2 max-w-xl text-ivory/75">Real events in both halls. Swipe, drag or use the arrow keys.</p>
+          <div className="-mx-5 mt-10 md:mx-0">
+            <Coverflow
+              label="Photos of the halls"
+              slides={[
+                ...halls.flatMap((h) => h.images.map((src) => ({ src, alt: `${h.name} set up for an event`, caption: h.name }))),
+                ...occasions.map((o) => ({ src: o.image, alt: o.label, caption: o.label })),
+              ].filter((s, i, a) => a.findIndex((x) => x.src === s.src) === i)}
+            />
+          </div>
         </div>
 
         <div className="mt-20">

@@ -78,7 +78,7 @@ export async function autoEntries(): Promise<AutoEntry[]> {
   for (const w of timers.weekly.filter((w) => w.on)) {
     add(`weekly:${slug(w.title)}`, "Weekly programs", w.title, join([`Every ${DAYS[w.dow]}, ${fmtClock(w.start)} to ${fmtClock(w.end)}`, weeklyPrograms.find((p) => p.title.toLowerCase() === w.title.toLowerCase())?.detail]) + ".");
   }
-  for (const k of weeklyKatha) add(`katha:${slug(k.name)}`, "Weekly programs", k.name, `Every ${k.day}. ${k.time}. ${k.note}`);
+  for (const k of weeklyKatha) add(`katha:${slug(k.name)}`, "Weekly programs", k.name, `Every ${k.day}, ${k.time}. ${k.note}`);
   for (const c of community) add(`community:${slug(c.name)}`, "Weekly programs", c.name, c.note);
   for (const s of timers.series) {
     const upcoming = s.dates.filter((d) => d >= torontoToday());

@@ -89,9 +89,9 @@ export type Program = {
 export const weeklyPrograms: Program[] = [
   {
     day: "Sunday",
-    time: "9:30 to 11:30 am",
+    time: "9:30 am to 12 pm",
     title: "Sunday satsang",
-    slot: { dow: 0, start: "09:30", end: "11:30" },
+    slot: { dow: 0, start: "09:30", end: "12:00" },
     devanagari: "रविवार सत्संग",
     detail: "Puja, kirtan, Bhagwat Puran katha, bhog and aarti, then bhojan together.",
     image: "/img/festival-crowd-2.webp",
@@ -227,9 +227,9 @@ export const highlights = [
 
 // The katha read through the year at each weekly program.
 export const weeklyKatha = [
-  { day: "Sunday", name: "Bhagwat Puran Katha", devanagari: "भागवत पुराण कथा", time: "At the Sunday satsang, 9:30 to 11:30 am", note: "Stories of Bhagwan Vishnu and Shri Krishna from the Shrimad Bhagwat." },
-  { day: "Monday", name: "Maha Shiv Puran Katha", devanagari: "शिव महापुराण कथा", time: "At the Shiva puja, 6:30 to 7:45 pm", note: "The glory of Bhagwan Shiva from the Shiv Mahapuran." },
-  { day: "Tuesday", name: "Ramayan Katha", devanagari: "रामायण कथा", time: "At the Hanuman puja, 6:30 to 7:45 pm", note: "The life of Shri Ram, with Hanuman ji at its heart." },
+  { day: "Sunday", dow: 0, program: "Sunday satsang", name: "Bhagwat Puran Katha", devanagari: "भागवत पुराण कथा", time: "9:30 am to 12 pm", note: "Stories of Bhagwan Vishnu and Shri Krishna from the Shrimad Bhagwat, at the Sunday satsang.", image: "/img/katha/sunday.webp" },
+  { day: "Monday", dow: 1, program: "Shiva puja", name: "Maha Shiv Puran Katha", devanagari: "शिव महापुराण कथा", time: "6:30 to 7:45 pm", note: "The glory of Bhagwan Shiva from the Shiv Mahapuran, at the Monday Shiva puja.", image: "/img/katha/monday.webp" },
+  { day: "Tuesday", dow: 2, program: "Hanuman puja", name: "Ramayan Katha", devanagari: "रामायण कथा", time: "6:30 to 7:45 pm", note: "The life of Shri Ram, with Hanuman ji at its heart, at the Tuesday Hanuman puja.", image: "/img/katha/tuesday.webp" },
 ];
 
 export const monthly = [

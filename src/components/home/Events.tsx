@@ -10,7 +10,8 @@ import ArchPhoto from "../ui/ArchPhoto";
 import Deva from "../ui/Deva";
 import Magnetic from "../Magnetic";
 import { wrapCls } from "@/lib/ui";
-import { community, highlights, monthly, weeklyKatha } from "@/content/site";
+import { community, highlights, monthly } from "@/content/site";
+import KathaCards from "./KathaCards";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -121,18 +122,8 @@ export default function Events() {
 
         <div className="mt-24">
           <h3 data-sangam className="font-display t-2">Every week</h3>
-          <p className="mt-3 max-w-xl text-lg text-ink/70">A katha runs through each weekly program, a little more every week. Come once, or follow it all the way through.</p>
-          <ul className="mt-8 grid gap-5 md:grid-cols-3">
-            {weeklyKatha.map((k) => (
-              <li key={k.day} className="flex flex-col rounded-3xl bg-sand p-6 ring-1 ring-ink/10 md:p-7">
-                <p className="text-sm font-semibold text-terra-deep">Every {k.day}</p>
-                <p className="mt-4 font-deva text-3xl leading-tight text-ink">{k.devanagari}</p>
-                <p className="font-display mt-2 text-2xl leading-tight">{k.name}</p>
-                <p className="mt-3 text-base text-ink/70">{k.note}</p>
-                <p className="mt-auto pt-5 text-base font-semibold text-ink/80">{k.time}</p>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-3 max-w-xl text-lg text-ink/70">A katha runs through each weekly program, a little further every week. Come once, or follow it all the way through. Hover or tap a card for more.</p>
+          <KathaCards className="mt-8" />
         </div>
 
         <div className="mt-24 grid gap-14 md:grid-cols-12">
