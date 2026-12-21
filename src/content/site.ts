@@ -93,7 +93,7 @@ export const weeklyPrograms: Program[] = [
     title: "Sunday satsang",
     slot: { dow: 0, start: "09:30", end: "11:30" },
     devanagari: "रविवार सत्संग",
-    detail: "Puja, kirtan, pravachan, bhog and aarti, then bhojan together.",
+    detail: "Puja, kirtan, Bhagwat Puran katha, bhog and aarti, then bhojan together.",
     image: "/img/festival-crowd-2.webp",
     river: "saraswati",
   },
@@ -113,7 +113,7 @@ export const weeklyPrograms: Program[] = [
     title: "Hanuman puja",
     slot: { dow: 2, start: "18:30", end: "19:45" },
     devanagari: "हनुमान पूजा",
-    detail: "Hanuman Swami puja, Hanuman Chalisa and Sundar Kaand, aarti and bhojan.",
+    detail: "Hanuman Swami puja, Hanuman Chalisa and Ramayan katha, aarti and bhojan.",
     image: "/img/katha-crowd.webp",
     river: "yamuna",
   },
@@ -225,6 +225,13 @@ export const highlights = [
   },
 ];
 
+// The katha read through the year at each weekly program.
+export const weeklyKatha = [
+  { day: "Sunday", name: "Bhagwat Puran Katha", devanagari: "भागवत पुराण कथा", time: "At the Sunday satsang, 9:30 to 11:30 am", note: "Stories of Bhagwan Vishnu and Shri Krishna from the Shrimad Bhagwat." },
+  { day: "Monday", name: "Maha Shiv Puran Katha", devanagari: "शिव महापुराण कथा", time: "At the Shiva puja, 6:30 to 7:45 pm", note: "The glory of Bhagwan Shiva from the Shiv Mahapuran." },
+  { day: "Tuesday", name: "Ramayan Katha", devanagari: "रामायण कथा", time: "At the Hanuman puja, 6:30 to 7:45 pm", note: "The life of Shri Ram, with Hanuman ji at its heart." },
+];
+
 export const monthly = [
   { name: "Purnima", note: "Every full moon, 6:30 to 7:45 pm" },
   { name: "Monthly Shivratri", note: "Laghu Shivratri puja for Bhagwan Shiva" },
@@ -233,11 +240,10 @@ export const monthly = [
   { name: "Student satsang", note: "Triveni Vidya students lead the program" },
 ];
 
-export const community = [
+export const community: { name: string; note: string; image: string; wide?: boolean }[] = [
+  { name: "Seniors Sunday program", note: "Every Sunday the seniors group fills the hall for gentle exercise, friendship and time together.", image: "/img/seniors-sunday.webp", wide: true },
   { name: "Annadaanam", note: "Volunteers cook and serve free meals to all.", image: "/img/sewa-volunteers.webp" },
   { name: "Student shows", note: "Singing, tabla, Kathak, Bollywood and Bharatanatyam on stage.", image: "/img/music-night.webp" },
-  { name: "Garbhsanskar workshop", note: "Meditation, music and guidance for expecting parents.", image: "/img/hall-event.webp" },
-  { name: "Seniors movie night", note: "Films and snacks with the seniors group.", image: "/img/hall-audience.webp" },
 ];
 
 // The services hub links out to each service's home.

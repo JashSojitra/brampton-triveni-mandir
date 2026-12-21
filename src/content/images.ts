@@ -51,10 +51,11 @@ export const imageGroups: ImageGroup[] = [
     id: "community",
     title: "Community and volunteering",
     slots: [
+      { src: "/img/seniors-sunday.webp", label: "Seniors Sunday program", where: ["Community gatherings, Events page"] },
       { src: "/img/sewa-volunteers.webp", label: "Sewa volunteers", where: ["Annadaanam card", "Get involved page header", "Home photo strip", "Gallery backup photos"] },
       { src: "/img/music-night.webp", label: "Student show", where: ["Student shows card", "Home photo strip", "Gallery backup photos"] },
-      { src: "/img/hall-event.webp", label: "Workshop in the hall", where: ["Garbhsanskar workshop card", "Home photo strip", "Gallery backup photos"] },
-      { src: "/img/hall-audience.webp", label: "Audience", where: ["Seniors movie night card", "Cultural shows (halls)"] },
+      { src: "/img/hall-event.webp", label: "Workshop in the hall", where: ["Home photo strip", "Gallery backup photos"] },
+      { src: "/img/hall-audience.webp", label: "Audience", where: ["Cultural shows (halls)"] },
       { src: "/img/festival-crowd.webp", label: "Festival crowd", where: ["Home story", "Our story", "Gallery page header", "Home photo strip", "Gallery backup photos"] },
     ],
   },

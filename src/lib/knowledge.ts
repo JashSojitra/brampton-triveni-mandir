@@ -2,7 +2,7 @@ import "server-only";
 import { hasDb, q } from "./db";
 import { ensureSchema } from "./schema";
 import { DATE_SQL, toItem, torontoToday, type ItemRow } from "./content";
-import { festivals, halls, hallAmenities, services, settings, weeklyPrograms } from "@/content/site";
+import { community, festivals, halls, hallAmenities, services, settings, weeklyKatha, weeklyPrograms } from "@/content/site";
 import { cleanTimers, defaultTimers, DAYS, fmtClock, type TimerSettings } from "@/content/timers";
 import { mandirKnowledge } from "./helpdesk-knowledge";
 
@@ -78,6 +78,8 @@ export async function autoEntries(): Promise<AutoEntry[]> {
   for (const w of timers.weekly.filter((w) => w.on)) {
     add(`weekly:${slug(w.title)}`, "Weekly programs", w.title, join([`Every ${DAYS[w.dow]}, ${fmtClock(w.start)} to ${fmtClock(w.end)}`, weeklyPrograms.find((p) => p.title.toLowerCase() === w.title.toLowerCase())?.detail]) + ".");
   }
+  for (const k of weeklyKatha) add(`katha:${slug(k.name)}`, "Weekly programs", k.name, `Every ${k.day}. ${k.time}. ${k.note}`);
+  for (const c of community) add(`community:${slug(c.name)}`, "Weekly programs", c.name, c.note);
   for (const s of timers.series) {
     const upcoming = s.dates.filter((d) => d >= torontoToday());
     if (!upcoming.length) continue;
