@@ -6,11 +6,12 @@ import { useTimers } from "@/components/TimerSettings";
 import { fmtRange } from "@/content/timers";
 import { weeklyKatha } from "@/content/site";
 
-const faces = [
-  { tone: "bg-ganga-deep text-ivory", accent: "text-gold-soft", dir: "bottom-left" },
-  { tone: "bg-[#4d5d22] text-ivory", accent: "text-gold-soft", dir: "bottom" },
-  { tone: "bg-gold text-ink", accent: "text-terra-deep", dir: "bottom-right" },
-] as const;
+// each katha keeps its own colour: Bhagwat yellow, Shiv blue, Ramayan red
+const faces: Record<string, { tone: string; accent: string; dir: string }> = {
+  Sunday: { tone: "bg-gold text-ink", accent: "text-terra-deep", dir: "bottom-left" },
+  Monday: { tone: "bg-ganga-deep text-ivory", accent: "text-gold-soft", dir: "bottom" },
+  Tuesday: { tone: "bg-terra-deep text-ivory", accent: "text-gold-soft", dir: "bottom-right" },
+};
 
 /** Times come from the dashboard's Timers page, so a change there shows here too. */
 export function useKathaTimes() {
@@ -26,8 +27,8 @@ export default function KathaCards({ className = "" }: { className?: string }) {
   const list = useKathaTimes();
   return (
     <ul className={`grid gap-5 md:grid-cols-3 ${className}`}>
-      {list.map((k, i) => {
-        const f = faces[i % faces.length];
+      {list.map((k) => {
+        const f = faces[k.day] ?? faces.Monday;
         return (
           <li key={k.day}>
             <HoverTransition
