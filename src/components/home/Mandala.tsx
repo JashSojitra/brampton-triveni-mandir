@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { settings } from "@/content/site";
 import { wrapCls } from "@/lib/ui";
+import { isLite } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -41,7 +42,7 @@ export default function Mandala() {
         const o = { v: 0 };
         tl.to(o, { v: Number(n.dataset.to), duration: 2, ease: "power3.out", onUpdate: () => (n.textContent = Math.round(o.v).toLocaleString("en-CA")) }, 0.2);
       });
-      rings.forEach((r, i) =>
+      if (!isLite()) rings.forEach((r, i) =>
         gsap.to(r, { rotate: i % 2 ? -60 : 60, transformOrigin: "50% 50%", ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } }),
       );
 

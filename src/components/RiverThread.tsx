@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { smoothPath, RIVER_COLORS, type Pt } from "@/lib/paths";
+import { isLite } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -61,7 +62,8 @@ export default function RiverThread({ children }: { children: React.ReactNode })
   useGSAP(
     () => {
       if (!d || !wrap.current) return;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // on phones the lines are simply drawn: no scroll-scrubbed repaint of a page-tall graphic
+      const reduced = isLite() || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const paths = wrap.current.querySelectorAll<SVGPathElement>(".thread");
       paths.forEach((p) => {
         const len = p.getTotalLength();

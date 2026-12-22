@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Deva from "./ui/Deva";
+import { isLite } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -38,7 +39,7 @@ export default function PageHero({
         .fromTo(q(".ph-word > span"), { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.06 }, 0.1)
         .fromTo(q(".ph-in"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, 0.35)
         .fromTo(q(".ph-river"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", stagger: 0.12 }, 0.2);
-      gsap.to(q(".ph-img"), { yPercent: 12, ease: "none", scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true } });
+      if (!isLite()) gsap.to(q(".ph-img"), { yPercent: 12, ease: "none", scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true } });
     },
     { scope: ref },
   );

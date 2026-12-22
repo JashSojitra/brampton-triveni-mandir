@@ -12,6 +12,7 @@ import Magnetic from "../Magnetic";
 import { wrapCls } from "@/lib/ui";
 import { community, highlights, monthly } from "@/content/site";
 import KathaCards from "./KathaCards";
+import { isLite } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -21,7 +22,7 @@ function Sundarkand() {
   useGSAP(
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      gsap.fromTo(".sk-deva", { xPercent: 8 }, { xPercent: -18, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } });
+      if (!isLite()) gsap.fromTo(".sk-deva", { xPercent: 8 }, { xPercent: -18, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } });
     },
     { scope: ref },
   );

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import PageFade from "@/components/PageFade";
+import CrashWatch from "@/components/CrashWatch";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import { HelpdeskLive } from "@/components/Live";
@@ -37,6 +38,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <PageFade />
+        <CrashWatch />
         <Footer />
         <MobileDock />
         <HelpdeskLive />

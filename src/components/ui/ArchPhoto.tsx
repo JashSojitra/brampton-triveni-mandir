@@ -5,6 +5,7 @@ import Image from "@/components/ui/SiteImage";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { isLite } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -28,7 +29,7 @@ export default function ArchPhoto({
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const img = ref.current!.querySelector("img");
       gsap.fromTo(ref.current, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ref.current, start: "top 85%" } });
-      gsap.fromTo(img, { scale: 1.3, yPercent: -6 }, { scale: 1.05, yPercent: 6, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } });
+      if (!isLite()) gsap.fromTo(img, { scale: 1.3, yPercent: -6 }, { scale: 1.05, yPercent: 6, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub: true } });
     },
     { scope: ref },
   );

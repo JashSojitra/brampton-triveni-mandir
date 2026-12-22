@@ -9,6 +9,7 @@ import { useGSAP } from "@gsap/react";
 import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { weeklyPrograms } from "@/content/site";
+import { isLite } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -23,7 +24,7 @@ export default function WeeklyRhythm() {
 
   useGSAP(
     () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (isLite() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const cards = gsap.utils.toArray<HTMLElement>(".program-card");
       cards.forEach((card, i) => {
         const next = cards[i + 1];

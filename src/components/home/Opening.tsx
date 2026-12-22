@@ -90,6 +90,18 @@ export default function Opening() {
         return { cx: left + WIN.cx * w, cy: top + WIN.cy * h, w: WIN.w * w, h: WIN.h * h, vw, vh };
       };
       const S1 = 3.2;
+      if (isLite()) {
+        // phones: the same lift-off, transforms and fades only (no growing portal, no relayout per frame)
+        gsap
+          .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.5 } })
+          .to(q(".copy-out"), { opacity: 0, y: -40, duration: 0.18 }, 0)
+          .to(q(".giant-wrap"), { yPercent: -35, opacity: 0, duration: 0.4 }, 0)
+          .to(q(".rivers"), { opacity: 0, duration: 0.3 }, 0)
+          .to(q(".layer-back"), { scale: 1.15, duration: 0.6 }, 0)
+          .to(q(".layer-mandir-scale"), { scale: 1.5, duration: 0.6 }, 0)
+          .to(q(".layer-fore"), { yPercent: 40, opacity: 0, duration: 0.4 }, 0);
+        return;
+      }
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
