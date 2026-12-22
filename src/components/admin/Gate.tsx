@@ -3,6 +3,7 @@ import { isAuthConfigured } from "@/lib/auth";
 import { hasDb } from "@/lib/db";
 import { counts } from "@/lib/admin-data";
 import { atLeast, getMe, ROLES, type Me, type Role } from "@/lib/staff";
+import { StaffMark } from "@/components/StaffShortcut";
 import SideNav from "./SideNav";
 import RequestAccess from "./RequestAccess";
 import { card, h1 } from "./ui";
@@ -60,7 +61,10 @@ export async function Shell({ children }: { children: React.ReactNode }) {
   }));
   const roleLabel = ROLES.find((r) => r.value === me.role)!.label;
   return (
-    <Frame nav={<SideNav items={items} me={{ name: me.name, email: me.email, image: me.image, roleLabel }} />}>{children}</Frame>
+    <Frame nav={<SideNav items={items} me={{ name: me.name, email: me.email, image: me.image, roleLabel }} />}>
+      <StaffMark />
+      {children}
+    </Frame>
   );
 }
 

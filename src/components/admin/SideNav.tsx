@@ -70,7 +70,7 @@ export default function SideNav({ items, me }: { items: Item[]; me: { name: stri
         <Link href="/" className="flex-1 rounded-full bg-white/10 px-3 py-2 text-center text-sm font-semibold hover:bg-white/20">
           View site
         </Link>
-        <form action={signOutAction} className="flex-1">
+        <form action={signOutAction} onSubmit={() => { try { localStorage.removeItem("mandir-staff"); } catch {} }} className="flex-1">
           <button className="w-full rounded-full bg-white/10 px-3 py-2 text-sm font-semibold hover:bg-white/20">Sign out</button>
         </form>
       </div>

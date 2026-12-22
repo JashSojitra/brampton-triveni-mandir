@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "@/components/ui/SiteImage";
 import { settings } from "@/content/site";
 import NewsletterForm from "./NewsletterForm";
@@ -87,7 +88,11 @@ export default function Footer() {
 
         {/* kept clear of the floating back-to-top and helpdesk buttons on the right */}
         <div className="-mt-4 flex flex-col items-center gap-2 border-t border-ivory/15 px-16 pt-6 text-center text-sm text-ivory/55 md:col-span-12 md:-mt-6 md:flex-row md:justify-between md:pl-0 md:pr-20 md:text-left">
-          <p>© {2026} {settings.fullName}</p>
+          <p>
+            © {2026} {settings.fullName}
+            <span aria-hidden> · </span>
+            <Link href="/admin" prefetch={false} className="underline-offset-4 transition-colors hover:text-ivory hover:underline">Staff sign in</Link>
+          </p>
           <a href={settings.developer.linkedin} target="_blank" rel="noreferrer" className="group inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 transition-colors hover:text-ivory">
             Thoughtfully designed and developed by <span className="font-semibold text-ivory">{settings.developer.name}</span>
             <span className="grid h-7 w-7 place-items-center rounded-full bg-white/[0.07] ring-1 ring-ivory/15 transition-colors group-hover:bg-gold group-hover:text-ink">

@@ -3,6 +3,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import { HelpdeskLive } from "@/components/Live";
 import MadeBy from "@/components/MadeBy";
+import StaffShortcut from "@/components/StaffShortcut";
 import MobileDock from "@/components/MobileDock";
 import Footer from "@/components/Footer";
 import Preloader from "@/components/Preloader";
@@ -40,6 +41,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <MobileDock />
         <HelpdeskLive />
         <MadeBy />
+        <StaffShortcut />
         <ScrollChrome />
       </SmoothScroll>
       <Preloader />
