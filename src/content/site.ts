@@ -32,9 +32,9 @@ export const settings = {
   developer: {
     name: "Jash Sojitra",
     linkedin: "https://www.linkedin.com/in/jashsojitra/",
-    photo: "/img/p/credit-jash.webp",
-    role: "IT Technician and Content Creator, Brampton Triveni Mandir",
-    bio: "Computer Science student at Algoma University and independent web developer. I designed and built this website for our mandir family.",
+    photo: "/img/p/credit-jash-photo.webp",
+    role: "Applied AI/ML Researcher and Web Developer",
+    bio: "Computer Science at Algoma University, and part of the Brampton Triveni Mandir team. I designed and built this website for our mandir family.",
   },
   stats: [
     { value: 100000, suffix: "+", label: "devotees a year" },

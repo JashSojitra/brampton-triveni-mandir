@@ -36,6 +36,11 @@ export default function Opening() {
   const stage = useRef<HTMLDivElement>(null);
   const [reduced, setReduced] = useState(false);
   const [lite, setLite] = useState(true);
+  const goWhatsOn = (e: React.MouseEvent) => {
+    if (reduced) return; // plain jump for people who prefer less motion
+    e.preventDefault();
+    window.dispatchEvent(new Event("triveni:whats-on"));
+  };
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -158,7 +163,7 @@ export default function Opening() {
       const block = (e: Event) => {
         if (gliding && e.cancelable) e.preventDefault();
       };
-      const glide = (to: 0 | 1) => {
+      const glide = (to: 0 | 1, then?: () => void) => {
         if (gliding) return;
         gliding = true;
         lenis()?.stop();
@@ -179,6 +184,7 @@ export default function Opening() {
             lenis()?.start();
             // a short grace so the last swipe's tail doesn't start the reverse
             setTimeout(() => (gliding = false), 250);
+            then?.();
           },
         });
       };
@@ -216,6 +222,18 @@ export default function Opening() {
         if (!gliding && inside() && y < lastY) glide(0);
         lastY = y;
       };
+      // the hero's "See what's on" button: fly through the window, then glide on down to the flyers
+      const scrollTo = (y: number) => {
+        const o = { y: window.scrollY };
+        gsap.to(o, { y, duration: 1.1, ease: "power2.inOut", onUpdate: () => window.scrollTo(0, o.y) });
+      };
+      const toWhatsOn = () => {
+        const target = document.getElementById("whats-on");
+        const y = target ? target.getBoundingClientRect().top + window.scrollY - 72 : end();
+        if (atTop()) glide(1, () => scrollTo(y));
+        else if (!gliding) scrollTo(y);
+      };
+      window.addEventListener("triveni:whats-on", toWhatsOn);
       window.addEventListener("wheel", onWheel, { passive: false });
       window.addEventListener("touchstart", onTouchStart, { passive: true });
       window.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -223,6 +241,7 @@ export default function Opening() {
       window.addEventListener("scroll", onScroll, { passive: true });
       return () => {
         st.kill();
+        window.removeEventListener("triveni:whats-on", toWhatsOn);
         window.removeEventListener("wheel", onWheel);
         window.removeEventListener("touchstart", onTouchStart);
         window.removeEventListener("touchmove", onTouchMove);
@@ -304,7 +323,7 @@ export default function Opening() {
               <span className="font-semibold">A Hindu mandir and community centre in Brampton.</span>{" "}
               <span className="text-ivory/85">Open every day, 8 am to 9 pm.</span>
             </p>
-            <a href="#whats-on" className="in hidden shrink-0 items-center gap-3 self-center rounded-full py-2 pl-2 pr-4 text-sm font-semibold text-ivory/90 transition-colors hover:text-gold lg:flex">
+            <a href="#whats-on" onClick={goWhatsOn} className="in hidden shrink-0 items-center gap-3 self-center rounded-full py-2 pl-2 pr-4 text-sm font-semibold text-ivory/90 transition-colors hover:text-gold lg:flex">
               <span className="grid h-9 w-6 shrink-0 justify-center rounded-full pt-1.5 ring-1 ring-ivory/60" aria-hidden>
                 <span className="block h-2 w-1 animate-[wheel_1.6s_ease-in-out_infinite] rounded-full bg-gold" />
               </span>
@@ -329,11 +348,13 @@ export default function Opening() {
                 </Link>
               </Magnetic>
             </div>
-            <a href="#whats-on" className="in -mt-1 flex items-center gap-2 text-sm font-semibold text-ivory/85 lg:hidden">
-              <svg viewBox="0 0 24 24" className="h-4 w-4 animate-bounce text-gold" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-              Scroll for events, classes and announcements
+            <a href="#whats-on" onClick={goWhatsOn} className="in -mt-1 flex w-fit items-center gap-2.5 rounded-full bg-night/35 py-2 pl-2 pr-4 text-sm font-semibold text-ivory ring-1 ring-ivory/30 lg:hidden">
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-ink" aria-hidden>
+                <svg viewBox="0 0 24 24" className="h-4 w-4 animate-bounce" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 5v14M6 13l6 6 6-6" />
+                </svg>
+              </span>
+              See events, classes and announcements
             </a>
           </div>
         </div>
