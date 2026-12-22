@@ -19,6 +19,7 @@ export const imageGroups: ImageGroup[] = [
     slots: [
       { src: "/img/seal-colour.png", label: "Logo (colour)", where: ["Header"], note: "Square PNG with a see-through background." },
       { src: "/img/seal-white.png", label: "Logo (white)", where: ["Footer", "Loading screen", "Page not found"], note: "Square PNG with a see-through background." },
+      { src: "/img/p/credit-jash.webp", label: "Website credit photo (Jash)", where: ["Made by Jash badge and card"], note: "A square headshot works best." },
     ],
   },
   {

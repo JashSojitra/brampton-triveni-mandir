@@ -29,7 +29,13 @@ export const settings = {
     whatsapp: "https://whatsapp.com/channel/0029VaOqZUA47Xe5YdFSX70y",
     whatsappVolunteers: "https://whatsapp.com/channel/0029VbAmIKn9MF8zflrWkU2W",
   },
-  developer: { name: "Jash Sojitra", linkedin: "https://www.linkedin.com/in/jashsojitra/" },
+  developer: {
+    name: "Jash Sojitra",
+    linkedin: "https://www.linkedin.com/in/jashsojitra/",
+    photo: "/img/p/credit-jash.webp",
+    role: "IT Technician and Content Creator, Brampton Triveni Mandir",
+    bio: "Computer Science student at Algoma University and independent web developer. I designed and built this website for our mandir family.",
+  },
   stats: [
     { value: 100000, suffix: "+", label: "devotees a year" },
     { value: 1500, suffix: "+", label: "volunteers" },
