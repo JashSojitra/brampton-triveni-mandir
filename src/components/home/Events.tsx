@@ -11,7 +11,6 @@ import Deva from "../ui/Deva";
 import Magnetic from "../Magnetic";
 import { wrapCls } from "@/lib/ui";
 import { community, highlights, monthly } from "@/content/site";
-import KathaCards from "./KathaCards";
 import { isLite } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -120,12 +119,6 @@ export default function Events() {
         />
         <Sundarkand />
         <BhajanJam />
-
-        <div className="mt-24">
-          <h3 data-sangam className="font-display t-2">Every week</h3>
-          <p className="mt-3 max-w-xl text-lg text-ink/70">A katha runs through each weekly program, a little further every week. Come once, or follow it all the way through. Hover or tap a card for more.</p>
-          <KathaCards className="mt-8" />
-        </div>
 
         <div className="mt-24 grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">

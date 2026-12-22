@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Our story", description: "The meanin
 export default function OurStoryPage() {
   return (
     <>
-      <PageHero deva="त्रिवेणी संगम" title="Our story" lede="Triveni means the meeting of three rivers. Ours runs from Prayag in India, through Bartica in Guyana, to Brampton." image="/img/prayag-sunset.webp" />
+      <PageHero deva="त्रिवेणी संगम" title="Our story" lede="Triveni means the meeting of three rivers. Ours runs from Prayag in India, through Bartica in Guyana, to Brampton." image="/img/p/header-our-story-page.webp" />
       <RiverThread>
         <Story />
         <Mandala />

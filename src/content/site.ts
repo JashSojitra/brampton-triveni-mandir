@@ -47,6 +47,7 @@ const allNav = [
   { label: "Services", href: "/services", hint: "Halls, pujas, jyotish" },
   { label: "Learn", href: "/learn", hint: "Music, dance, language, yoga" },
   { label: "Get involved", href: "/get-involved", hint: "Donate, sponsor, volunteer" },
+  { label: "Stories", href: "/stories", hint: "Festivals and celebrations, in photos" },
   { label: "Our story", href: "/our-story", hint: "The three sangams" },
   { label: "3D world", href: "/world", hint: "Walk the mandir, the sangam and the murti" },
 ];
@@ -94,7 +95,7 @@ export const weeklyPrograms: Program[] = [
     slot: { dow: 0, start: "09:30", end: "12:00" },
     devanagari: "रविवार सत्संग",
     detail: "Puja, kirtan, Bhagwat Puran katha, bhog and aarti, then bhojan together.",
-    image: "/img/festival-crowd-2.webp",
+    image: "/img/p/weekly-sunday-satsang-photo-1.webp",
     river: "saraswati",
   },
   {
@@ -104,7 +105,7 @@ export const weeklyPrograms: Program[] = [
     slot: { dow: 1, start: "18:30", end: "19:45" },
     devanagari: "शिव पूजा",
     detail: "Puja to Bhagwan Shiva, kirtan and Maha Shiv Puran katha, aarti and bhojan.",
-    image: "/img/aarti-murtis.webp",
+    image: "/img/p/weekly-shiva-puja-photo-1.webp",
     river: "ganga",
   },
   {
@@ -114,7 +115,7 @@ export const weeklyPrograms: Program[] = [
     slot: { dow: 2, start: "18:30", end: "19:45" },
     devanagari: "हनुमान पूजा",
     detail: "Hanuman Swami puja, Hanuman Chalisa and Ramayan katha, aarti and bhojan.",
-    image: "/img/katha-crowd.webp",
+    image: "/img/p/weekly-hanuman-puja-photo-1.webp",
     river: "yamuna",
   },
   {
@@ -124,7 +125,7 @@ export const weeklyPrograms: Program[] = [
     slot: { dow: 6, start: "10:00", end: "10:30" },
     devanagari: "नवग्रह पूजा",
     detail: "A group puja for families, booked through the mandir office.",
-    image: "/img/puja-closeup.webp",
+    image: "/img/p/weekly-navgraha-puja-photo-1.webp",
     river: "saraswati",
   },
   {
@@ -133,7 +134,7 @@ export const weeklyPrograms: Program[] = [
     title: "Full moon program",
     devanagari: "पूर्णिमा",
     detail: "Puja, kirtan, pravachan, bhog and aarti on every full moon, then bhojan.",
-    image: "/img/dancers-murtis.webp",
+    image: "/img/p/weekly-full-moon-program-photo-1.webp",
     river: "ganga",
   },
 ];
@@ -143,13 +144,13 @@ export const halls = [
     name: "Hall Kailash",
     devanagari: "कैलाश",
     summary: "A bright, open hall for weddings, receptions and large dinners, with its own stage and projector screens.",
-    images: ["/img/kailash-mandap.webp", "/img/kailash-dinner.webp", "/img/kailash-roses.webp"],
+    images: ["/img/p/halls-hall-kailash-photo-1.webp", "/img/p/halls-hall-kailash-photo-2.webp", "/img/p/halls-hall-kailash-photo-3.webp"],
   },
   {
     name: "Hall Vaikunth",
     devanagari: "वैकुण्ठ",
     summary: "Our lower-level hall with a full stage, made for mandaps, cultural shows and celebrations of every size.",
-    images: ["/img/vaikunth-wedding.webp", "/img/hall-flower-arch.webp", "/img/vaikunth-stage.webp"],
+    images: ["/img/p/halls-hall-vaikunth-photo-1.webp", "/img/p/halls-hall-vaikunth-photo-2.webp", "/img/p/halls-hall-vaikunth-photo-3.webp"],
   },
 ];
 
@@ -164,11 +165,11 @@ export const hallAmenities = [
 ];
 
 export const occasions = [
-  { label: "Weddings and Vivah Sanskar", image: "/img/vaikunth-mandap.webp" },
-  { label: "Receptions", image: "/img/hall-reception.webp" },
-  { label: "Birthdays and baby showers", image: "/img/hall-green-arch.webp" },
-  { label: "Cultural shows", image: "/img/hall-audience.webp" },
-  { label: "Community dinners", image: "/img/hall-dining.webp" },
+  { label: "Weddings and Vivah Sanskar", image: "/img/p/occasions-weddings-and-vivah-sanskar.webp" },
+  { label: "Receptions", image: "/img/p/occasions-receptions.webp" },
+  { label: "Birthdays and baby showers", image: "/img/p/occasions-birthdays-and-baby-showers.webp" },
+  { label: "Cultural shows", image: "/img/p/occasions-cultural-shows.webp" },
+  { label: "Community dinners", image: "/img/p/occasions-community-dinners.webp" },
 ];
 
 export const services = [
@@ -183,19 +184,17 @@ export const services = [
 ];
 
 // Festivals and special events, taken from the events on the current site.
+// The mandir's flagship celebrations, in calendar order. Each has its own photo (Site images)
+// and can link to a story about last year's celebration (Stories, by its key).
 export const festivals = [
-  { name: "Makar Sankranti", devanagari: "मकर संक्रांति", season: "January", line: "Puja to welcome the sun on its journey north.", image: "/img/prayag-sunrise.webp", river: "saraswati" },
-  { name: "Vasant Panchami", devanagari: "वसंत पंचमी", season: "Late winter", line: "Saraswati puja for students, musicians and teachers.", image: "/img/music-night.webp", river: "saraswati" },
-  { name: "Maagh Purnima", devanagari: "माघ पूर्णिमा", season: "Late winter", line: "The holiest full moon of Kalpvaas at Prayag.", image: "/img/prayag-sunset.webp", river: "ganga" },
-  { name: "Maha Shivratri", devanagari: "महाशिवरात्रि", season: "Late winter", line: "A full night of prahar pujas, abhishek and katha for Bhagwan Shiva.", image: "/img/aarti-murtis.webp", river: "ganga" },
-  { name: "Holi Mela", devanagari: "होली मेला", season: "Spring", line: "Colour, food stalls and student performances for the whole family.", image: "/img/festival-crowd.webp", river: "saraswati" },
-  { name: "Shri Raam Katha", devanagari: "श्री राम कथा", season: "Through the year", line: "Pravachan by Dr. Yudhishthir Dhanrajh with bhajan and sankirtan.", image: "/img/katha-crowd.webp", river: "yamuna" },
-  { name: "Navratri", devanagari: "नवरात्रि", season: "Spring", line: "Nine nights of puja, kirtan and Ramayan katha, ending with Ramnavmi.", image: "/img/sundarkand-crowd.webp", river: "yamuna" },
-  { name: "Akshaya Tritiya", devanagari: "अक्षय तृतीया", season: "Spring", line: "A day for new beginnings and lasting blessings.", image: "/img/puja-closeup.webp", river: "saraswati" },
-  { name: "Mata Ganga Saptami", devanagari: "गंगा सप्तमी", season: "Spring", line: "Honouring Ganga Mata, who gives Triveni its name.", image: "/img/bartica-river.webp", river: "ganga" },
-  { name: "Mata Sita Jayanti", devanagari: "सीता जयंती", season: "Spring", line: "Maa Sita puja, bhajan, pravachan and aarti.", image: "/img/dancers-murtis.webp", river: "yamuna" },
-  { name: "Ganga Dussehra", devanagari: "गंगा दशहरा", season: "Early summer", line: "Remembering Ganga Mata's descent to earth.", image: "/img/prayag-sunrise.webp", river: "ganga" },
-  { name: "Shani Dev Jayanti", devanagari: "शनि जयंती", season: "Early summer", line: "Puja for Shani Dev.", image: "/img/sundarkand-hall.webp", river: "saraswati" },
+  { key: "maha-shivratri", name: "Maha Shivratri", devanagari: "महाशिवरात्रि", season: "February or March", line: "A full night of prahar pujas, abhishek and katha for Bhagwan Shiva.", image: "/img/festivals/maha-shivratri.webp", river: "ganga" },
+  { key: "holi-mela", name: "Holi Mela", devanagari: "होली मेला", season: "March", line: "Colour, music, food stalls and student performances for the whole family.", image: "/img/festivals/holi-mela.webp", river: "saraswati" },
+  { key: "chaitra-navratri", name: "Chaitra Navratri and Ram Navami", devanagari: "चैत्र नवरात्रि और राम नवमी", season: "March or April", line: "Nine nights of puja and kirtan for Mata Rani, ending with the celebration of Shri Ram's birth.", image: "/img/festivals/chaitra-navratri.webp", river: "yamuna" },
+  { key: "shravan-mondays", name: "Shravan Mondays", devanagari: "श्रावण सोमवार", season: "July and August", line: "Every Monday of the holy month of Shravan, abhishek and puja for Bhagwan Shiva.", image: "/img/festivals/shravan-mondays.webp", river: "ganga" },
+  { key: "janmashtami", name: "Janmashtami", devanagari: "जन्माष्टमी", season: "August or September", line: "Bhajans, katha and celebration for the birth of Shri Krishna.", image: "/img/festivals/janmashtami.webp", river: "yamuna" },
+  { key: "ganesh-chaturthi", name: "Ganesh Chaturthi and Visarjan Mela", devanagari: "गणेश चतुर्थी और विसर्जन मेला", season: "August or September", line: "Ganesh Ji is welcomed with puja and bhajans, then sent off in joy at the Visarjan Mela.", image: "/img/festivals/ganesh-chaturthi.webp", river: "saraswati" },
+  { key: "sharad-navratri", name: "Sharad Navratri", devanagari: "शारदीय नवरात्रि", season: "September or October", line: "Nine nights of puja, bhajans and kirtan for the nine forms of Mata Durga.", image: "/img/festivals/sharad-navratri.webp", river: "yamuna" },
+  { key: "old-years-night", name: "Old Year's Night", devanagari: "वर्ष की अंतिम रात", season: "December 31", line: "Bhajans, satsang and celebration until 12 midnight, welcoming the new year together at the mandir.", image: "/img/festivals/old-years-night.webp", river: "saraswati" },
 ];
 
 // The two programs the mandir wants to feature most.
@@ -206,8 +205,8 @@ export const highlights = [
     devanagari: "सुंदरकांड पाठ",
     when: "Every month",
     body: "The whole hall chants Sundarkand together for the blessings of Shri Hanuman Ji. Families sponsor the path and sit with Panditji for the puja, and bhojan is served to everyone afterwards.",
-    image: "/img/sundarkand-hanuman.webp",
-    extra: ["/img/sundarkand-crowd-2.webp", "/img/sundarkand-hall.webp"],
+    image: "/img/p/highlights-sundarkand-path-photo-1.webp",
+    extra: ["/img/p/highlights-sundarkand-path-photo-2.webp", "/img/p/highlights-sundarkand-path-photo-3.webp"],
     actions: [
       { label: "Join the Sundarkand group", href: settings.sundarkandWhatsapp },
       { label: "Read the full path", href: settings.sundarkandLyrics },
@@ -219,8 +218,8 @@ export const highlights = [
     devanagari: "भजन संध्या",
     when: "Dates on the WhatsApp channel",
     body: "An open night of bhajans with harmonium, dholak and tabla. Sing along, bring an instrument, or just sit back and soak it in.",
-    image: "/img/bhajan-musicians.webp",
-    extra: ["/img/bhajan-crowd.webp"],
+    image: "/img/p/highlights-bhajan-jamming-photo-1.webp",
+    extra: ["/img/p/highlights-bhajan-jamming-photo-2.webp"],
     actions: [{ label: "Get the next date", href: settings.social.whatsapp }],
   },
 ];
@@ -242,19 +241,19 @@ export const monthly = [
 
 export const community: { name: string; note: string; image: string; wide?: boolean }[] = [
   { name: "Seniors Sunday program", note: "Our seniors come together on Sundays for light exercise, activities and good company. Ask the office to join.", image: "/img/seniors-sunday.webp", wide: true },
-  { name: "Annadaanam", note: "Volunteers cook and serve free meals to all.", image: "/img/sewa-volunteers.webp" },
-  { name: "Student shows", note: "Singing, tabla, Kathak, Bollywood and Bharatanatyam on stage.", image: "/img/music-night.webp" },
+  { name: "Annadaanam", note: "Volunteers cook and serve free meals to all.", image: "/img/p/community-annadaanam.webp" },
+  { name: "Student shows", note: "Singing, tabla, Kathak, Bollywood and Bharatanatyam on stage.", image: "/img/p/community-student-shows.webp" },
 ];
 
 // The services hub links out to each service's home.
 export const serviceLinks = [
-  { name: "Book a hall", note: "Hall Kailash and Hall Vaikunth for weddings and celebrations", href: "/halls", image: "/img/hall-flower-arch.webp", size: "lg" },
-  { name: "Classes", note: "Music, dance, language, yoga and STEAM at Triveni Vidya", href: "/learn", image: "/img/dancers-murtis.webp", size: "md" },
-  { name: "Jyotish", note: "Birth chart readings with Dr. Yudhishthir Dhanrajh", href: settings.phoneHref, image: "/img/dr-yudhishthir.webp", size: "sm" },
-  { name: "Pujas and sanskars", note: "At the mandir or at home", href: "/services#pujas", image: "/img/puja-closeup.webp", size: "md" },
-  { name: "Vivah Sanskar", note: "Your Hindu wedding ceremony with Panditji", href: "/services#pujas", image: "/img/vaikunth-mandap.webp", size: "sm" },
-  { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan", href: settings.phoneHref, image: "/img/festival-crowd-2.webp", size: "sm" },
-  { name: "Sponsor a program", note: "Mark a birthday, anniversary or memory", href: "/get-involved", image: "/img/sundarkand-crowd.webp", size: "sm" },
+  { name: "Book a hall", note: "Hall Kailash and Hall Vaikunth for weddings and celebrations", href: "/halls", image: "/img/p/tiles-book-a-hall.webp", size: "lg" },
+  { name: "Classes", note: "Music, dance, language, yoga and STEAM at Triveni Vidya", href: "/learn", image: "/img/p/tiles-classes.webp", size: "md" },
+  { name: "Jyotish", note: "Birth chart readings with Dr. Yudhishthir Dhanrajh", href: settings.phoneHref, image: "/img/p/tiles-jyotish.webp", size: "sm" },
+  { name: "Pujas and sanskars", note: "At the mandir or at home", href: "/services#pujas", image: "/img/p/tiles-pujas-and-sanskars.webp", size: "md" },
+  { name: "Vivah Sanskar", note: "Your Hindu wedding ceremony with Panditji", href: "/services#pujas", image: "/img/p/tiles-vivah-sanskar.webp", size: "sm" },
+  { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan", href: settings.phoneHref, image: "/img/p/tiles-mata-ji-chowki.webp", size: "sm" },
+  { name: "Sponsor a program", note: "Mark a birthday, anniversary or memory", href: "/get-involved", image: "/img/p/tiles-sponsor-a-program.webp", size: "sm" },
 ];
 
 export const classes = [
@@ -279,7 +278,7 @@ export const shivaJourney: { year: string; text: string; photos: Photo[] }[] = [
   {
     year: "2017",
     text: "Pandit Munesh Dhanrajh visits Haridwar, sees a towering Shiva murti, and resolves to build one in Essequibo.",
-    photos: [{ src: "/img/shiva/haridwar-inspiration.webp", alt: "The Shiva murti in Haridwar that inspired the project" }],
+    photos: [{ src: "/img/p/shiva-the-shiva-murti-in-haridwar-that-inspire.webp", alt: "The Shiva murti in Haridwar that inspired the project" }],
   },
   {
     year: "2021",
@@ -295,50 +294,50 @@ export const shivaJourney: { year: string; text: string; photos: Photo[] }[] = [
     year: "2024",
     text: "Local Essequibo contractors begin raising it.",
     photos: [
-      { src: "/img/shiva/raising-1.webp", alt: "The unpainted murti rising inside bamboo scaffolding" },
-      { src: "/img/shiva/raising-2.webp", alt: "The murti on its base with scaffolding around it" },
+      { src: "/img/p/shiva-the-unpainted-murti-rising-inside-bamboo.webp", alt: "The unpainted murti rising inside bamboo scaffolding" },
+      { src: "/img/p/shiva-the-murti-on-its-base-with-scaffolding-a.webp", alt: "The murti on its base with scaffolding around it" },
     ],
   },
   {
     year: "2025",
     text: "Grand inauguration on Magh Purnima, then a six-session Maha Shiv Puran Yajna led by Dr. Yudhishthir Dhanrajh.",
     photos: [
-      { src: "/img/shiva/painting.webp", alt: "The murti being painted, still in scaffolding" },
-      { src: "/img/shiva/inauguration.webp", alt: "The finished murti under strings of flags at the inauguration" },
+      { src: "/img/p/shiva-the-murti-being-painted-still-in-scaffol.webp", alt: "The murti being painted, still in scaffolding" },
+      { src: "/img/p/shiva-the-finished-murti-under-strings-of-flag.webp", alt: "The finished murti under strings of flags at the inauguration" },
     ],
   },
 ];
 
 // Auto-rotating carousel shown once the timeline reaches the end.
 export const shivaFinished: Photo[] = [
-  { src: "/img/shiva/finished-day.webp", alt: "The finished 50 ft Bhagwan Shiva murti against a blue sky" },
-  { src: "/img/shiva/finished-night.webp", alt: "The murti lit up at night" },
-  { src: "/img/shiva-murti.webp", alt: "The murti beside the river at Badrinaath Ashram" },
-  { src: "/img/shiva/inauguration.webp", alt: "Flags around the murti at the inauguration" },
+  { src: "/img/p/shiva-the-finished-50-ft-bhagwan-shiva-murti-a.webp", alt: "The finished 50 ft Bhagwan Shiva murti against a blue sky" },
+  { src: "/img/p/shiva-the-murti-lit-up-at-night.webp", alt: "The murti lit up at night" },
+  { src: "/img/p/shiva-the-murti-beside-the-river-at-badrinaath.webp", alt: "The murti beside the river at Badrinaath Ashram" },
+  { src: "/img/p/shiva-flags-around-the-murti-at-the-inaugurati.webp", alt: "Flags around the murti at the inauguration" },
 ];
 
 // Project Saundaryam carousel. Placeholder photos of the new interior until the exact set is provided.
 export const saundaryamPhotos: Photo[] = [
-  { src: "/img/aarti-murtis.webp", alt: "Aarti before the murtis in the redesigned mandir" },
-  { src: "/img/dancers-murtis.webp", alt: "The gold and white interior during a dance performance" },
-  { src: "/img/festival-crowd-2.webp", alt: "The full hall under the new ceiling" },
-  { src: "/img/katha-crowd.webp", alt: "Devotees gathered in the redesigned hall" },
+  { src: "/img/p/saundaryam-aarti-before-the-murtis-in-the-redesigne.webp", alt: "Aarti before the murtis in the redesigned mandir" },
+  { src: "/img/p/saundaryam-the-gold-and-white-interior-during-a-dan.webp", alt: "The gold and white interior during a dance performance" },
+  { src: "/img/p/saundaryam-the-full-hall-under-the-new-ceiling.webp", alt: "The full hall under the new ceiling" },
+  { src: "/img/p/saundaryam-devotees-gathered-in-the-redesigned-hall.webp", alt: "Devotees gathered in the redesigned hall" },
 ];
 
 export const leaders = [
-  { name: "Pandit Munesh Dhanrajh", role: "Founder and spiritual leader", image: "/img/pandit-munesh.webp" },
-  { name: "Dr. Yudhishthir Dhanrajh", role: "Spiritual leader and jyotishi", image: "/img/dr-yudhishthir.webp" },
+  { name: "Pandit Munesh Dhanrajh", role: "Founder and spiritual leader", image: "/img/p/leaders-pandit-munesh-dhanrajh.webp" },
+  { name: "Dr. Yudhishthir Dhanrajh", role: "Spiritual leader and jyotishi", image: "/img/p/leaders-dr-yudhishthir-dhanrajh.webp" },
 ];
 
 export const fallbackGallery = [
-  "/img/festival-crowd.webp",
-  "/img/dancers-murtis.webp",
-  "/img/music-night.webp",
-  "/img/sewa-volunteers.webp",
-  "/img/katha-crowd.webp",
-  "/img/hall-flower-arch.webp",
-  "/img/puja-closeup.webp",
-  "/img/hall-event.webp",
-  "/img/aarti-murtis.webp",
-  "/img/festival-crowd-2.webp",
+  "/img/p/backup-backup-photo-1.webp",
+  "/img/p/backup-backup-photo-2.webp",
+  "/img/p/backup-backup-photo-3.webp",
+  "/img/p/backup-backup-photo-4.webp",
+  "/img/p/backup-backup-photo-5.webp",
+  "/img/p/backup-backup-photo-6.webp",
+  "/img/p/backup-backup-photo-7.webp",
+  "/img/p/backup-backup-photo-8.webp",
+  "/img/p/backup-backup-photo-9.webp",
+  "/img/p/backup-backup-photo-10.webp",
 ];

@@ -1,7 +1,7 @@
 import "server-only";
 import { getMigrations } from "better-auth/db/migration";
 import { authOptions } from "./auth";
-import { pool, q } from "./db";
+import { directPool, pool, q } from "./db";
 import { announcements, classes, events, featuredPopup, type WhatsOnItem } from "@/content/whatsOn";
 
 // The tables set themselves up on first use, so nobody has to run a command after creating the database.
@@ -82,6 +82,24 @@ CREATE TABLE IF NOT EXISTS image_overrides (
   updated_at timestamptz NOT NULL DEFAULT now(),
   updated_by text
 );
+CREATE TABLE IF NOT EXISTS stories (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  slug text NOT NULL UNIQUE CHECK (slug ~ '^[a-z0-9][a-z0-9-]{0,80}$'),
+  title text NOT NULL CHECK (length(title) BETWEEN 1 AND 160),
+  excerpt text NOT NULL DEFAULT '' CHECK (length(excerpt) <= 400),
+  body text NOT NULL DEFAULT '' CHECK (length(body) <= 40000),
+  cover_url text,
+  cover_w int,
+  cover_h int,
+  photos jsonb NOT NULL DEFAULT '[]',
+  festival text,
+  event_date date,
+  published boolean NOT NULL DEFAULT false,
+  published_at timestamptz,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by text
+);
+CREATE INDEX IF NOT EXISTS stories_published ON stories (published, event_date DESC);
 CREATE TABLE IF NOT EXISTS knowledge (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   section text NOT NULL CHECK (length(section) BETWEEN 1 AND 80),
@@ -149,7 +167,7 @@ async function seed() {
 }
 
 // Bump when the tables change. While it matches, startup is one quick query instead of a full check.
-const SCHEMA_VERSION = "4";
+const SCHEMA_VERSION = "5";
 
 async function migrate() {
   const ready = await q<{ s: string | null; c: string | null }>(
@@ -157,7 +175,7 @@ async function migrate() {
   ).catch(() => null);
   if (ready?.[0]?.s === SCHEMA_VERSION && ready[0].c === CONTENT_VERSION) return;
   const { runMigrations } = await getMigrations(authOptions());
-  const c = await pool().connect();
+  const c = await directPool().connect();
   try {
     await c.query("SELECT pg_advisory_lock(4206)");
     await runMigrations();

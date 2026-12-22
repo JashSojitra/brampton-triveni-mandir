@@ -48,7 +48,7 @@ function Arrow({ dir, onClick, disabled }: { dir: -1 | 1; onClick: () => void; d
 }
 
 /** Festivals as a swipeable strip with arrows and a progress bar, so it never adds page length. */
-export default function FestivalRiver({ showAllLink = false }: { showAllLink?: boolean }) {
+export default function FestivalRiver({ showAllLink = false, stories = {} }: { showAllLink?: boolean; stories?: Record<string, string> }) {
   const track = useRef<HTMLDivElement>(null);
   const { scrollXProgress } = useScroll({ container: track });
   const progress = useSpring(scrollXProgress, { stiffness: 200, damping: 30 });
@@ -74,7 +74,7 @@ export default function FestivalRiver({ showAllLink = false }: { showAllLink?: b
           id="festivals"
           deva="पर्व और उत्सव"
           title="Festivals through the year"
-          lede="From Makar Sankranti in January to Ganga Dussehra in summer. Dates are posted as soon as they're set."
+          lede="Our flagship celebrations, from Maha Shivratri to Old Year's Night. Dates are posted as soon as they're set."
         />
         <div className="flex items-center gap-3">
           {showAllLink && (
@@ -94,10 +94,14 @@ export default function FestivalRiver({ showAllLink = false }: { showAllLink?: b
         className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain scroll-smooth md:snap-proximity pb-4 pl-12 pr-5 [scrollbar-width:none] md:gap-7 md:pl-24 [&::-webkit-scrollbar]:hidden"
         data-lenis-prevent-horizontal
       >
-        {festivals.map((f) => (
+        {festivals.map((f) => {
+          const story = stories[f.key];
+          const cls = "group relative block h-[430px] overflow-hidden rounded-[1.6rem] bg-night text-ivory";
+          return (
           <article key={f.name} className="w-[78vw] max-w-[330px] shrink-0 snap-start md:w-[330px]">
             <Tilt>
-              <div className="group relative h-[430px] overflow-hidden rounded-[1.6rem] bg-night text-ivory">
+              {story ? (
+                <Link href={`/stories/${story}`} className={cls}>
                 <Image src={f.image} alt="" fill sizes="330px" className="object-cover opacity-80 transition-transform duration-[1.2s] ease-[var(--ease-river)] group-hover:scale-110" />
                 <div className="absolute inset-0 scrim-up [--scrim-a:0.95]" />
                 <span className="absolute left-0 top-0 h-full w-1.5" style={{ background: RIVER_COLORS[f.river as keyof typeof RIVER_COLORS] }} />
@@ -108,11 +112,37 @@ export default function FestivalRiver({ showAllLink = false }: { showAllLink?: b
                     {f.devanagari}
                   </p>
                   <p className="mt-3 text-base text-ivory/85">{f.line}</p>
+                  {story && (
+                    <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-gold px-3.5 py-1.5 text-sm font-bold text-ink">
+                      Read last year&apos;s story
+                    </p>
+                  )}
+                </div>
+              </Link>
+              ) : (
+                <div className={cls}>
+                <Image src={f.image} alt="" fill sizes="330px" className="object-cover opacity-80 transition-transform duration-[1.2s] ease-[var(--ease-river)] group-hover:scale-110" />
+                <div className="absolute inset-0 scrim-up [--scrim-a:0.95]" />
+                <span className="absolute left-0 top-0 h-full w-1.5" style={{ background: RIVER_COLORS[f.river as keyof typeof RIVER_COLORS] }} />
+                <div className="absolute inset-x-0 bottom-0 p-6 [transform:translateZ(40px)]">
+                  <p className="text-sm font-semibold text-gold-soft">{f.season}</p>
+                  <h3 className="font-display mt-1 text-2xl font-extrabold leading-tight">{f.name}</h3>
+                  <p className="mt-1 font-deva text-lg text-ivory/75" lang="hi">
+                    {f.devanagari}
+                  </p>
+                  <p className="mt-3 text-base text-ivory/85">{f.line}</p>
+                  {story && (
+                    <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-gold px-3.5 py-1.5 text-sm font-bold text-ink">
+                      Read last year&apos;s story
+                    </p>
+                  )}
                 </div>
               </div>
+              )}
             </Tilt>
           </article>
-        ))}
+          );
+        })}
         <article className="flex w-[78vw] max-w-[330px] shrink-0 snap-start flex-col justify-center rounded-[1.6rem] bg-sand p-8 md:w-[330px]">
           <Deva hi="पर्व और उत्सव" size="sm" />
           <p className="font-display t-2 mt-3">Never miss a festival</p>

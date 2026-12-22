@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Learn", description: "Triveni Vidya 
 export default function LearnPage() {
   return (
     <>
-      <PageHero deva="त्रिवेणी विद्या" title="Triveni Vidya" lede="Music, dance, language and dharma classes for children and adults, taught at the mandir by our community of teachers." image="/img/dancers-murtis.webp">
+      <PageHero deva="त्रिवेणी विद्या" title="Triveni Vidya" lede="Music, dance, language and dharma classes for children and adults, taught at the mandir by our community of teachers." image="/img/p/header-learn-page.webp">
         <a href="#learn" className="btn btn-gold">See this season&apos;s classes</a>
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call the office</a>
       </PageHero>

@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Services", description: "Hall rental
 export default function ServicesPage() {
   return (
     <>
-      <PageHero deva="सेवाएँ" title="Services" lede="Halls for your celebrations, pujas at the mandir or at home, jyotish, classes and more. Pick what you need below." image="/img/vaikunth-mandap.webp">
+      <PageHero deva="सेवाएँ" title="Services" lede="Halls for your celebrations, pujas at the mandir or at home, jyotish, classes and more. Pick what you need below." image="/img/p/header-services-page.webp">
         <Link href="/halls" className="btn btn-gold">Book a hall</Link>
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call to book a puja</a>
       </PageHero>
@@ -22,7 +22,7 @@ export default function ServicesPage() {
         <section aria-label="Hall rentals" className="bg-ivory pb-8">
           <div className={wrapCls}>
             <Link href="/halls" className="on-night group relative grid overflow-hidden rounded-[2rem] bg-night text-ivory md:grid-cols-2">
-              <div className="relative min-h-[260px]"><Image src="/img/kailash-mandap.webp" alt="" fill sizes="50vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" /></div>
+              <div className="relative min-h-[260px]"><Image src="/img/p/page-services-page-photo.webp" alt="" fill sizes="50vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" /></div>
               <div className="flex flex-col justify-center gap-4 p-8 md:p-12">
                 <h2 className="font-display t-1">Planning a wedding or celebration?</h2>
                 <p className="text-ivory/75">See Hall Kailash and Hall Vaikunth, what&apos;s included, and send a request in under a minute.</p>

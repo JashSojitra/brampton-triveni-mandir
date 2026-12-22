@@ -15,7 +15,7 @@ export default function Services() {
             title="Pujas and sanskars"
             lede="Our pandits perform pujas at the mandir or in your home. Contact the office to choose a date and we will guide you through what to bring."
           />
-          <ArchPhoto src="/img/puja-closeup.webp" alt="Panditji performing a puja at the mandir" className="mt-12 hidden aspect-[3/4] w-[80%] md:block" />
+          <ArchPhoto src="/img/p/services-puja-photo.webp" alt="Panditji performing a puja at the mandir" className="mt-12 hidden aspect-[3/4] w-[80%] md:block" />
         </div>
         <div className="md:col-span-7 md:pt-24">
           <ul className="border-t border-ink/15">

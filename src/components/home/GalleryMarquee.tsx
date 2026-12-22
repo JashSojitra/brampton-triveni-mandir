@@ -4,8 +4,8 @@ import SectionHead from "../ui/SectionHead";
 import Offscreen from "../ui/Offscreen";
 import { wrapCls } from "@/lib/ui";
 
-const rowA = ["/img/festival-crowd.webp", "/img/dancers-murtis.webp", "/img/bhajan-musicians.webp", "/img/sewa-volunteers.webp", "/img/aarti-murtis.webp", "/img/hall-flower-arch.webp", "/img/sundarkand-crowd.webp"];
-const rowB = ["/img/music-night.webp", "/img/katha-crowd.webp", "/img/vaikunth-mandap.webp", "/img/puja-closeup.webp", "/img/sundarkand-hanuman.webp", "/img/festival-crowd-2.webp", "/img/hall-event.webp"];
+const rowA = ["/img/p/strip-row-1-photo-1.webp", "/img/p/strip-row-1-photo-2.webp", "/img/p/strip-row-1-photo-3.webp", "/img/p/strip-row-1-photo-4.webp", "/img/p/strip-row-1-photo-5.webp", "/img/p/strip-row-1-photo-6.webp", "/img/p/strip-row-1-photo-7.webp"];
+const rowB = ["/img/p/strip-row-2-photo-1.webp", "/img/p/strip-row-2-photo-2.webp", "/img/p/strip-row-2-photo-3.webp", "/img/p/strip-row-2-photo-4.webp", "/img/p/strip-row-2-photo-5.webp", "/img/p/strip-row-2-photo-6.webp", "/img/p/strip-row-2-photo-7.webp"];
 
 function Row({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
   return (

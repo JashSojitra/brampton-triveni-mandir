@@ -100,6 +100,11 @@ export async function autoEntries(): Promise<AutoEntry[]> {
   for (const h of halls) add(`hall:${slug(h.name)}`, "Halls", h.name, `${h.summary} Book through the request form on the Halls page or by contacting the office. Rates are not published.`);
   add("hall:amenities", "Halls", "Hall amenities", `${hallAmenities.join(", ")}.`);
   for (const f of festivals) add(`festival:${slug(f.name)}`, "Festivals", f.name, `${f.season}. ${f.line} Dates are announced on WhatsApp and the website.`);
+  const stories = await q<{ slug: string; title: string; excerpt: string; event_date: string | null }>(
+    `SELECT slug, title, excerpt, to_char(event_date, 'FMMonth FMDD, YYYY') AS event_date FROM stories WHERE published ORDER BY event_date DESC NULLS LAST LIMIT 40`,
+  ).catch(() => []);
+  for (const st of stories)
+    add(`story:${st.slug}`, "Festivals", `Story: ${st.title}`, join([st.event_date, st.excerpt, `Read more at /stories/${st.slug}`]));
   add("visit:parking", "Visiting and parking", "Parking", "Park in the mandir lot first. When it's full, use David Suzuki School, Terramoto Park, McClure School (recommended) or the 8975 Chinguacousy Road plaza. Don't block driveways or fire routes.");
   add("giving:donate", "Giving", "Donations and sponsorship", `Donations and sponsoring a program for your family are arranged through the office (${settings.email} or ${settings.phone}). Amounts are not published.`);
   return out;

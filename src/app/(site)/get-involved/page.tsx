@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Get involved", description: "Donate,
 export default function GetInvolvedPage() {
   return (
     <>
-      <PageHero deva="दान और सेवा" title="Get involved" lede="Give, sponsor a program for someone you love, or join more than 1,500 volunteers who keep Triveni running." image="/img/sewa-volunteers.webp">
+      <PageHero deva="दान और सेवा" title="Get involved" lede="Give, sponsor a program for someone you love, or join more than 1,500 volunteers who keep Triveni running." image="/img/p/header-get-involved-page.webp">
         <a href="#donate" className="btn btn-gold">Donate</a>
         <a href="#sponsor" className="btn btn-ghost-light">Sponsor</a>
         <a href="#volunteer" className="btn btn-ghost-light">Volunteer</a>

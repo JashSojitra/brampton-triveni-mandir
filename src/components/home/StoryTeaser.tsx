@@ -13,9 +13,9 @@ import { features, settings } from "@/content/site";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const places = [
-  { place: "Prayag", rivers: "Ganga, Yamuna, Saraswati", image: "/img/prayag-sunrise.webp" },
-  { place: "Bartica", rivers: "Essequibo, Cuyuni, Mazaruni", image: "/img/bartica-river.webp" },
-  { place: "Brampton", rivers: "Families, faith and seva", image: "/img/festival-crowd.webp" },
+  { place: "Prayag", rivers: "Ganga, Yamuna, Saraswati", image: "/img/p/home-story-prayag.webp" },
+  { place: "Bartica", rivers: "Essequibo, Cuyuni, Mazaruni", image: "/img/p/home-story-bartica.webp" },
+  { place: "Brampton", rivers: "Families, faith and seva", image: "/img/p/home-story-brampton.webp" },
 ];
 
 /** The three sangams in one band, with the community's numbers counting up. */

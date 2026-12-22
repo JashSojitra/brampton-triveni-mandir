@@ -225,6 +225,81 @@ export async function saveTimers(raw: unknown): Promise<Result> {
   });
 }
 
+/* ---------------- stories ---------------- */
+
+const MEDIA = /^\/media\/[\w-]+\.(webp|jpg|png)$/;
+const storySlug = (t: string) =>
+  t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) || "story";
+
+export async function saveStory(_: Result | null, f: FormData): Promise<Result & { id?: string }> {
+  let savedId: string | undefined;
+  const r = await wrap(async () => {
+    const me = await requireRole("editor");
+    const id = str(f, "id", 64);
+    const title = str(f, "title", 160);
+    if (!title) throw new Error("Add a title.");
+    let slug = storySlug(str(f, "slug", 80) || title);
+    const excerpt = str(f, "excerpt", 400);
+    const body = String(f.get("body") ?? "").trim().slice(0, 40000);
+    const festival = str(f, "festival", 60) || null;
+    const eventDate = date(str(f, "event_date", 10));
+    const cover = str(f, "cover", 200);
+    if (cover && !MEDIA.test(cover) && !cover.startsWith("/img/")) throw new Error("Upload the cover photo again.");
+    const w = Number(f.get("w")) || null;
+    const h = Number(f.get("h")) || null;
+    let photos: { url: string; w: number; h: number; caption?: string }[] = [];
+    try {
+      photos = (JSON.parse(String(f.get("photos") ?? "[]")) as typeof photos)
+        .filter((p) => MEDIA.test(p.url))
+        .slice(0, 60)
+        .map((p) => ({ url: p.url, w: Number(p.w) || 1600, h: Number(p.h) || 1200, caption: String(p.caption ?? "").slice(0, 200) || undefined }));
+    } catch {}
+    const published = f.get("published") === "on";
+    // keep slugs unique by adding a number
+    const taken = await q<{ slug: string }>(`SELECT slug FROM stories WHERE slug LIKE $1 AND id::text <> $2`, [`${slug}%`, id || "-"]);
+    if (taken.some((t) => t.slug === slug)) {
+      let n = 2;
+      while (taken.some((t) => t.slug === `${slug}-${n}`)) n++;
+      slug = `${slug}-${n}`;
+    }
+    const vals = [slug, title, excerpt, body, cover || null, cover ? w : null, cover ? h : null, JSON.stringify(photos), festival, eventDate, published, me.id];
+    if (id) {
+      const [row] = await q<{ id: string }>(
+        `UPDATE stories SET slug=$1, title=$2, excerpt=$3, body=$4, cover_url=$5, cover_w=$6, cover_h=$7, photos=$8::jsonb, festival=$9, event_date=$10,
+           published=$11, published_at = CASE WHEN $11 AND NOT published THEN now() ELSE published_at END, updated_by=$12, updated_at=now()
+         WHERE id=$13 RETURNING id`,
+        [...vals, id],
+      );
+      if (!row) throw new Error("That story was deleted by someone else.");
+      savedId = row.id;
+    } else {
+      const [row] = await q<{ id: string }>(
+        `INSERT INTO stories (slug, title, excerpt, body, cover_url, cover_w, cover_h, photos, festival, event_date, published, published_at, updated_by)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9,$10,$11, CASE WHEN $11 THEN now() END, $12) RETURNING id`,
+        vals,
+      );
+      savedId = row.id;
+    }
+    await audit(me, id ? "Edited a story" : "Added a story", title);
+    updateTag("stories");
+    await refreshKnowledge();
+    return published ? "Saved and published." : "Saved as a draft. It's not on the site until you publish it.";
+  });
+  return { ...r, id: savedId };
+}
+
+export async function deleteStory(id: string): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    const [r] = await q<{ title: string }>(`DELETE FROM stories WHERE id=$1 RETURNING title`, [id]);
+    if (!r) throw new Error("That story is already gone.");
+    await audit(me, "Deleted a story", r.title);
+    updateTag("stories");
+    await refreshKnowledge();
+    return `Deleted “${r.title}”.`;
+  });
+}
+
 /* ---------------- site images ---------------- */
 
 export async function setSiteImage(src: string, url: string): Promise<Result> {

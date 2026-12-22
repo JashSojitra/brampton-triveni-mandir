@@ -11,6 +11,8 @@ export async function GET(_req: Request, ctx: RouteContext<"/media/[file]">) {
     headers: {
       "Content-Type": row.mime,
       "Cache-Control": "public, max-age=31536000, immutable",
+      // let Vercel's CDN keep a copy too, so each photo is read from the database once, not per visitor
+      "CDN-Cache-Control": "public, max-age=31536000, immutable",
       "X-Content-Type-Options": "nosniff",
     },
   });

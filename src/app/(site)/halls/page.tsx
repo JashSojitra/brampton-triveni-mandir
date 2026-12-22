@@ -20,7 +20,7 @@ const faqs = [
 export default function HallsPage() {
   return (
     <>
-      <PageHero deva="उत्सव भवन" title="Hall rentals" lede="Two halls for weddings, receptions, birthdays and shows, with catering, sound and a Panditji all under one roof." image="/img/kailash-mandap.webp">
+      <PageHero deva="उत्सव भवन" title="Hall rentals" lede="Two halls for weddings, receptions, birthdays and shows, with catering, sound and a Panditji all under one roof." image="/img/p/header-halls-page.webp">
         <a href="#request" className="btn btn-gold">Request a date</a>
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call {settings.phone}</a>
       </PageHero>
