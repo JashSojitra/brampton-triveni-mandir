@@ -10,7 +10,7 @@ import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import { LITE_SCRIPT } from "@/lib/lite";
-import { BOOT_SCRIPT } from "@/lib/boot-log";
+import { BOOT_SCRIPT, LIVE_HEAD } from "@/lib/boot-log";
 import { settings } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -60,7 +60,11 @@ const jsonLd = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-CA" className="is-loading">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LIVE_HEAD }} />
+      </head>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: "window.__live&&window.__live('body')" }} />
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: LITE_SCRIPT }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn btn-gold">

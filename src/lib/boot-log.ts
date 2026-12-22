@@ -16,3 +16,13 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){log('
 var n=0,iv=setInterval(function(){n++;log('alive'+n);if(n>=8){clearInterval(iv);b.ok=true;log('ok')}},1000);
 addEventListener('pagehide',function(){b.ok=true;log('hide')});
 }catch(e){}})()`;
+
+// Live version: each step is also sent to the server the moment it happens, so even a load that
+// dies within the first second leaves a trail. One id per page load ties the steps together.
+export const LIVE_HEAD = `(function(){try{var id=Math.random().toString(36).slice(2,8);window.__bootId=id;
+var s=function(x){try{navigator.sendBeacon('/api/crash-log',JSON.stringify({kind:'live',id:id,step:x,path:location.pathname,ms:Math.round(performance.now()),scr:screen.width+'x'+screen.height+'@'+devicePixelRatio}))}catch(e){}};
+window.__live=s;s('head');
+document.addEventListener('DOMContentLoaded',function(){s('dcl')});addEventListener('load',function(){s('load')});
+addEventListener('error',function(e){s('err:'+String(e.message||(e.target&&(e.target.src||e.target.href))||'?').slice(0,140))},true);
+var n=0,iv=setInterval(function(){n++;s('alive'+n);if(n>=4)clearInterval(iv)},1500);
+}catch(e){}})()`;
