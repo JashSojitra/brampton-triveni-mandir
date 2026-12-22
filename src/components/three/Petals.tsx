@@ -86,7 +86,7 @@ export default function Petals() {
   }, []);
   return (
     <div ref={wrap} className="pointer-events-none absolute inset-0">
-      <Canvas frameloop={visible ? "always" : "never"} dpr={[1, 1.75]} camera={{ position: [0, 0, 2], fov: 60 }} gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}>
+      <Canvas frameloop={visible ? "always" : "never"} dpr={[1, 1.5]} camera={{ position: [0, 0, 2], fov: 60 }} gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}>
         <Field count={count} />
       </Canvas>
     </div>

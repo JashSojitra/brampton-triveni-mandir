@@ -10,6 +10,8 @@ import { useGSAP } from "@gsap/react";
 import Magnetic from "../Magnetic";
 import NewsletterDialog from "../NewsletterDialog";
 import { settings } from "@/content/site";
+import CssPetals from "../three/CssPetals";
+import { isLite } from "@/lib/lite";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -33,10 +35,12 @@ export default function Opening() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [reduced, setReduced] = useState(false);
+  const [lite, setLite] = useState(true);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setLite(isLite());
     const onReady = () => setReady(true);
     if ((window as unknown as { __trivReady?: boolean }).__trivReady) setReady(true);
     window.addEventListener("triveni:ready", onReady);
@@ -60,7 +64,7 @@ export default function Opening() {
       gsap
         .timeline({ defaults: { ease: "expo.out" } })
         .fromTo(q(".layer-back"), { scale: 1.14 }, { scale: 1, duration: 2.6 }, 0)
-        .fromTo(q(".layer-mandir"), { y: 60, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 2 }, 0.15)
+        .fromTo(q(".layer-mandir"), isLite() ? { y: 60, opacity: 0 } : { y: 60, opacity: 0, filter: "blur(10px)" }, isLite() ? { y: 0, opacity: 1, duration: 2 } : { y: 0, opacity: 1, filter: "blur(0px)", clearProps: "filter", duration: 2 }, 0.15)
         .fromTo(q(".layer-fore"), { yPercent: 60 }, { yPercent: 0, duration: 2 }, 0.3)
         .fromTo(q(".giant > span"), { yPercent: 110 }, { yPercent: 0, duration: 1.6, stagger: 0.045 }, 0.35)
         .to(rivers, { strokeDashoffset: 0, duration: 2.6, ease: "power2.inOut", stagger: 0.15 }, 0.5)
@@ -96,7 +100,7 @@ export default function Opening() {
         .to(q(".rivers"), { opacity: 0, duration: 0.3 }, 0)
         .to(q(".layer-back"), { scale: 1.35, duration: 0.5 }, 0)
         .to(q(".layer-mandir-scale"), { scale: S1, duration: 0.42, ease: "power1.in" }, 0)
-        .to(q(".layer-fore"), { scale: 2.6, yPercent: 30, filter: "blur(12px)", opacity: 0, duration: 0.4 }, 0)
+        .to(q(".layer-fore"), { scale: 2.6, yPercent: 30, opacity: 0, duration: 0.4 }, 0)
         // the portal grows with the window it sits in
         .fromTo(
           q(".portal"),
@@ -164,7 +168,7 @@ export default function Opening() {
           </div>
         </div>
 
-        {!reduced && <Petals />}
+        {!reduced && (lite ? <CssPetals /> : <Petals />)}
 
         <div className="pointer-events-none absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100vw,177.7svh)] -translate-x-1/2 max-md:portrait:bottom-auto max-md:portrait:top-[max(76px,11svh)] max-md:portrait:w-[205vw]">
           <div className="layer-fore absolute left-0 top-[81.83%] h-[18.17%] w-full origin-bottom">

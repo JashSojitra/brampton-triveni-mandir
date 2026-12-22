@@ -1,0 +1,9 @@
+// "Lite" mode: phones, tablets and lower-powered computers get the same design with the
+// heaviest effects (3D petals, blurs, frosted glass, film grain) swapped for cheaper versions.
+// The class is set on <html> by a tiny script in the root layout before anything paints.
+
+export const LITE_SCRIPT = `(function(){try{var m=function(q){return matchMedia(q).matches},n=navigator,c=n.connection;
+var lite=m('(pointer: coarse)')||m('(max-width: 1023px)')||(n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(c&&c.saveData)||m('(prefers-reduced-motion: reduce)');
+if(lite)document.documentElement.classList.add('lite')}catch(e){}})()`;
+
+export const isLite = () => typeof document !== "undefined" && document.documentElement.classList.contains("lite");

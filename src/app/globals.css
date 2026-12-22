@@ -191,9 +191,10 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.08;
+  opacity: 0.06;
   mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: url("/img/noise.png");
+  background-size: 96px;
 }
 
 @keyframes flicker {
@@ -242,22 +243,16 @@ body {
 
 /* site-wide film grain, barely there */
 .film-grain {
+  /* a still texture: no animation and no live SVG filter, so it costs one small tile */
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 90;
   pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 1s steps(6) infinite;
+  opacity: 0.035;
+  background-image: url("/img/noise.png");
+  background-size: 96px;
 }
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
-}
+
 
 .cursor-dot {
   position: fixed;
@@ -371,3 +366,33 @@ html.world-mode body {
 .coverflow-light .swiper-pagination-bullet { background: rgb(59 42 34 / .3); }
 .coverflow .swiper-pagination-bullet-active { width: 26px; border-radius: 99px; background: var(--color-gold); }
 .coverflow .swiper-slide-shadow-left, .coverflow .swiper-slide-shadow-right { border-radius: 1.4rem; }
+
+
+/* ---------- lite mode (phones, tablets, lower-powered computers) ---------- */
+html.lite .film-grain,
+html.lite .grain::after { display: none; }
+/* frosted glass re-blurs everything behind it on every scroll frame; a solid tint reads the same */
+html.lite [class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* hover cards: keep the reveal, drop the blur and the 3D tilt */
+html.lite [data-effect] * { filter: none !important; }
+html.lite [data-effect] > div { transform: none !important; }
+html.lite [data-effect] .mix-blend-screen { display: none; }
+/* anything that drifts on its own stops while it's off screen */
+[data-offscreen] .marquee-track { animation-play-state: paused !important; }
+
+/* light CSS petals for the opening on lite devices (instead of the 3D ones) */
+.css-petal {
+  position: absolute;
+  top: -6%;
+  width: 11px;
+  height: 7px;
+  border-radius: 60% 40% 60% 40%;
+  background: linear-gradient(135deg, #f2b632, #e07a1f);
+  opacity: 0.85;
+  animation: petal-fall var(--d, 12s) linear var(--delay, 0s) infinite;
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--sway, 30px), 55svh, 0) rotate(200deg); }
+  100% { transform: translate3d(0, 112svh, 0) rotate(400deg); }
+}

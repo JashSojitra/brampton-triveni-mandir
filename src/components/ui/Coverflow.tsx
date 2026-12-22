@@ -6,6 +6,7 @@ import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import Image from "./SiteImage";
+import { isLite } from "@/lib/lite";
 
 export type CoverflowSlide = { src: string; alt: string; caption?: string };
 
@@ -22,7 +23,7 @@ export default function Coverflow({ slides, label, tone = "dark" }: { slides: Co
         slidesPerView="auto"
         keyboard={{ enabled: true, onlyInViewport: true }}
         pagination={{ clickable: true }}
-        coverflowEffect={{ rotate: 32, stretch: 0, depth: 140, modifier: 1, slideShadows: true }}
+        coverflowEffect={{ rotate: 32, stretch: 0, depth: 140, modifier: 1, slideShadows: !isLite() }}
         a11y={{ prevSlideMessage: "Previous photo", nextSlideMessage: "Next photo" }}
         className="!pb-14"
       >

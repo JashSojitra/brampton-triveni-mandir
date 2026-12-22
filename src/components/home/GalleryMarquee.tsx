@@ -1,6 +1,7 @@
 import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import SectionHead from "../ui/SectionHead";
+import Offscreen from "../ui/Offscreen";
 import { wrapCls } from "@/lib/ui";
 
 const rowA = ["/img/festival-crowd.webp", "/img/dancers-murtis.webp", "/img/bhajan-musicians.webp", "/img/sewa-volunteers.webp", "/img/aarti-murtis.webp", "/img/hall-flower-arch.webp", "/img/sundarkand-crowd.webp"];
@@ -10,7 +11,7 @@ function Row({ items, reverse = false }: { items: string[]; reverse?: boolean })
   return (
     <div className="group flex overflow-hidden" aria-hidden>
       <div
-        className="flex w-max shrink-0 gap-4 pr-4 [animation:marquee_60s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:[animation:none]"
+        className="marquee-track flex w-max shrink-0 gap-4 pr-4 [animation:marquee_60s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:[animation:none]"
         style={{ animationDirection: reverse ? "reverse" : "normal" }}
       >
         {[...items, ...items].map((src, i) => (
@@ -33,10 +34,10 @@ export default function GalleryMarquee() {
           Open the gallery
         </Link>
       </div>
-      <div className="mt-14 space-y-4">
+      <Offscreen className="mt-14 space-y-4">
         <Row items={rowA} />
         <Row items={rowB} reverse />
-      </div>
+      </Offscreen>
     </section>
   );
 }
