@@ -20,7 +20,8 @@ export default function Preloader() {
       (window as unknown as { __trivReady?: boolean }).__trivReady = true;
       window.dispatchEvent(new Event("triveni:ready"));
     };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+    // phones skip the veil: the page shows straight away
+    if (document.documentElement.classList.contains("lite") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
 
     let loaded = 0;
     let shown = 0;
@@ -51,7 +52,7 @@ export default function Preloader() {
     <AnimatePresence>
       {!done && (
         <motion.div
-          className="fixed inset-0 z-[200] grid place-items-center bg-night text-ivory"
+          className="preloader fixed inset-0 z-[200] grid place-items-center bg-night text-ivory"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
           aria-hidden

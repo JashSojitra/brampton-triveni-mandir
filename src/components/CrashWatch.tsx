@@ -15,6 +15,7 @@ export default function CrashWatch() {
   const pathname = usePathname();
 
   useEffect(() => {
+    (window as unknown as { __boot?: (s: string) => void }).__boot?.("hydrated");
     try {
       const prev = JSON.parse(localStorage.getItem(KEY) ?? "null") as Trail | null;
       if (prev && !prev.ended && Date.now() - prev.t < 30 * 60_000) {

@@ -391,3 +391,4 @@ html.lite [data-effect] .mix-blend-screen { display: none; }
   50% { transform: translate3d(var(--sway, 30px), 55svh, 0) rotate(200deg); }
   100% { transform: translate3d(0, 112svh, 0) rotate(400deg); }
 }
+html.lite .preloader { display: none !important; }
