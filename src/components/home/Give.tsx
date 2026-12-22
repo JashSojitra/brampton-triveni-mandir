@@ -31,7 +31,7 @@ export default function Give() {
               <li><span className="mr-2 font-display text-gold">3</span>Email the donations team your full name and address for a receipt</li>
             </ol>
             <a href={`mailto:${settings.donationsEmail}?subject=Donation%20to%20Brampton%20Triveni%20Mandir`} className="btn btn-gold mt-6">
-              Questions? Email the donations team
+              Email the donations team
             </a>
           </div>
 

@@ -73,39 +73,58 @@ export default function Opening() {
     { scope: root, dependencies: [ready, reduced] },
   );
 
-  // scroll: dolly into the mandir and through the window
+  // scroll: dolly into the mandir and through the window.
+  // Only transforms, opacity and one screen-sized clip move, so phones can run it too.
+  // One swipe or wheel flick plays the whole flight; scrolling back up to the top plays it in reverse.
   useGSAP(
     () => {
       if (reduced) return;
       const q = gsap.utils.selector(root);
-      // all measured relative to the sticky viewport, at scroll position zero of this section
+      const portal = q<HTMLElement>(".portal")[0];
       const geom = () => {
         const s = stage.current!;
         const vw = window.innerWidth;
         const vh = window.innerHeight;
         const w = s.offsetWidth;
         const h = s.offsetHeight;
-        const left = (vw - w) / 2;
-        const top = vh - h;
+        const r = s.getBoundingClientRect();
+        const left = r.left;
+        const top = r.top; // the stage's top edge in the sticky viewport
         return { cx: left + WIN.cx * w, cy: top + WIN.cy * h, w: WIN.w * w, h: WIN.h * h, vw, vh };
       };
       const S1 = 3.2;
-      if (isLite()) {
-        // phones: the same lift-off, transforms and fades only (no growing portal, no relayout per frame)
-        gsap
-          .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.5 } })
-          .to(q(".copy-out"), { opacity: 0, y: -40, duration: 0.18 }, 0)
-          .to(q(".giant-wrap"), { yPercent: -35, opacity: 0, duration: 0.4 }, 0)
-          .to(q(".rivers"), { opacity: 0, duration: 0.3 }, 0)
-          .to(q(".layer-back"), { scale: 1.15, duration: 0.6 }, 0)
-          .to(q(".layer-mandir-scale"), { scale: 1.5, duration: 0.6 }, 0)
-          .to(q(".layer-fore"), { yPercent: 40, opacity: 0, duration: 0.4 }, 0);
-        return;
-      }
+      // the window's arch as a clip on a screen-sized layer: k = 0 the window as it sits, 1 = grown with the mandir, 2 = full screen
+      const p = { k: 0 };
+      const paint = () => {
+        const g = geom();
+        const k = p.k;
+        let w: number, h: number, cx: number, cy: number, round: number;
+        if (k <= 1) {
+          const sc = 1 + (S1 - 1) * k;
+          w = g.w * sc;
+          h = g.h * sc;
+          cx = g.cx;
+          cy = g.cy;
+          round = 1;
+        } else {
+          const t = k - 1;
+          const e = t * t * (3 - 2 * t);
+          const w1 = g.w * S1, h1 = g.h * S1;
+          w = w1 + (g.vw * 1.02 - w1) * e;
+          h = h1 + (g.vh * 1.6 - h1) * e;
+          cx = g.cx + (g.vw / 2 - g.cx) * e;
+          cy = g.cy + (g.vh * 0.72 - g.cy) * e; // the arch's top lifts off the top of the screen
+          round = 1 - e * 0.35;
+        }
+        const top = cy - h / 2, left = cx - w / 2;
+        const ins = (n: number) => `${n.toFixed(1)}px`;
+        portal.style.clipPath = `inset(${ins(top)} ${ins(g.vw - left - w)} ${ins(g.vh - top - h)} ${ins(left)} round ${ins((w / 2) * round)} ${ins((w / 2) * round)} 0 0 / ${ins(h * 0.38 * round)} ${ins(h * 0.38 * round)} 0 0)`;
+      };
+      paint();
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.7, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.35, invalidateOnRefresh: true, onRefresh: paint },
       });
       tl.to(q(".copy-out"), { opacity: 0, y: -40, duration: 0.18 }, 0)
         .to(q(".giant-wrap"), { yPercent: -35, opacity: 0, duration: 0.4 }, 0)
@@ -113,26 +132,49 @@ export default function Opening() {
         .to(q(".layer-back"), { scale: 1.35, duration: 0.5 }, 0)
         .to(q(".layer-mandir-scale"), { scale: S1, duration: 0.42, ease: "power1.in" }, 0)
         .to(q(".layer-fore"), { scale: 2.6, yPercent: 30, opacity: 0, duration: 0.4 }, 0)
-        // the portal grows with the window it sits in
-        .fromTo(
-          q(".portal"),
-          { left: () => geom().cx - geom().w / 2, top: () => geom().cy - geom().h / 2, width: () => geom().w, height: () => geom().h, opacity: 0 },
-          {
-            left: () => geom().cx - (geom().w * S1) / 2,
-            top: () => geom().cy - (geom().h * S1) / 2,
-            width: () => geom().w * S1,
-            height: () => geom().h * S1,
-            opacity: 1,
-            duration: 0.42,
-            ease: "power1.in",
-          },
-          0,
-        )
-        // then it opens to fill the screen
-        .to(q(".portal"), { left: () => -geom().vw * 0.08, top: () => -geom().vh * 0.75, width: () => geom().vw * 1.16, height: () => geom().vh * 1.9, duration: 0.26, ease: "power2.inOut" }, 0.42)
+        .fromTo(portal, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.06)
+        .to(p, { k: 1, duration: 0.42, ease: "power1.in", onUpdate: paint }, 0)
+        .to(p, { k: 2, duration: 0.26, ease: "power2.inOut", onUpdate: paint }, 0.42)
         .fromTo(q(".portal img"), { scale: 1.6 }, { scale: 1.05, duration: 0.95 }, 0)
         .to(q(".layer-mandir"), { opacity: 0, duration: 0.1 }, 0.7);
-      // the What's on section then rises over the hall like a sheet (see the negative margin on the home page)
+
+      // one gesture plays it through: as soon as the page starts moving inside the opening,
+      // glide the rest of the way (down to the end, or back to the very top)
+      const end = () => root.current!.offsetHeight - window.innerHeight;
+      let gliding = false;
+      let lastY = window.scrollY;
+      const html = document.documentElement;
+      const glide = (to: number) => {
+        gliding = true;
+        html.style.overflow = "hidden"; // stops the finger's momentum fighting the glide
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o: object) => void; stop: () => void; start: () => void } }).__lenis;
+        const done = () => {
+          html.style.overflow = "";
+          lenis?.start();
+          lastY = window.scrollY;
+          setTimeout(() => (gliding = false), 120);
+        };
+        lenis?.stop();
+        const o = { y: window.scrollY };
+        gsap.to(o, {
+          y: to,
+          duration: 1.5,
+          ease: "power2.inOut",
+          onUpdate: () => window.scrollTo(0, o.y),
+          onComplete: done,
+        });
+      };
+      const onScroll = () => {
+        const y = window.scrollY;
+        const e = end();
+        if (!gliding && y > 2 && y < e - 2) glide(y > lastY ? e : 0);
+        lastY = y;
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => {
+        window.removeEventListener("scroll", onScroll);
+        html.style.overflow = "";
+      };
     },
     { scope: root, dependencies: [reduced], revertOnUpdate: true },
   );
@@ -190,7 +232,7 @@ export default function Opening() {
         </div>
 
         {/* the window into the mandir */}
-        <div className="portal absolute overflow-hidden rounded-t-[50%_38%] opacity-0" style={{ left: -9999, top: 0, width: 10, height: 10 }} aria-hidden>
+        <div className="portal absolute inset-0 overflow-hidden opacity-0" style={{ clipPath: "inset(50%)" }} aria-hidden>
           <Image src="/img/festival-crowd-2.webp" alt="" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-night/10" />
         </div>

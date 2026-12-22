@@ -12,7 +12,7 @@ export default function WeeklyHome() {
   const { weekly, aarti } = useTimers();
   const rows = [
     ...weekly.filter((w) => w.on).sort((a, b) => a.dow - b.dow || a.start.localeCompare(b.start)).map((w) => ({ day: DAYS[w.dow], title: w.title, time: fmtRange(w.start, w.end) })),
-    { day: "Every full moon", title: "Purnima program", time: "6:30 to 7:45 pm" },
+    { day: "Full moon", title: "Purnima program", time: "6:30 to 7:45 pm" },
     { day: "Every day", title: "Aarti", time: aarti.map((a) => fmtClock(a.time)).join(", ") },
   ];
 

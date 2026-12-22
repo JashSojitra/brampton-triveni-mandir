@@ -392,3 +392,7 @@ html.lite [data-effect] .mix-blend-screen { display: none; }
   100% { transform: translate3d(0, 112svh, 0) rotate(400deg); }
 }
 html.lite .preloader { display: none !important; }
+
+/* without frosted glass, the header needs a solid face so headings don't show through it */
+html.lite .header-solid { background-color: var(--color-ivory) !important; }
+html.lite .program-card { position: static !important; }

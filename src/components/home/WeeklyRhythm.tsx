@@ -51,7 +51,7 @@ export default function WeeklyRhythm() {
         />
         <div ref={ref} className="mt-16">
           {weeklyPrograms.map((p, i) => (
-            <article key={p.title} className="program-card sticky pb-6" style={{ top: `calc(88px + ${i * 14}px)` }}>
+            <article key={p.title} className="program-card pb-6 md:sticky" style={{ top: `calc(88px + ${i * 14}px)` }}>
               <div className={`card-inner relative grid origin-top overflow-hidden rounded-[2rem] md:grid-cols-[1.1fr_1fr] ${tone[p.river]}`}>
                 <span className="card-dim pointer-events-none absolute inset-0 z-10 bg-night opacity-0" aria-hidden />
                 <div className="flex flex-col justify-between gap-10 p-7 md:p-12">
