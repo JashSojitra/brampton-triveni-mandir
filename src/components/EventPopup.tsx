@@ -4,25 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "@/components/ui/SiteImage";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useDragControls } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { FeaturedPopup } from "@/content/whatsOn";
 
 const KEY = "event-popup-seen";
-const QUIET_DAYS = 2;
-
-function seenRecently(version: string) {
-  try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, number>;
-    return Boolean(v[version] && Date.now() - v[version] < QUIET_DAYS * 864e5);
-  } catch {
-    return false;
-  }
-}
-function markSeen(version: string) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify({ [version]: Date.now() }));
-  } catch {}
-}
+// Shown once per visit. Nothing is remembered between visits: open the site again and it shows again.
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
 
 /**
@@ -35,10 +21,6 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
   useEffect(() => setMounted(true), []);
   const path = usePathname();
   const panel = useRef<HTMLDivElement>(null);
-  const dragger = useDragControls();
-  const startDrag = (e: React.PointerEvent) => {
-    if (window.matchMedia("(max-width: 639px)").matches) dragger.start(e);
-  };
   const version = popup.version ?? popup.title;
 
   useEffect(() => {
@@ -46,7 +28,7 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
     if ((popup.endsOn && popup.endsOn < t) || (popup.startsOn && popup.startsOn > t)) return;
     // ?popup on any address shows it straight away (handy for checking how it looks)
     const preview = new URLSearchParams(window.location.search).has("popup");
-    if (!preview && (seenRecently(version) || sessionStorage.getItem(KEY) === version)) return;
+    if (!preview && sessionStorage.getItem(KEY) === version) return;
     let timer = 0;
     const show = () => {
       if (document.querySelector("[role=dialog]")) return void (timer = window.setTimeout(show, 4000));
@@ -88,159 +70,88 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
     };
   }, [path, popup.endsOn, popup.startsOn, version]);
 
-  const close = () => {
-    markSeen(version);
-    setOpen(false);
-  };
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
-    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
-    lenis?.stop();
-    const prev = document.activeElement as HTMLElement | null;
-    setTimeout(() => panel.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus({ focusVisible: false } as FocusOptions), 60);
-    const k = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "Tab" && panel.current) {
-        const f = panel.current.querySelectorAll<HTMLElement>("a,button");
-        const first = f[0];
-        const last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
+    const k = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", k);
-    return () => {
-      lenis?.start();
-      window.removeEventListener("keydown", k);
-      prev?.focus?.();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => window.removeEventListener("keydown", k);
   }, [open]);
 
   if (!mounted) return null;
-  const wide = popup.w / popup.h > 1.15;
   const announce = popup.kind === "announcement";
   const external = /^https?:/.test(popup.cta.href);
-
-  const flyerTall = popup.image ? popup.h / popup.w : 0;
 
   return createPortal(
     <AnimatePresence>
       {open && (
+        // a small card that rises from the bottom; the page stays usable behind it
         <motion.div
-          className="fixed inset-0 z-[150] flex items-end justify-center bg-night/75 backdrop-blur-sm sm:items-center sm:p-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={close}
-          data-lenis-prevent
+          ref={panel}
+          role="dialog"
+          aria-labelledby="event-popup-title"
+          initial={{ y: 140, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: 140, opacity: 0 }}
+          transition={{ type: "spring", stiffness: 230, damping: 26 }}
+          drag="y"
+          dragConstraints={{ top: 0, bottom: 0 }}
+          dragElastic={{ top: 0, bottom: 0.7 }}
+          onDragEnd={(_, i) => {
+            if (i.offset.y > 60 || i.velocity.y > 500) close();
+          }}
+          className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[150] mx-auto max-w-[26rem] overflow-hidden rounded-[1.4rem] bg-ivory text-ink shadow-[0_24px_60px_-18px_rgba(7,24,36,.55)] ring-1 ring-ink/10 md:inset-x-auto md:bottom-8 md:left-8 md:mx-0"
         >
-          <motion.div
-            ref={panel}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="event-popup-title"
-            onClick={(e) => e.stopPropagation()}
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", stiffness: 260, damping: 32 }}
-            // phones: drag the sheet down to close it
-            drag="y"
-            dragControls={dragger}
-            dragListener={false}
-            dragConstraints={{ top: 0, bottom: 0 }}
-            dragElastic={{ top: 0, bottom: 0.6 }}
-            onDragEnd={(_, i) => {
-              if (i.offset.y > 110 || i.velocity.y > 600) close();
-            }}
-            className={`relative flex max-h-[90svh] w-full flex-col overflow-hidden rounded-t-[1.8rem] bg-ivory text-ink shadow-[0_40px_90px_-30px_rgba(7,24,36,.8)] sm:max-h-[88vh] sm:rounded-[1.8rem] ${
-              !popup.image ? "sm:max-w-lg" : wide ? "sm:max-w-2xl" : "sm:max-w-3xl md:flex-row"
-            }`}
-          >
-            {/* grab handle (phones) */}
-            <div onPointerDown={startDrag} className="absolute inset-x-0 top-0 z-10 h-7 touch-none sm:hidden" aria-hidden>
-              <div className="mx-auto mt-2 h-1.5 w-11 rounded-full bg-ivory/70 shadow" />
-            </div>
-            <button
-              type="button"
-              onClick={close}
-              className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full bg-night/55 text-ivory transition-colors hover:bg-ink"
-              aria-label="Close"
-            >
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            </button>
-
-            {popup.image && (
-              <div
-                onPointerDown={startDrag}
-                className={`relative w-full shrink-0 touch-none bg-night sm:touch-auto ${wide ? "aspect-[16/9]" : "md:h-auto md:w-[46%]"}`}
-                style={wide ? undefined : { height: `min(52svh, ${Math.round(flyerTall * 100)}vw)` }}
+          <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-ganga via-gold to-leaf" aria-hidden />
+          <div className="flex gap-4 p-4 pr-3">
+            {popup.image ? (
+              <a
+                href={popup.cta.href || popup.image}
+                {...(popup.cta.href && !external ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                className="relative h-[7.5rem] w-[5.5rem] shrink-0 overflow-hidden rounded-xl bg-night"
+                aria-label={`${popup.title} flyer`}
               >
-                <Image src={popup.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-50" aria-hidden />
-                <Image src={popup.image} alt={`${popup.title} flyer`} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-contain" priority />
+                <Image src={popup.image} alt="" fill sizes="88px" className="object-cover" />
+              </a>
+            ) : (
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold/25 text-terra-deep" aria-hidden>
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
+                </svg>
               </div>
             )}
-
-            <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-6 pb-4 pt-5 sm:p-9">
-              {!popup.image && <div className="h-6 sm:hidden" aria-hidden />}
-              <p className="flex items-center gap-2 pr-12 text-sm font-semibold text-terra-deep">
-                {announce ? (
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start gap-2">
+                <p className="flex-1 pt-0.5 text-xs font-bold text-terra-deep">{announce ? "A message from the mandir" : "Coming up at the mandir"}</p>
+                <button
+                  type="button"
+                  onClick={close}
+                  className="-mr-1 -mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink/60 transition-colors hover:bg-ink/10 hover:text-ink"
+                  aria-label="Close"
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+                    <path d="M6 6l12 12M18 6L6 18" />
                   </svg>
-                ) : (
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-gold" aria-hidden />
-                )}
-                {announce ? "A message from the mandir" : "Coming up at the mandir"}
-              </p>
-              <h2 id="event-popup-title" className="font-display mt-2 text-[1.7rem] leading-tight sm:t-2 sm:mt-3">
+                </button>
+              </div>
+              <h2 id="event-popup-title" className="font-display mt-0.5 text-[1.3rem] leading-tight">
                 {popup.title}
               </h2>
-              {popup.when && (
-                <p className="mt-3 inline-flex w-fit items-start gap-2 rounded-xl bg-sand px-3 py-2 text-[0.95rem] font-semibold">
-                  <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 text-terra" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M3 10h18M8 3v4M16 3v4" />
-                  </svg>
-                  {popup.when}
-                </p>
-              )}
-              {popup.detail && <p className={`mt-3 whitespace-pre-line text-[0.98rem] leading-relaxed ${announce ? "text-ink/85" : "text-ink/75"}`}>{popup.detail}</p>}
-            </div>
-
-            {/* actions stay in reach of the thumb, above the home bar */}
-            <div className="flex shrink-0 flex-col gap-2 border-t border-ink/10 bg-ivory px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:flex-row sm:items-center sm:border-0 sm:px-9 sm:pb-9 sm:pt-0">
+              {popup.when && <p className="mt-1 text-sm font-semibold text-ink/75">{popup.when}</p>}
+              {popup.detail && <p className={`mt-1.5 whitespace-pre-line text-sm leading-snug text-ink/70 ${announce ? "line-clamp-4" : "line-clamp-2"}`}>{popup.detail}</p>}
               {!announce && popup.cta.label && popup.cta.href && (
                 <a
                   href={popup.cta.href}
-                  data-autofocus
-                  onClick={() => markSeen(version)}
-                  className="btn btn-gold w-full justify-center sm:w-auto"
+                  onClick={close}
+                  className="mt-3 inline-flex items-center rounded-full bg-gold px-4 py-2 text-sm font-bold text-ink transition-colors hover:bg-gold-soft"
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
                   {popup.cta.label}
                 </a>
               )}
-              {announce || !popup.cta.href ? (
-                <button type="button" onClick={close} data-autofocus className="btn btn-ink w-full justify-center sm:w-auto">
-                  Got it
-                </button>
-              ) : (
-                <button type="button" onClick={close} className="btn w-full justify-center !py-2.5 text-ink/70 hover:text-ink sm:w-auto">
-                  Maybe later
-                </button>
-              )}
             </div>
-          </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>,
