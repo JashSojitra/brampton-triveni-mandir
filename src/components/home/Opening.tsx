@@ -336,7 +336,7 @@ export default function Opening() {
             <div className="in flex flex-wrap items-center gap-2.5">
               <Magnetic>
                 <Link href="/halls#request" className="btn btn-gold">
-                  Book a hall
+                  Book a Hall
                 </Link>
               </Magnetic>
               <Magnetic>

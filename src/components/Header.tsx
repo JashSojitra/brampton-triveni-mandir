@@ -94,7 +94,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <Magnetic>
               <Link href="/halls#request" className={`btn hidden whitespace-nowrap !py-2.5 sm:inline-flex lg:hidden xl:inline-flex ${light ? "btn-ghost-light" : "btn-ink"}`}>
-                Book a hall
+                Book a Hall
               </Link>
             </Magnetic>
             <Magnetic>
@@ -141,7 +141,7 @@ export default function Header() {
               ))}
             </ul>
             <Link href="/halls#request" onClick={() => setOpen(false)} className="btn btn-ink mt-8">
-              Book a hall
+              Book a Hall
             </Link>
           </motion.div>
         )}

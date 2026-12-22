@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/fraunces/full.css";
-import "@fontsource-variable/manrope";
+import "@fontsource/mukta/400.css";
+import "@fontsource/mukta/500.css";
+import "@fontsource/mukta/600.css";
+import "@fontsource/mukta/700.css";
+import "@fontsource/mukta/800.css";
 import "@fontsource/rozha-one/devanagari-400.css";
 import "@fontsource/rozha-one/latin-400.css";
 import "@fontsource/tiro-devanagari-hindi/devanagari-400.css";

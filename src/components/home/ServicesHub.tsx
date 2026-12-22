@@ -8,7 +8,7 @@ const span = ["col-span-2 row-span-2 md:col-span-7", "col-span-2 md:col-span-5",
 
 // Classes and sponsorship have their own places on the home page (the classes row and the giving band),
 // so the hub sticks to services you book.
-const ORDER = ["Book a hall", "Pujas and sanskars", "Vivah Sanskar", "Jyotish", "Mata Ji Chowki"];
+const ORDER = ["Book a Hall", "Pujas and Sanskars", "Vivah Sanskar", "Jyotish", "Mata Ji Chowki"];
 const hub = ORDER.map((n) => serviceLinks.find((s) => s.name === n)).filter((s): s is (typeof serviceLinks)[number] => !!s);
 
 export default function ServicesHub() {

@@ -14,7 +14,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero deva="सेवाएँ" title="Services" lede="Halls for your celebrations, pujas at the mandir or at home, jyotish, classes and more. Pick what you need below." image="/img/p/header-services-page.webp">
-        <Link href="/halls" className="btn btn-gold">Book a hall</Link>
+        <Link href="/halls" className="btn btn-gold">Book a Hall</Link>
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call to book a puja</a>
       </PageHero>
       <RiverThread>

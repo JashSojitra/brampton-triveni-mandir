@@ -34,7 +34,7 @@
   --font-display: "Fraunces Variable", "Noto Serif Devanagari", Georgia, serif;
   --font-deva: "Rozha One", "Noto Serif Devanagari", serif;
   --font-deva-text: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
-  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-sans: "Mukta", system-ui, sans-serif;
 
   --ease-river: cubic-bezier(0.22, 1, 0.36, 1);
 }

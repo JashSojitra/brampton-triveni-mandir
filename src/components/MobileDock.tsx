@@ -29,7 +29,7 @@ export default function MobileDock() {
       ),
     },
     {
-      label: "Book a hall",
+      label: "Book a Hall",
       href: "/halls#request",
       svg: (
         <svg viewBox="0 0 24 24" className={icon} fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
