@@ -29,7 +29,7 @@ export default function GalleryMarquee() {
   return (
     <section aria-labelledby="moments" className="overflow-hidden bg-ivory pb-14 pt-24 md:pb-16 md:pt-32">
       <div className={`${wrapCls} flex flex-wrap items-end justify-between gap-6`}>
-        <SectionHead id="moments" deva="झलकियाँ" title="Moments from the mandir" />
+        <SectionHead id="moments" deva="झलकियाँ" title="Moments from the Mandir" />
         <Link href="/gallery" className="btn btn-ink">
           Open the gallery
         </Link>

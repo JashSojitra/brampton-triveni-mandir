@@ -13,7 +13,7 @@ export default async function Gallery() {
           <SectionHead
             id="gallery"
             deva="झलकियाँ"
-            title="Moments from the mandir"
+            title="Moments from the Mandir"
             lede={
               source === "facebook"
                 ? "The latest photos from our Facebook page, updated through the day."

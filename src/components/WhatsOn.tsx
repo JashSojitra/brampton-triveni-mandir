@@ -231,7 +231,7 @@ export default function WhatsOn({
   id = "whats-on",
   className = "",
   only,
-  heading = "What's on at Triveni",
+  heading = "What's On at Triveni",
   data,
 }: {
   /** live content from the admin dashboard; the bundled content when the database isn't connected */

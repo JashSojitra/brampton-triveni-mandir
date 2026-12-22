@@ -12,7 +12,7 @@ export default function Give() {
         <SectionHead
           id="give"
           deva="दान और सेवा"
-          title="Keep the diyas burning"
+          title="Keep the Diyas Burning"
           lede="The mandir runs on the generosity and seva of its community. Give, sponsor a program for someone you love, or join more than 1,500 volunteers."
         />
 
@@ -37,7 +37,7 @@ export default function Give() {
 
           {/* Sponsor */}
           <div id="sponsor" className="scroll-mt-28 rounded-[2rem] bg-ivory p-8 md:p-10 lg:col-span-7">
-            <h3 className="font-display t-2">Sponsor a program</h3>
+            <h3 className="font-display t-2">Sponsor a Program</h3>
             <p className="mt-3 max-w-lg text-ink/75">
               Mark a birthday, anniversary or memory. Sponsors join Panditji for a special puja, serve Preeti Bhoj, and are honoured on the screen during the program.
             </p>
@@ -55,7 +55,7 @@ export default function Give() {
           {/* Volunteer */}
           <div id="volunteer" className="flex scroll-mt-28 flex-col justify-between gap-6 rounded-[2rem] bg-gold p-8 md:flex-row md:items-center md:p-10 lg:col-span-12">
             <div>
-              <h3 className="font-display t-2">Volunteer with us</h3>
+              <h3 className="font-display t-2">Volunteer with Us</h3>
               <p className="mt-2 max-w-xl text-ink/80">Cook for Annadaanam, help at festivals, run the livestream or teach a class. Youth and seniors groups meet regularly too.</p>
             </div>
             <div className="flex flex-wrap gap-3">

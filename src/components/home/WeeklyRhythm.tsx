@@ -46,7 +46,7 @@ export default function WeeklyRhythm() {
         <SectionHead
           id="weekly"
           deva="साप्ताहिक कार्यक्रम"
-          title="Every week"
+          title="Every Week"
           lede="Five gatherings anchor every week at Triveni. Each ends with aarti and a shared meal, and any of them can be sponsored for a birthday, anniversary or in memory of a loved one."
         />
         <div ref={ref} className="mt-16">

@@ -24,7 +24,7 @@ export default function ServicesPage() {
             <Link href="/halls" className="on-night group relative grid overflow-hidden rounded-[2rem] bg-night text-ivory md:grid-cols-2">
               <div className="relative min-h-[260px]"><Image src="/img/p/page-services-page-photo.webp" alt="" fill sizes="50vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" /></div>
               <div className="flex flex-col justify-center gap-4 p-8 md:p-12">
-                <h2 className="font-display t-1">Planning a wedding or celebration?</h2>
+                <h2 className="font-display t-1">Planning a Wedding or Celebration?</h2>
                 <p className="text-ivory/75">See Hall Kailash and Hall Vaikunth, what&apos;s included, and send a request in under a minute.</p>
                 <span className="btn btn-gold w-fit">Explore the halls</span>
               </div>

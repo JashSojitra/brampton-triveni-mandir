@@ -17,7 +17,7 @@ export default function NotFound() {
         <p className="mt-6">
           <Deva hi="मार्ग भटक गए" en="lost your way" light />
         </p>
-        <h1 className="font-display t-hero mt-3">This path doesn&apos;t lead anywhere</h1>
+        <h1 className="font-display t-hero mt-3">This Path Doesn&apos;t Lead Anywhere</h1>
         <p className="t-lede mx-auto mt-6 max-w-xl text-ivory/80">The page may have moved when the site was rebuilt. Pick where you were headed, or start from the home page.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/" className="btn btn-gold">

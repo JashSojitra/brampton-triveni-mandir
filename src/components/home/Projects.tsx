@@ -96,7 +96,7 @@ export default function Projects() {
   return (
     <section aria-labelledby="projects" className="bg-ivory pb-28 pt-10 md:pb-40">
       <div className={wrapCls}>
-        <SectionHead id="projects" deva="सेवा परियोजनाएँ" title="What we have built together" lede="Two projects the Triveni family carried from an idea to a finished offering." />
+        <SectionHead id="projects" deva="सेवा परियोजनाएँ" title="What We Have Built Together" lede="Two projects the Triveni family carried from an idea to a finished offering." />
 
         {/* Saundaryam */}
         <div className="mt-20 grid items-center gap-12 md:grid-cols-12">
@@ -115,7 +115,7 @@ export default function Projects() {
         {/* Shiva murti journey */}
         <div ref={ref} className="mt-32">
           <div className="max-w-2xl">
-            <h3 className="font-display t-1">The 50 ft Bhagwan Shiva murti, Guyana</h3>
+            <h3 className="font-display t-1">The 50 ft Bhagwan Shiva Murti, Guyana</h3>
             <p className="t-lede mt-4 text-ink/75">
               Conceived by Pandit Munesh Dhanrajh for Badrinaath Ashram on the Essequibo Coast, and described as the largest Shiva murti in South America.
             </p>
@@ -160,7 +160,7 @@ export default function Projects() {
           >
             <div className="flex flex-col justify-center gap-4 p-8 md:col-span-5 md:p-12">
               <p className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-3 py-1 text-sm font-bold text-ink">Completed 2025</p>
-              <h4 className="font-display t-1">The finished murti</h4>
+              <h4 className="font-display t-1">The Finished Murti</h4>
               <p className="text-ivory/75">Fifty feet of Bhagwan Shiva at Badrinaath Ashram, Spring Garden, on the Essequibo Coast of Guyana.</p>
             </div>
             <AutoCarousel photos={shivaFinished} label="Photos of the finished Shiva murti" className="min-h-[420px] md:col-span-7 md:min-h-[560px]" frameClassName="rounded-none" dark />

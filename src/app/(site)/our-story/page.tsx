@@ -5,12 +5,12 @@ import Story from "@/components/home/Story";
 import Mandala from "@/components/home/Mandala";
 import Projects from "@/components/home/Projects";
 
-export const metadata: Metadata = { title: "Our story", description: "The meaning of Triveni, our founders and spiritual leaders, Project Saundaryam and the 50 ft Shiva murti in Guyana." };
+export const metadata: Metadata = { title: "Our Story", description: "The meaning of Triveni, our founders and spiritual leaders, Project Saundaryam and the 50 ft Shiva murti in Guyana." };
 
 export default function OurStoryPage() {
   return (
     <>
-      <PageHero deva="त्रिवेणी संगम" title="Our story" lede="Triveni means the meeting of three rivers. Ours runs from Prayag in India, through Bartica in Guyana, to Brampton." image="/img/p/header-our-story-page.webp" />
+      <PageHero deva="त्रिवेणी संगम" title="Our Story" lede="Triveni means the meeting of three rivers. Ours runs from Prayag in India, through Bartica in Guyana, to Brampton." image="/img/p/header-our-story-page.webp" />
       <RiverThread>
         <Story />
         <Mandala />

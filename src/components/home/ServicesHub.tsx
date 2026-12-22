@@ -18,7 +18,7 @@ export default function ServicesHub() {
         <SectionHead
           id="services"
           deva="सेवाएँ"
-          title="How the mandir can serve you"
+          title="How the Mandir Can Serve You"
           lede="Halls, pujas, weddings and guidance for every stage of life. Choose a service to see details and how to book."
         />
         <ul className="mt-12 grid grid-cols-2 auto-rows-[150px] gap-3 md:mt-16 md:grid-cols-12 md:auto-rows-[230px] md:gap-4">

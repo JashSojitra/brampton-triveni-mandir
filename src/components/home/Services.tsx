@@ -12,7 +12,7 @@ export default function Services() {
           <SectionHead
             id="pujas"
             deva="पूजा और संस्कार"
-            title="Pujas and sanskars"
+            title="Pujas and Sanskars"
             lede="Our pandits perform pujas at the mandir or in your home. Contact the office to choose a date and we will guide you through what to bring."
           />
           <ArchPhoto src="/img/p/services-puja-photo.webp" alt="Panditji performing a puja at the mandir" className="mt-12 hidden aspect-[3/4] w-[80%] md:block" />

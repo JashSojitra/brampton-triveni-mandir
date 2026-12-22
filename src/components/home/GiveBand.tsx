@@ -10,7 +10,7 @@ export default function GiveBand() {
   return (
     <section aria-labelledby="give-home" className="bg-ivory pb-24 pt-14 md:pb-32 md:pt-16">
       <div className={wrapCls}>
-        <SectionHead id="give-home" deva="दान और सेवा" title="Keep the diyas burning" />
+        <SectionHead id="give-home" deva="दान और सेवा" title="Keep the Diyas Burning" />
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
           <div className="on-night flex flex-col justify-between gap-8 rounded-[2rem] bg-night p-8 text-ivory">
             <div>
@@ -23,7 +23,7 @@ export default function GiveBand() {
           <Link href="/get-involved#sponsor" className="group flex flex-col justify-between gap-8 rounded-[2rem] bg-gold p-8 transition-transform hover:-translate-y-1">
             <div>
               <p className="font-deva text-4xl leading-none" lang="hi">सेवा</p>
-              <h3 className="font-display t-2 mt-3">Sponsor a program</h3>
+              <h3 className="font-display t-2 mt-3">Sponsor a Program</h3>
               <p className="mt-2 text-ink/80">Mark a birthday, anniversary or memory with a special puja and bhojan for all.</p>
             </div>
             <span className="font-semibold">

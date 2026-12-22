@@ -70,7 +70,7 @@ export default function Learn({ classes = bundledClasses }: { classes?: WhatsOnI
         <SectionHead
           id="learn"
           deva="कक्षाएँ"
-          title="This season's classes"
+          title="This Season's Classes"
           lede="Times and teachers for every class running now. Most begin once enough students sign up, so register early. The office shares fees when you register."
         />
 

@@ -36,7 +36,7 @@ const faqs = [
 export default function VisitPage() {
   return (
     <>
-      <PageHero deva="स्वागतम्" title="Plan your visit" lede="Open every day of the year. Walk in for darshan, stay for aarti, and share bhojan after the weekly programs." image="/img/approach/aerial.webp">
+      <PageHero deva="स्वागतम्" title="Plan Your Visit" lede="Open every day of the year. Walk in for darshan, stay for aarti, and share bhojan after the weekly programs." image="/img/approach/aerial.webp">
         <a href={settings.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-gold">Get directions</a>
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call {settings.phone}</a>
       </PageHero>
@@ -52,7 +52,7 @@ export default function VisitPage() {
         </section>
         <section id="parking" aria-labelledby="visit-faq" className="scroll-mt-20 bg-sand py-24 md:py-32">
           <div className={`${wrapCls} grid gap-12 md:grid-cols-12`}>
-            <div className="md:col-span-5"><SectionHead id="visit-faq" deva="स्वागतम्" title="First time here?" /></div>
+            <div className="md:col-span-5"><SectionHead id="visit-faq" deva="स्वागतम्" title="First Time Here?" /></div>
             <div className="md:col-span-7"><Accordion items={faqs} /></div>
           </div>
         </section>

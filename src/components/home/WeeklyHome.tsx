@@ -22,13 +22,13 @@ export default function WeeklyHome() {
         <SectionHead
           id="every-week"
           deva="साप्ताहिक कार्यक्रम"
-          title="Every week at the mandir"
+          title="Every Week at the Mandir"
           lede="Three weekly programs, each with its own katha read a little further every week. Hover or tap a card for more."
         />
         <KathaCards className="mt-12" />
 
         <div className="mt-16 grid gap-8 md:grid-cols-12">
-          <h3 className="font-display t-2 md:col-span-4">The weekly timetable</h3>
+          <h3 className="font-display t-2 md:col-span-4">The Weekly Timetable</h3>
           <div className="md:col-span-8">
             <ul className="border-t border-ink/15">
               {rows.map((r) => (

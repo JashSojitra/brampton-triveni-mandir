@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Events", description: "Sundarkand Pa
 export default function EventsPage() {
   return (
     <>
-      <PageHero deva="कार्यक्रम" title="Events and festivals" lede="Sundarkand Path every month, bhajan nights, five weekly programs and festivals all year round." image="/img/p/header-events-page.webp">
+      <PageHero deva="कार्यक्रम" title="Events and Festivals" lede="Sundarkand Path every month, bhajan nights, five weekly programs and festivals all year round." image="/img/p/header-events-page.webp">
         <a href="#sundarkand" className="btn btn-gold">Sundarkand Path</a>
         <a href="#bhajan" className="btn btn-ghost-light">Bhajan jamming</a>
         <a href={settings.social.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost-light">Get updates on WhatsApp</a>

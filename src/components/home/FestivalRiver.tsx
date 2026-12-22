@@ -73,7 +73,7 @@ export default function FestivalRiver({ showAllLink = false, stories = {} }: { s
         <SectionHead
           id="festivals"
           deva="पर्व और उत्सव"
-          title="Festivals through the year"
+          title="Festivals Through the Year"
           lede="Our flagship celebrations, from Maha Shivratri to Old Year's Night. Dates are posted as soon as they're set."
         />
         <div className="flex items-center gap-3">

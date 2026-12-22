@@ -23,7 +23,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[88rem] gap-12 px-5 md:grid-cols-12 md:gap-x-8 md:px-8">
         <div className="grid gap-8 rounded-[2rem] bg-white/[0.05] p-6 ring-1 ring-ivory/10 md:col-span-12 md:grid-cols-2 md:items-center md:p-10">
           <div>
-            <h2 className="font-display t-2">Stay in the loop</h2>
+            <h2 className="font-display t-2">Stay in the Loop</h2>
             <p className="mt-2 max-w-md text-ivory/70">Festival dates, program changes and mandir news, twice a month. No spam, unsubscribe any time.</p>
           </div>
           <NewsletterForm />
@@ -62,7 +62,7 @@ export default function Footer() {
         </div>
 
         <div className="md:col-span-6 xl:col-span-3">
-          <h2 className="font-display text-lg text-gold-soft">Get the latest updates</h2>
+          <h2 className="font-display text-lg text-gold-soft">Get the Latest Updates</h2>
           <p className="mt-1 text-ivory/75">Follow us so you never miss a festival date, a program change or a live stream.</p>
           <a href={s.whatsapp} target="_blank" rel="noreferrer" className="btn btn-gold mt-5 gap-2 whitespace-nowrap !px-4 !py-2 text-sm">
             <BrandIcon name="whatsapp" className="h-4 w-4" />

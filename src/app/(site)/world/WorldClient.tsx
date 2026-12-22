@@ -68,7 +68,7 @@ export default function WorldClient() {
             {[
               ["Visit", "/visit"],
               ["Events", "/events"],
-              ["Our story", "/our-story"],
+              ["Our Story", "/our-story"],
             ].map(([l, h]) => (
               <li key={h}>
                 <Link href={h} className="btn btn-gold">

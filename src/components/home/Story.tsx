@@ -35,7 +35,7 @@ export default function Story() {
         <SectionHead
           id="story"
           deva="त्रिवेणी संगम"
-          title="One name, three sangams"
+          title="One Name, Three Sangams"
           lede="Triveni means the meeting of three rivers. Our story crosses three of them, from India to Guyana to Brampton."
         />
 
@@ -54,7 +54,7 @@ export default function Story() {
         </ol>
 
         <div className="mt-32">
-          <h3 data-sangam className="font-display t-2">Our spiritual leaders</h3>
+          <h3 data-sangam className="font-display t-2">Our Spiritual Leaders</h3>
           <div className="mt-10 grid gap-10 sm:grid-cols-2 md:max-w-4xl">
             {leaders.map((l) => (
               <figure key={l.name} className="group">

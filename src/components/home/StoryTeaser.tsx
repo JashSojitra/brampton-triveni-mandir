@@ -47,7 +47,7 @@ export default function StoryTeaser() {
             <SectionHead
               id="story-teaser"
               deva="त्रिवेणी संगम"
-              title="One name, three sangams"
+              title="One Name, Three Sangams"
               lede="Triveni means the meeting of three rivers. Our story crosses three of them, from India to Guyana to Brampton."
             >
               <div className="mt-8 flex flex-wrap gap-3">

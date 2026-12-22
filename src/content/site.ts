@@ -15,9 +15,9 @@ export const settings = {
   donationsEmail: "donations@trivenimandir.ca",
   hours: { open: "8:00 am", close: "9:00 pm", label: "Open every day, 8 am to 9 pm" },
   aarti: [
-    { h: 8, m: 0, label: "Morning aarti" },
-    { h: 12, m: 0, label: "Midday aarti" },
-    { h: 19, m: 0, label: "Evening aarti" },
+    { h: 8, m: 0, label: "Morning Aarti" },
+    { h: 12, m: 0, label: "Midday Aarti" },
+    { h: 19, m: 0, label: "Evening Aarti" },
   ],
   hallBookingForm: "https://forms.gle/E4Gf3jBABxBFvazJ8",
   sundarkandWhatsapp: "https://chat.whatsapp.com/EMikK6kbCOY6xQDQV2SalV",
@@ -48,14 +48,14 @@ export const settings = {
 export const features = { world: false };
 
 const allNav = [
-  { label: "Visit", href: "/visit", hint: "Hours, aarti times, directions" },
-  { label: "Events", href: "/events", hint: "Sundarkand, bhajans, festivals" },
-  { label: "Services", href: "/services", hint: "Halls, pujas, jyotish" },
-  { label: "Learn", href: "/learn", hint: "Music, dance, language, yoga" },
-  { label: "Get involved", href: "/get-involved", hint: "Donate, sponsor, volunteer" },
-  { label: "Stories", href: "/stories", hint: "Festivals and celebrations, in photos" },
-  { label: "Our story", href: "/our-story", hint: "The three sangams" },
-  { label: "3D world", href: "/world", hint: "Walk the mandir, the sangam and the murti" },
+  { label: "Visit", href: "/visit", hint: "Hours, Aarti Times, Directions" },
+  { label: "Events", href: "/events", hint: "Sundarkand, Bhajans, Festivals" },
+  { label: "Services", href: "/services", hint: "Halls, Pujas, Jyotish" },
+  { label: "Learn", href: "/learn", hint: "Music, Dance, Language, Yoga" },
+  { label: "Get Involved", href: "/get-involved", hint: "Donate, Sponsor, Volunteer" },
+  { label: "Stories", href: "/stories", hint: "Festivals and Celebrations, in Photos" },
+  { label: "Our Story", href: "/our-story", hint: "The Three Sangams" },
+  { label: "3D World", href: "/world", hint: "Walk the Mandir, the Sangam and the Murti" },
 ];
 export const nav = allNav.filter((n) => features.world || n.href !== "/world");
 
@@ -97,7 +97,7 @@ export const weeklyPrograms: Program[] = [
   {
     day: "Sunday",
     time: "9:30 am to 12 pm",
-    title: "Sunday satsang",
+    title: "Sunday Satsang",
     slot: { dow: 0, start: "09:30", end: "12:00" },
     devanagari: "रविवार सत्संग",
     detail: "Puja, kirtan, Bhagwat Puran katha, bhog and aarti, then bhojan together.",
@@ -107,7 +107,7 @@ export const weeklyPrograms: Program[] = [
   {
     day: "Monday",
     time: "6:30 to 7:45 pm",
-    title: "Shiva puja",
+    title: "Shiva Puja",
     slot: { dow: 1, start: "18:30", end: "19:45" },
     devanagari: "शिव पूजा",
     detail: "Puja to Bhagwan Shiva, kirtan and Maha Shiv Puran katha, aarti and bhojan.",
@@ -117,7 +117,7 @@ export const weeklyPrograms: Program[] = [
   {
     day: "Tuesday",
     time: "6:30 to 7:45 pm",
-    title: "Hanuman puja",
+    title: "Hanuman Puja",
     slot: { dow: 2, start: "18:30", end: "19:45" },
     devanagari: "हनुमान पूजा",
     detail: "Hanuman Swami puja, Hanuman Chalisa and Ramayan katha, aarti and bhojan.",
@@ -127,7 +127,7 @@ export const weeklyPrograms: Program[] = [
   {
     day: "Saturday",
     time: "10:00 to 10:30 am",
-    title: "Navgraha puja",
+    title: "Navgraha Puja",
     slot: { dow: 6, start: "10:00", end: "10:30" },
     devanagari: "नवग्रह पूजा",
     detail: "A group puja for families, booked through the mandir office.",
@@ -137,7 +137,7 @@ export const weeklyPrograms: Program[] = [
   {
     day: "Purnima",
     time: "6:30 to 7:45 pm",
-    title: "Full moon program",
+    title: "Full Moon Program",
     devanagari: "पूर्णिमा",
     detail: "Puja, kirtan, pravachan, bhog and aarti on every full moon, then bhojan.",
     image: "/img/p/weekly-full-moon-program-photo-1.webp",
@@ -173,18 +173,18 @@ export const hallAmenities = [
 export const occasions = [
   { label: "Weddings and Vivah Sanskar", image: "/img/p/occasions-weddings-and-vivah-sanskar.webp" },
   { label: "Receptions", image: "/img/p/occasions-receptions.webp" },
-  { label: "Birthdays and baby showers", image: "/img/p/occasions-birthdays-and-baby-showers.webp" },
-  { label: "Cultural shows", image: "/img/p/occasions-cultural-shows.webp" },
-  { label: "Community dinners", image: "/img/p/occasions-community-dinners.webp" },
+  { label: "Birthdays and Baby Showers", image: "/img/p/occasions-birthdays-and-baby-showers.webp" },
+  { label: "Cultural Shows", image: "/img/p/occasions-cultural-shows.webp" },
+  { label: "Community Dinners", image: "/img/p/occasions-community-dinners.webp" },
 ];
 
 export const services = [
   { name: "Vivah Sanskar", note: "Hindu wedding ceremony by Panditji" },
-  { name: "Ganesh Ji or Devta puja", note: "At the mandir or your home" },
-  { name: "Navgraha puja", note: "Saturdays at 10 am, group puja" },
-  { name: "Vehicle puja", note: "Blessing for a new car" },
+  { name: "Ganesh Ji or Devta Puja", note: "At the mandir or your home" },
+  { name: "Navgraha Puja", note: "Saturdays at 10 am, group puja" },
+  { name: "Vehicle Puja", note: "Blessing for a new car" },
   { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan" },
-  { name: "Sundarkand path", note: "Group recitation for families" },
+  { name: "Sundarkand Path", note: "Group recitation for families" },
   { name: "Rudra Abhishek and Shanti Path", note: "Puja for blessings and peace" },
   { name: "Jyotish", note: "Birth chart reading with Dr. Yudhishthir Dhanrajh" },
 ];
@@ -220,7 +220,7 @@ export const highlights = [
   },
   {
     key: "bhajan",
-    name: "Bhajan jamming",
+    name: "Bhajan Jamming",
     devanagari: "भजन संध्या",
     when: "Dates on the WhatsApp channel",
     body: "An open night of bhajans with harmonium, dholak and tabla. Sing along, bring an instrument, or just sit back and soak it in.",
@@ -242,24 +242,24 @@ export const monthly = [
   { name: "Monthly Shivratri", note: "Laghu Shivratri puja for Bhagwan Shiva" },
   { name: "Sundarkand Path", note: "Monthly, with bhojan for all" },
   { name: "Mata Ji Chowki", note: "Bhajans, dance and aarti for Mata Rani" },
-  { name: "Student satsang", note: "Triveni Vidya students lead the program" },
+  { name: "Student Satsang", note: "Triveni Vidya students lead the program" },
 ];
 
 export const community: { name: string; note: string; image: string; wide?: boolean }[] = [
-  { name: "Seniors Sunday program", note: "Our seniors come together on Sundays for light exercise, activities and good company. Ask the office to join.", image: "/img/seniors-sunday.webp", wide: true },
+  { name: "Seniors Sunday Program", note: "Our seniors come together on Sundays for light exercise, activities and good company. Ask the office to join.", image: "/img/seniors-sunday.webp", wide: true },
   { name: "Annadaanam", note: "Volunteers cook and serve free meals to all.", image: "/img/p/community-annadaanam.webp" },
-  { name: "Student shows", note: "Singing, tabla, Kathak, Bollywood and Bharatanatyam on stage.", image: "/img/p/community-student-shows.webp" },
+  { name: "Student Shows", note: "Singing, tabla, Kathak, Bollywood and Bharatanatyam on stage.", image: "/img/p/community-student-shows.webp" },
 ];
 
 // The services hub links out to each service's home.
 export const serviceLinks = [
-  { name: "Book a hall", note: "Hall Kailash and Hall Vaikunth for weddings and celebrations", href: "/halls", image: "/img/p/tiles-book-a-hall.webp", size: "lg" },
+  { name: "Book a Hall", note: "Hall Kailash and Hall Vaikunth for weddings and celebrations", href: "/halls", image: "/img/p/tiles-book-a-hall.webp", size: "lg" },
   { name: "Classes", note: "Music, dance, language, yoga and STEAM at Triveni Vidya", href: "/learn", image: "/img/p/tiles-classes.webp", size: "md" },
   { name: "Jyotish", note: "Birth chart readings with Dr. Yudhishthir Dhanrajh", href: settings.phoneHref, image: "/img/p/tiles-jyotish.webp", size: "sm" },
-  { name: "Pujas and sanskars", note: "At the mandir or at home", href: "/services#pujas", image: "/img/p/tiles-pujas-and-sanskars.webp", size: "md" },
+  { name: "Pujas and Sanskars", note: "At the mandir or at home", href: "/services#pujas", image: "/img/p/tiles-pujas-and-sanskars.webp", size: "md" },
   { name: "Vivah Sanskar", note: "Your Hindu wedding ceremony with Panditji", href: "/services#pujas", image: "/img/p/tiles-vivah-sanskar.webp", size: "sm" },
   { name: "Mata Ji Chowki", note: "Bhajans, dance, aarti and bhojan", href: settings.phoneHref, image: "/img/p/tiles-mata-ji-chowki.webp", size: "sm" },
-  { name: "Sponsor a program", note: "Mark a birthday, anniversary or memory", href: "/get-involved", image: "/img/p/tiles-sponsor-a-program.webp", size: "sm" },
+  { name: "Sponsor a Program", note: "Mark a birthday, anniversary or memory", href: "/get-involved", image: "/img/p/tiles-sponsor-a-program.webp", size: "sm" },
 ];
 
 export const classes = [
@@ -271,9 +271,9 @@ export const classes = [
 ];
 
 export const sponsorship = [
-  { name: "Monthly program", detail: "Purnima, Shivratri, Navratri, Sundarkand path or Mata Ji Chowki." },
-  { name: "Weekly program, shared", detail: "Sponsor with up to two other families." },
-  { name: "Weekly program, full", detail: "Your family sponsors the whole program." },
+  { name: "Monthly Program", detail: "Purnima, Shivratri, Navratri, Sundarkand path or Mata Ji Chowki." },
+  { name: "Weekly Program, Shared", detail: "Sponsor with up to two other families." },
+  { name: "Weekly Program, Full", detail: "Your family sponsors the whole program." },
 ];
 
 // Photos for each step pop up as the timeline scrolls. Empty lists show a "photo coming soon" frame.

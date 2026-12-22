@@ -73,7 +73,7 @@ function Occasions() {
       }}
       onPointerLeave={() => setActive(null)}
     >
-      <h3 className="font-display text-xl text-gold-soft">Made for</h3>
+      <h3 className="font-display text-xl text-gold-soft">Made For</h3>
       <ul className="mt-3 border-t border-ivory/15">
         {occasions.map((o, i) => (
           <li key={o.label} onPointerEnter={() => setActive(i)} className="border-b border-ivory/15">
@@ -115,7 +115,7 @@ export default function Halls() {
               id="halls"
               light
               deva="उत्सव भवन"
-              title="Two halls for life's biggest days"
+              title="Two Halls for Life's Biggest Days"
               lede="Hold your wedding, reception, birthday or cultural show at the mandir, with catering, sound and a Panditji for your puja all in one place."
             />
           </div>
@@ -138,7 +138,7 @@ export default function Halls() {
         </div>
 
         <div className="mt-24">
-          <h3 className="font-display t-2">Look around</h3>
+          <h3 className="font-display t-2">Look Around</h3>
           <p className="mt-2 max-w-xl text-ivory/75">Real events in both halls. Swipe, drag or use the arrow keys.</p>
           <div className="-mx-5 mt-10 md:mx-0">
             <Coverflow
@@ -152,7 +152,7 @@ export default function Halls() {
         </div>
 
         <div className="mt-20">
-          <h3 className="font-display text-xl text-gold-soft">Included or on request</h3>
+          <h3 className="font-display text-xl text-gold-soft">Included or on Request</h3>
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {hallAmenities.map((a) => (
               <li key={a} className="rounded-full px-4 py-2 text-sm ring-1 ring-ivory/25">

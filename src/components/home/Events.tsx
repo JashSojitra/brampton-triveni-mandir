@@ -114,7 +114,7 @@ export default function Events() {
         <SectionHead
           id="events"
           deva="कार्यक्रम"
-          title="Two gatherings not to miss"
+          title="Two Gatherings Not to Miss"
           lede="Something happens at Triveni almost every day. These two are the heart of the community."
         />
         <Sundarkand />
@@ -122,7 +122,7 @@ export default function Events() {
 
         <div className="mt-24 grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
-            <h3 data-sangam className="font-display t-2">Every month</h3>
+            <h3 data-sangam className="font-display t-2">Every Month</h3>
             <ul className="mt-6 border-t border-ink/15">
               {monthly.map((m) => (
                 <li key={m.name} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-ink/15 py-4">
@@ -133,7 +133,7 @@ export default function Events() {
             </ul>
           </div>
           <div className="md:col-span-6 md:col-start-7">
-            <h3 className="font-display t-2">Community gatherings</h3>
+            <h3 className="font-display t-2">Community Gatherings</h3>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2">
               {community.map((c) => (
                 <li key={c.name} className={`group ${c.wide ? "sm:col-span-2" : ""}`}>
