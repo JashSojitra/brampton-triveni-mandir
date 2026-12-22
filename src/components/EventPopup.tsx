@@ -145,7 +145,7 @@ export default function EventPopup({ popup }: { popup: FeaturedPopup }) {
           >
             {popup.image && (
               <div className={`relative shrink-0 bg-night ${wide ? "aspect-[16/9] w-full" : "h-[36svh] w-full md:h-auto md:w-[46%]"}`}>
-                <Image src={popup.image} alt="" fill sizes="(min-width: 768px) 30vw, 100vw" className="scale-125 object-cover opacity-50 blur-2xl" aria-hidden />
+                <Image src={popup.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-50" aria-hidden />
                 <motion.div className="absolute inset-0" initial={{ scale: 1.06 }} animate={{ scale: 1 }} transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}>
                   <Image src={popup.image} alt={`${popup.title} flyer`} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-contain" priority />
                 </motion.div>

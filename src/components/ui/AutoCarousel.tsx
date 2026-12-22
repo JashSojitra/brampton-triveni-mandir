@@ -88,7 +88,7 @@ export default function AutoCarousel({
             transition={{ duration: 0.9, ease: "easeInOut" }}
           >
             {/* soft fill behind photos that don't match the frame's shape */}
-            <Image src={p.src} alt="" fill sizes="20vw" className="scale-125 object-cover opacity-60 blur-2xl" aria-hidden />
+            <Image src={p.src} alt="" fill sizes="12px" className="scale-125 object-cover opacity-60" aria-hidden />
             <motion.div className="absolute inset-0" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: interval / 1000 + 1, ease: "linear" }}>
               <Image src={p.src} alt={p.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
             </motion.div>

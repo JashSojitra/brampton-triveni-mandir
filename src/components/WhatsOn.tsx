@@ -32,7 +32,7 @@ function Card({ it, i, onOpen }: { it: WhatsOnItem; i: number; onOpen: () => voi
     >
       <button type="button" onClick={onOpen} className="group block w-full text-left" aria-label={`Open ${it.title}`}>
         <span className="relative block overflow-hidden rounded-[1.3rem] bg-sand shadow-[0_1px_0_rgba(59,42,34,.06)] ring-1 ring-ink/[0.06] transition-[transform,box-shadow] duration-500 ease-[var(--ease-river)] group-hover:-translate-y-1.5 group-hover:shadow-[0_22px_50px_-18px_rgba(12,36,51,.45)]" style={{ height: "var(--row-h)" }}>
-          {!fits && <Image src={it.image} alt="" fill sizes="20vw" className="scale-125 object-cover opacity-70 blur-2xl" aria-hidden />}
+          {!fits && <Image src={it.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-70" aria-hidden />}
           <Image
             src={it.image}
             alt=""
@@ -180,7 +180,7 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
               exit={{ opacity: 1, zIndex: 0, transition: { duration: 0.3 } }}
               transition={{ duration: 0.3 }}
             >
-              <Image src={it.image} alt="" fill sizes="20vw" className="scale-125 object-cover opacity-40 blur-2xl" aria-hidden />
+              <Image src={it.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-40" aria-hidden />
               <Image src={it.image} alt={it.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-contain p-3 md:p-6" />
             </motion.div>
           </AnimatePresence>

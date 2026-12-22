@@ -1,4 +1,5 @@
-import { Suspense, ViewTransition } from "react";
+import { Suspense } from "react";
+import PageFade from "@/components/PageFade";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import { HelpdeskLive } from "@/components/Live";
@@ -34,9 +35,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <SiteData>
       <SmoothScroll>
         <Header />
-        <ViewTransition default="page">
-          <main id="main">{children}</main>
-        </ViewTransition>
+        <main id="main">{children}</main>
+        <PageFade />
         <Footer />
         <MobileDock />
         <HelpdeskLive />

@@ -28,7 +28,7 @@ function ClassCard({ c }: { c: WhatsOnItem }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-white shadow-[0_18px_40px_-28px_rgba(12,36,51,.55)] ring-1 ring-ink/5">
       <div className="relative overflow-hidden bg-night" style={{ aspectRatio: String(ratio) }}>
-        <Image src={c.image} alt="" fill sizes="20vw" className="scale-125 object-cover opacity-40 blur-2xl" aria-hidden />
+        <Image src={c.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-40" aria-hidden />
         <Image src={c.image} alt={`${c.title} flyer`} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" className="object-contain transition-transform duration-700 ease-[var(--ease-river)] group-hover:scale-[1.03]" />
         {c.tag && <span className="absolute left-3 top-3 rounded-full bg-ivory/95 px-3 py-1 text-xs font-bold text-ink">{c.tag}</span>}
       </div>
