@@ -122,10 +122,8 @@ export default function Opening() {
       };
       paint();
 
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.35, invalidateOnRefresh: true, onRefresh: paint },
-      });
+      // the flight itself is a plain timeline; whoever drives it (a glide, or a hand on the scrollbar) sets its progress
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
       tl.to(q(".copy-out"), { opacity: 0, y: -40, duration: 0.18 }, 0)
         .to(q(".giant-wrap"), { yPercent: -35, opacity: 0, duration: 0.4 }, 0)
         .to(q(".rivers"), { opacity: 0, duration: 0.3 }, 0)
@@ -138,40 +136,97 @@ export default function Opening() {
         .fromTo(q(".portal img"), { scale: 1.6 }, { scale: 1.05, duration: 0.95 }, 0)
         .to(q(".layer-mandir"), { opacity: 0, duration: 0.1 }, 0.7);
 
-      // one gesture plays it through: as soon as the page starts moving inside the opening,
-      // glide the rest of the way (down to the end, or back to the very top)
       const end = () => root.current!.offsetHeight - window.innerHeight;
       let gliding = false;
-      let lastY = window.scrollY;
+      const st = ScrollTrigger.create({
+        trigger: root.current,
+        start: "top top",
+        end: "bottom bottom",
+        invalidateOnRefresh: true,
+        onRefresh: paint,
+        // scrollbar, keyboard or anything else that moves the page: follow it exactly
+        onUpdate: (self) => {
+          if (!gliding) tl.progress(self.progress);
+        },
+      });
+
+      // One gesture plays it through. The very first swipe or wheel flick at the top is caught
+      // before the page moves (so there's no finger momentum to fight), then one smooth tween
+      // drives the flight and the scroll together.
       const html = document.documentElement;
-      const glide = (to: number) => {
+      const lenis = () => (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+      const block = (e: Event) => {
+        if (gliding && e.cancelable) e.preventDefault();
+      };
+      const glide = (to: 0 | 1) => {
+        if (gliding) return;
         gliding = true;
-        html.style.overflow = "hidden"; // stops the finger's momentum fighting the glide
-        const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o: object) => void; stop: () => void; start: () => void } }).__lenis;
-        const done = () => {
-          html.style.overflow = "";
-          lenis?.start();
-          lastY = window.scrollY;
-          setTimeout(() => (gliding = false), 120);
-        };
-        lenis?.stop();
-        const o = { y: window.scrollY };
+        lenis()?.stop();
+        html.style.overflow = "hidden";
+        const from = tl.progress();
+        const o = { t: from };
+        const e = end();
         gsap.to(o, {
-          y: to,
-          duration: 1.5,
+          t: to,
+          duration: 1.6 * Math.max(0.35, Math.abs(to - from)),
           ease: "power2.inOut",
-          onUpdate: () => window.scrollTo(0, o.y),
-          onComplete: done,
+          onUpdate: () => {
+            tl.progress(o.t);
+            window.scrollTo(0, o.t * e);
+          },
+          onComplete: () => {
+            html.style.overflow = "";
+            lenis()?.start();
+            // a short grace so the last swipe's tail doesn't start the reverse
+            setTimeout(() => (gliding = false), 250);
+          },
         });
       };
+
+      let touchY = 0;
+      const atTop = () => window.scrollY < 4;
+      const inside = () => window.scrollY > 4 && window.scrollY < end() - 4;
+      const onWheel = (e: WheelEvent) => {
+        if (gliding) return block(e);
+        if (atTop() && e.deltaY > 0) {
+          e.preventDefault();
+          glide(1);
+        }
+      };
+      const onTouchStart = (e: TouchEvent) => (touchY = e.touches[0].clientY);
+      const onTouchMove = (e: TouchEvent) => {
+        if (gliding) return block(e);
+        const dy = touchY - e.touches[0].clientY; // > 0: finger moving up, page would scroll down
+        if (atTop() && dy > 6) {
+          e.preventDefault();
+          glide(1);
+        }
+      };
+      const onKey = (e: KeyboardEvent) => {
+        if (!atTop() || gliding) return;
+        if (["ArrowDown", "PageDown", " ", "Spacebar"].includes(e.key)) {
+          e.preventDefault();
+          glide(1);
+        }
+      };
+      // coming back up into the opening: play it in reverse to the very top
+      let lastY = window.scrollY;
       const onScroll = () => {
         const y = window.scrollY;
-        const e = end();
-        if (!gliding && y > 2 && y < e - 2) glide(y > lastY ? e : 0);
+        if (!gliding && inside() && y < lastY) glide(0);
         lastY = y;
       };
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+      window.addEventListener("keydown", onKey);
       window.addEventListener("scroll", onScroll, { passive: true });
       return () => {
+        st.kill();
+        window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("touchstart", onTouchStart);
+        window.removeEventListener("touchmove", onTouchMove);
+        window.removeEventListener("keydown", onKey);
         window.removeEventListener("scroll", onScroll);
         html.style.overflow = "";
       };
