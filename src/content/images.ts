@@ -19,7 +19,6 @@ export const imageGroups: ImageGroup[] = [
     slots: [
       { src: "/img/seal-colour.png", label: "Logo (colour)", where: ["Header"], note: "Square PNG with a see-through background." },
       { src: "/img/seal-white.png", label: "Logo (white)", where: ["Footer", "Loading screen", "Page not found"], note: "Square PNG with a see-through background." },
-      { src: "/img/p/credit-jash-photo.webp", label: "Website credit photo (Jash)", where: ["Made by Jash badge and card"], note: "A square headshot works best." },
     ],
   },
   {
@@ -229,6 +228,13 @@ export const imageGroups: ImageGroup[] = [
       { src: "/img/p/backup-backup-photo-8.webp", label: "Backup photo 8", where: ["Gallery backup photos (only if Facebook photos can't load)"] },
       { src: "/img/p/backup-backup-photo-9.webp", label: "Backup photo 9", where: ["Gallery backup photos (only if Facebook photos can't load)"] },
       { src: "/img/p/backup-backup-photo-10.webp", label: "Backup photo 10", where: ["Gallery backup photos (only if Facebook photos can't load)"] },
+    ],
+  },
+  {
+    id: "website-credit",
+    title: "Website credit",
+    slots: [
+      { src: "/img/p/credit-jash-photo.webp", label: "Website credit photo (Jash)", where: ["Made by Jash badge and card"], note: "A square headshot works best." },
     ],
   },
 ];
