@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[38783,(a,b,c)=>{b.exports=a.r(42602).vendored["react-ssr"].ReactServerDOMTurbopackClient},65436,a=>{var b=a.i(87924),c=a.i(72131);let d=(0,c.createContext)({});a.s(["SiteImagesProvider",0,function({value:a,children:c}){return(0,b.jsx)(d.Provider,{value:a,children:c})},"useImg",0,function(){let a=(0,c.useContext)(d);return(0,c.useCallback)(b=>a[b]??b,[a])}])},79488,a=>{var b=a.i(87924),c=a.i(16644),d=a.i(65436);a.s(["default",0,function(a){let e=(0,d.useImg)(),f="string"==typeof a.src?e(a.src):a.src;return(0,b.jsx)(c.default,{...a,src:f})}])}];})()
+
+//# sourceMappingURL=_1_6qgzop0s4j6._.js.map

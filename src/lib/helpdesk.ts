@@ -49,13 +49,21 @@ const DAYS: Record<string, T> = {
 const range = (s: string) => s.replace(/ to /g, "–");
 
 const UI = {
-  title: t("Ask the mandir", "मंदिर से पूछें", "મંદિરને પૂછો", "ਮੰਦਰ ਨੂੰ ਪੁੱਛੋ"),
+  title: t("Ask the Mandir", "मंदिर से पूछें", "મંદિરને પૂછો", "ਮੰਦਰ ਨੂੰ ਪੁੱਛੋ"),
   hello: t(
-    "Namaste! I can help with timings, aarti, directions, hall bookings, pujas, classes and events. Pick a topic or type your question.",
-    "नमस्ते! मैं समय, आरती, पता, हॉल बुकिंग, पूजा, कक्षाओं और कार्यक्रमों के बारे में बता सकता हूँ। कोई विषय चुनें या अपना प्रश्न लिखें।",
-    "નમસ્તે! હું સમય, આરતી, સરનામું, હોલ બુકિંગ, પૂજા, વર્ગો અને કાર્યક્રમો વિશે મદદ કરી શકું છું. વિષય પસંદ કરો અથવા તમારો પ્રશ્ન લખો.",
-    "ਨਮਸਤੇ! ਮੈਂ ਸਮੇਂ, ਆਰਤੀ, ਪਤਾ, ਹਾਲ ਬੁਕਿੰਗ, ਪੂਜਾ, ਕਲਾਸਾਂ ਅਤੇ ਸਮਾਗਮਾਂ ਬਾਰੇ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ। ਕੋਈ ਵਿਸ਼ਾ ਚੁਣੋ ਜਾਂ ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ।",
+    "Namaste 🙏 How can I help you today?\n\nPick a topic below or type your question. You can change the language from the buttons at the top.",
+    "नमस्ते 🙏 आज मैं आपकी क्या मदद कर सकता हूँ?\n\nनीचे कोई विषय चुनें या अपना प्रश्न लिखें। ऊपर के बटनों से भाषा बदल सकते हैं।",
+    "નમસ્તે 🙏 આજે હું તમારી શું મદદ કરી શકું?\n\nનીચે વિષય પસંદ કરો અથવા તમારો પ્રશ્ન લખો. ઉપરના બટનોથી ભાષા બદલી શકો છો.",
+    "ਨਮਸਤੇ 🙏 ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?\n\nਹੇਠਾਂ ਕੋਈ ਵਿਸ਼ਾ ਚੁਣੋ ਜਾਂ ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ। ਉੱਪਰ ਦਿੱਤੇ ਬਟਨਾਂ ਤੋਂ ਭਾਸ਼ਾ ਬਦਲ ਸਕਦੇ ਹੋ।",
   ),
+  teaser: t("Namaste! Have a question?", "नमस्ते! कोई प्रश्न है?", "નમસ્તે! કોઈ પ્રશ્ન છે?", "ਨਮਸਤੇ! ਕੋਈ ਸਵਾਲ ਹੈ?"),
+  teaserSub: t(
+    "Ask me about timings, events, bookings and more.",
+    "समय, कार्यक्रम, बुकिंग और बहुत कुछ पूछें।",
+    "સમય, કાર્યક્રમો, બુકિંગ અને વધુ વિશે પૂછો.",
+    "ਸਮੇਂ, ਸਮਾਗਮਾਂ, ਬੁਕਿੰਗ ਅਤੇ ਹੋਰ ਬਾਰੇ ਪੁੱਛੋ।",
+  ),
+  teaserCta: t("Ask me", "पूछें", "પૂછો", "ਪੁੱਛੋ"),
   placeholder: t("Type your question", "अपना प्रश्न लिखें", "તમારો પ્રશ્ન લખો", "ਆਪਣਾ ਸਵਾਲ ਲਿਖੋ"),
   send: t("Send", "भेजें", "મોકલો", "ਭੇਜੋ"),
   note: t(
@@ -70,7 +78,7 @@ const UI = {
     "આ AI જવાબો મંદિરની માહિતીમાંથી આપવામાં આવે છે. તેમાં ભૂલ થઈ શકે છે, તેથી મહત્વની બાબતો કાર્યાલય પાસેથી ખાતરી કરો.",
     "ਇਹ AI ਜਵਾਬ ਮੰਦਰ ਦੀ ਜਾਣਕਾਰੀ ਤੋਂ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਵਿੱਚ ਗਲਤੀ ਹੋ ਸਕਦੀ ਹੈ, ਇਸ ਲਈ ਜ਼ਰੂਰੀ ਗੱਲਾਂ ਦਫ਼ਤਰ ਤੋਂ ਪੱਕੀਆਂ ਕਰੋ।",
   ),
-  open: t("Ask the mandir", "मंदिर से पूछें", "મંદિરને પૂછો", "ਮੰਦਰ ਨੂੰ ਪੁੱਛੋ"),
+  open: t("Ask the Mandir", "मंदिर से पूछें", "મંદિરને પૂછો", "ਮੰਦਰ ਨੂੰ ਪੁੱਛੋ"),
   close: t("Close", "बंद करें", "બંધ કરો", "ਬੰਦ ਕਰੋ"),
 };
 export const ui = (k: keyof typeof UI, l: Lang) => UI[k][l];
@@ -192,7 +200,7 @@ const INTENTS: Intent[] = [
   },
   {
     id: "hall",
-    chip: t("Book a hall", "हॉल बुकिंग", "હોલ બુકિંગ", "ਹਾਲ ਬੁਕਿੰਗ"),
+    chip: t("Book a Hall", "हॉल बुकिंग", "હોલ બુકિંગ", "ਹਾਲ ਬੁਕਿੰਗ"),
     keys: ["hall", "banquet", "venue", "rent", "rental", "reception", "party", "birthday", "baby shower", "हॉल", "हाल", "पार्टी", "जन्मदिन", "હોલ", "પાર્ટી", "જન્મદિવસ", "ਹਾਲ", "ਪਾਰਟੀ", "ਜਨਮਦਿਨ"],
     weight: 2,
     answer: (l) => ({
@@ -207,7 +215,7 @@ const INTENTS: Intent[] = [
   },
   {
     id: "puja",
-    chip: t("Book a puja", "पूजा बुकिंग", "પૂજા બુકિંગ", "ਪੂਜਾ ਬੁਕਿੰਗ"),
+    chip: t("Book a Puja", "पूजा बुकिंग", "પૂજા બુકિંગ", "ਪੂਜਾ ਬੁਕਿੰਗ"),
     keys: ["puja", "pooja", "havan", "hawan", "pandit", "panditji", "abhishek", "rudra", "vehicle", "car puja", "path", "पूजा", "पंडित", "हवन", "अभिषेक", "પૂજા", "પંડિત", "હવન", "અભિષેક", "ਪੂਜਾ", "ਪੰਡਿਤ", "ਹਵਨ"],
     answer: (l) => ({
       text:
@@ -273,7 +281,7 @@ const INTENTS: Intent[] = [
   },
   {
     id: "weekly",
-    chip: t("Weekly programs", "साप्ताहिक कार्यक्रम", "સાપ્તાહિક કાર્યક્રમ", "ਹਫ਼ਤਾਵਾਰੀ ਪ੍ਰੋਗਰਾਮ"),
+    chip: t("Weekly Programs", "साप्ताहिक कार्यक्रम", "સાપ્તાહિક કાર્યક્રમ", "ਹਫ਼ਤਾਵਾਰੀ ਪ੍ਰੋਗਰਾਮ"),
     keys: ["weekly", "satsang", "sunday", "monday", "tuesday", "saturday", "purnima", "full moon", "kirtan", "सत्संग", "रविवार", "सोमवार", "मंगलवार", "शनिवार", "पूर्णिमा", "સત્સંગ", "રવિવાર", "સોમવાર", "મંગળવાર", "શનિવાર", "પૂર્ણિમા", "ਸਤਿਸੰਗ", "ਐਤਵਾਰ", "ਸੋਮਵਾਰ", "ਮੰਗਲਵਾਰ", "ਸ਼ਨੀਵਾਰ", "ਪੂਰਨਮਾਸ਼ੀ"],
     answer: (l) => ({
       text:
@@ -285,7 +293,7 @@ const INTENTS: Intent[] = [
   },
   {
     id: "events",
-    chip: t("Upcoming events", "आगामी कार्यक्रम", "આગામી કાર્યક્રમો", "ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ"),
+    chip: t("Upcoming Events", "आगामी कार्यक्रम", "આગામી કાર્યક્રમો", "ਆਉਣ ਵਾਲੇ ਸਮਾਗਮ"),
     keys: ["event", "events", "upcoming", "festival", "festivals", "utsav", "whats on", "what's on", "coming up", "next", "inauguration", "balaji", "उत्सव", "त्योहार", "आगामी", "कार्यक्रम", "ઉત્સવ", "તહેવાર", "આગામી", "કાર્યક્રમ", "ਤਿਉਹਾਰ", "ਸਮਾਗਮ", "ਆਉਣ ਵਾਲੇ"],
     answer: (l) => ({
       text:
@@ -364,7 +372,7 @@ const INTENTS: Intent[] = [
   },
   {
     id: "donate",
-    chip: t("Donate or sponsor", "दान या प्रायोजन", "દાન અથવા પ્રાયોજન", "ਦਾਨ ਜਾਂ ਸਪਾਂਸਰ"),
+    chip: t("Donate or Sponsor", "दान या प्रायोजन", "દાન અથવા પ્રાયોજન", "ਦਾਨ ਜਾਂ ਸਪਾਂਸਰ"),
     keys: ["donate", "donation", "donations", "sponsor", "sponsorship", "give", "daan", "dan", "seva", "दान", "प्रायोजक", "प्रायोजन", "दक्षिणा", "દાન", "પ્રાયોજક", "ਦਾਨ", "ਸਪਾਂਸਰ"],
     weight: 2,
     answer: (l) => ({

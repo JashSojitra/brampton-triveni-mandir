@@ -1,0 +1,546 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/visit",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/contact-us(?:/)?$"
+    },
+    {
+      "source": "/feedback",
+      "destination": "/visit",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/feedback(?:/)?$"
+    },
+    {
+      "source": "/parking",
+      "destination": "/visit",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/parking(?:/)?$"
+    },
+    {
+      "source": "/frequently-asked-questions-faq",
+      "destination": "/visit",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/frequently-asked-questions-faq(?:/)?$"
+    },
+    {
+      "source": "/about-us",
+      "destination": "/our-story",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/about-us(?:/)?$"
+    },
+    {
+      "source": "/about",
+      "destination": "/our-story",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/about(?:/)?$"
+    },
+    {
+      "source": "/projects",
+      "destination": "/our-story",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/projects(?:/)?$"
+    },
+    {
+      "source": "/saundaryam",
+      "destination": "/our-story",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/saundaryam(?:/)?$"
+    },
+    {
+      "source": "/50ft-bhagwan-shiva-murti-guyana",
+      "destination": "/our-story",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/50ft-bhagwan-shiva-murti-guyana(?:/)?$"
+    },
+    {
+      "source": "/services-5",
+      "destination": "/services",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/services-5(?:/)?$"
+    },
+    {
+      "source": "/become-a-pandit",
+      "destination": "/services",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/become-a-pandit(?:/)?$"
+    },
+    {
+      "source": "/sundarkand-path",
+      "destination": "/services",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/sundarkand-path(?:/)?$"
+    },
+    {
+      "source": "/hallbookings",
+      "destination": "/halls",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/hallbookings(?:/)?$"
+    },
+    {
+      "source": "/hall-bookings",
+      "destination": "/halls",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/hall-bookings(?:/)?$"
+    },
+    {
+      "source": "/all-classes",
+      "destination": "/learn",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/all-classes(?:/)?$"
+    },
+    {
+      "source": "/class-calendar",
+      "destination": "/learn",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/class-calendar(?:/)?$"
+    },
+    {
+      "source": "/yoga",
+      "destination": "/learn",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/yoga(?:/)?$"
+    },
+    {
+      "source": "/music-classes",
+      "destination": "/learn",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/music-classes(?:/)?$"
+    },
+    {
+      "source": "/religion-classes",
+      "destination": "/learn",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/religion-classes(?:/)?$"
+    },
+    {
+      "source": "/language-classes",
+      "destination": "/learn",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/language-classes(?:/)?$"
+    },
+    {
+      "source": "/bollywood",
+      "destination": "/learn",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/bollywood(?:/)?$"
+    },
+    {
+      "source": "/calendar",
+      "destination": "/events",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/calendar(?:/)?$"
+    },
+    {
+      "source": "/event-details-registration/:slug*",
+      "destination": "/events",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/event-details-registration(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/about-9",
+      "destination": "/events",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/about-9(?:/)?$"
+    },
+    {
+      "source": "/donate",
+      "destination": "/get-involved",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/donate(?:/)?$"
+    },
+    {
+      "source": "/volunteer",
+      "destination": "/get-involved",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/volunteer(?:/)?$"
+    },
+    {
+      "source": "/youth-group",
+      "destination": "/get-involved",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/youth-group(?:/)?$"
+    },
+    {
+      "source": "/seniors-group",
+      "destination": "/get-involved",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/seniors-group(?:/)?$"
+    },
+    {
+      "source": "/news-letter",
+      "destination": "/get-involved",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/news-letter(?:/)?$"
+    },
+    {
+      "source": "/support-us",
+      "destination": "/get-involved",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/support-us(?:/)?$"
+    },
+    {
+      "source": "/gallery-03",
+      "destination": "/gallery",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/gallery-03(?:/)?$"
+    },
+    {
+      "source": "/forum",
+      "destination": "/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/forum(?:/)?$"
+    },
+    {
+      "source": "/forum/:slug*",
+      "destination": "/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/forum(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/general-1",
+      "destination": "/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/general-1(?:/)?$"
+    },
+    {
+      "source": "/physical-health",
+      "destination": "/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/physical-health(?:/)?$"
+    },
+    {
+      "source": "/shop",
+      "destination": "/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/shop(?:/)?$"
+    },
+    {
+      "source": "/product-page/:slug*",
+      "destination": "/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/product-page(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/admin/items/[id]",
+      "regex": "^/admin/items/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/items/(?<nxtPid>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/admin/items/[id].segments/admin/!KGRhc2gp/items/$d$id$segment",
+          "source": "^/admin/items/(?<nxtPid>[^/]+?)\\.segments/admin/!KGRhc2gp/items/\\$d\\$id(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPid": "nxtPid"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/admin/stories/[id]",
+      "regex": "^/admin/stories/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/stories/(?<nxtPid>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/admin/stories/[id].segments/admin/!KGRhc2gp/stories/$d$id$segment",
+          "source": "^/admin/stories/(?<nxtPid>[^/]+?)\\.segments/admin/!KGRhc2gp/stories/\\$d\\$id(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPid": "nxtPid"
+          }
+        }
+      ]
+    },
+    {
+      "page": "/api/auth/[...all]",
+      "regex": "^/api/auth/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPall": "nxtPall"
+      },
+      "namedRegex": "^/api/auth/(?<nxtPall>.+?)(?:/)?$"
+    },
+    {
+      "page": "/media/[file]",
+      "regex": "^/media/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPfile": "nxtPfile"
+      },
+      "namedRegex": "^/media/(?<nxtPfile>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/stories/[slug]",
+      "regex": "^/stories/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/stories/(?<nxtPslug>[^/]+?)(?:/)?$",
+      "prefetchSegmentDataRoutes": [
+        {
+          "destination": "/stories/[slug].segments/!KHNpdGUp/stories/$d$slug$segment",
+          "source": "^/stories/(?<nxtPslug>[^/]+?)\\.segments/!KHNpdGUp/stories/\\$d\\$slug(?<segment>/__PAGE__\\.segment\\.rsc|\\.segment\\.rsc)(?:/)?$",
+          "routeKeys": {
+            "nxtPslug": "nxtPslug"
+          }
+        }
+      ]
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/admin",
+      "regex": "^/admin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin(?:/)?$"
+    },
+    {
+      "page": "/admin/access",
+      "regex": "^/admin/access(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/access(?:/)?$"
+    },
+    {
+      "page": "/admin/activity",
+      "regex": "^/admin/activity(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/activity(?:/)?$"
+    },
+    {
+      "page": "/admin/classes",
+      "regex": "^/admin/classes(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/classes(?:/)?$"
+    },
+    {
+      "page": "/admin/events",
+      "regex": "^/admin/events(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/events(?:/)?$"
+    },
+    {
+      "page": "/admin/images",
+      "regex": "^/admin/images(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/images(?:/)?$"
+    },
+    {
+      "page": "/admin/knowledge",
+      "regex": "^/admin/knowledge(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/knowledge(?:/)?$"
+    },
+    {
+      "page": "/admin/popup",
+      "regex": "^/admin/popup(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/popup(?:/)?$"
+    },
+    {
+      "page": "/admin/sign-in",
+      "regex": "^/admin/sign\\-in(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/sign\\-in(?:/)?$"
+    },
+    {
+      "page": "/admin/stories",
+      "regex": "^/admin/stories(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/stories(?:/)?$"
+    },
+    {
+      "page": "/admin/timers",
+      "regex": "^/admin/timers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/timers(?:/)?$"
+    },
+    {
+      "page": "/api/admin/upload",
+      "regex": "^/api/admin/upload(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/admin/upload(?:/)?$"
+    },
+    {
+      "page": "/api/ask",
+      "regex": "^/api/ask(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/ask(?:/)?$"
+    },
+    {
+      "page": "/api/crash-log",
+      "regex": "^/api/crash\\-log(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/crash\\-log(?:/)?$"
+    },
+    {
+      "page": "/api/subscribe",
+      "regex": "^/api/subscribe(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/subscribe(?:/)?$"
+    },
+    {
+      "page": "/apple-icon.png",
+      "regex": "^/apple\\-icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/apple\\-icon\\.png(?:/)?$"
+    },
+    {
+      "page": "/events",
+      "regex": "^/events(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/events(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/gallery",
+      "regex": "^/gallery(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gallery(?:/)?$"
+    },
+    {
+      "page": "/get-involved",
+      "regex": "^/get\\-involved(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/get\\-involved(?:/)?$"
+    },
+    {
+      "page": "/halls",
+      "regex": "^/halls(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/halls(?:/)?$"
+    },
+    {
+      "page": "/learn",
+      "regex": "^/learn(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/learn(?:/)?$"
+    },
+    {
+      "page": "/opengraph-image.jpg",
+      "regex": "^/opengraph\\-image\\.jpg(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/opengraph\\-image\\.jpg(?:/)?$"
+    },
+    {
+      "page": "/our-story",
+      "regex": "^/our\\-story(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/our\\-story(?:/)?$"
+    },
+    {
+      "page": "/robots.txt",
+      "regex": "^/robots\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/robots\\.txt(?:/)?$"
+    },
+    {
+      "page": "/services",
+      "regex": "^/services(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/services(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/stories",
+      "regex": "^/stories(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/stories(?:/)?$"
+    },
+    {
+      "page": "/twitter-image.jpg",
+      "regex": "^/twitter\\-image\\.jpg(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/twitter\\-image\\.jpg(?:/)?$"
+    },
+    {
+      "page": "/visit",
+      "regex": "^/visit(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/visit(?:/)?$"
+    },
+    {
+      "page": "/world",
+      "regex": "^/world(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/world(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": true,
+    "dynamicRSCPrerender": true
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  },
+  "ppr": {
+    "chain": {
+      "headers": {
+        "next-resume": "1"
+      }
+    }
+  }
+}

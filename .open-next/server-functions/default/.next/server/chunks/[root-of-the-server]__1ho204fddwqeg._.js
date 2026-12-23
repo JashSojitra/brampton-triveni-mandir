@@ -1,0 +1,3 @@
+module.exports=[76414,(a,b,c)=>{"use strict";Object.defineProperty(c,"__esModule",{value:!0}),Object.defineProperty(c,"InvariantError",{enumerable:!0,get:function(){return d}});class d extends Error{constructor(a,b){super(`Invariant: ${a.endsWith(".")?a:a+"."} This is a bug in Next.js.`,b),this.name="InvariantError"}}},93695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))},14747,(a,b,c)=>{b.exports=a.x("path",()=>require("path"))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__1ho204fddwqeg._.js.map

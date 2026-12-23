@@ -34,25 +34,46 @@ export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; cla
     return () => window.removeEventListener("scroll", check);
   }, []);
   const hidden = pathname === "/" && overHero && !open;
-  // the label shows once, for a few seconds, the first time a visitor sees the button; after that it's on hover
-  const [intro, setIntro] = useState(false);
+  // A small bubble slides out of the corner once per visit to say the helpdesk is here.
+  // It waits until the event popup is gone so the two never stack on a phone.
+  const [teaser, setTeaser] = useState(false);
+  const teased = useRef(false);
   useEffect(() => {
-    if (hidden) return;
+    if (hidden || open || teased.current) return;
     try {
-      if (sessionStorage.getItem("helpdesk-intro")) return;
-      sessionStorage.setItem("helpdesk-intro", "1");
-    } catch {
-      return;
-    }
-    setIntro(true);
-    const id = setTimeout(() => setIntro(false), 4500);
-    return () => clearTimeout(id);
-  }, [hidden]);
+      if (sessionStorage.getItem("helpdesk-teaser")) return;
+    } catch {}
+    let shown = 0;
+    let hideId: ReturnType<typeof setTimeout> | undefined;
+    const tick = setInterval(() => {
+      shown += 1;
+      if (shown < 6) return; // about six seconds on the page first
+      if (document.getElementById("event-popup-title")) return; // event card still up
+      clearInterval(tick);
+      teased.current = true;
+      try {
+        sessionStorage.setItem("helpdesk-teaser", "1");
+      } catch {}
+      setTeaser(true);
+      hideId = setTimeout(() => setTeaser(false), 12000);
+    }, 1000);
+    return () => {
+      clearInterval(tick);
+      if (hideId) clearTimeout(hideId);
+    };
+  }, [hidden, open]);
+  useEffect(() => {
+    if (open || hidden) setTeaser(false);
+  }, [open, hidden]);
 
   // greet in the chosen language when opened for the first time
   useEffect(() => {
     if (open && msgs.length === 0) setMsgs([{ from: "desk", reply: helloReply(lang), id: nextId.current++ }]);
   }, [open, msgs.length, lang]);
+  // switching language before asking anything swaps the greeting into that language
+  useEffect(() => {
+    setMsgs((m) => (m.length === 1 && m[0].from === "desk" ? [{ ...m[0], reply: helloReply(lang) }] : m));
+  }, [lang]);
 
   useEffect(() => {
     if (!open) return;
@@ -137,15 +158,65 @@ export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; cla
           {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 10.5h7M8.5 14h4.5" />}
         </svg>
         <span className="sr-only">{open ? ui("close", lang) : ui("open", lang)}</span>
-        {!open && (
-          <span
-            aria-hidden
-            className={`pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-sm font-bold text-ivory shadow-[0_10px_24px_-10px_rgba(12,36,51,.6)] transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${intro ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"}`}
-          >
-            {ui("open", lang)}
-          </span>
-        )}
+        {teaser && !open && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-gold/40 [animation-duration:1.8s]" />}
       </motion.button>
+
+      <AnimatePresence>
+        {teaser && !open && (
+          <motion.div
+            data-chrome
+            initial={{ opacity: 0, x: 40, y: 10, scale: 0.85 }}
+            animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+            exit={{ opacity: 0, x: 24, scale: 0.9, transition: { duration: 0.2 } }}
+            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            className="fixed bottom-[9.25rem] right-4 z-40 w-[min(17.5rem,calc(100vw-2rem))] origin-bottom-right md:bottom-[5.75rem] md:right-8"
+          >
+            <motion.div
+              animate={{ y: [0, -4, 0] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+              className="relative rounded-2xl rounded-br-md bg-ivory p-4 pr-9 text-ink shadow-[0_18px_44px_-14px_rgba(12,36,51,.5)] ring-1 ring-ink/10"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setTeaser(false);
+                  setOpen(true);
+                }}
+                className="block text-left"
+              >
+                <span className="flex items-center gap-2 font-display text-lg font-extrabold leading-tight">
+                  <motion.span
+                    aria-hidden
+                    animate={{ rotate: [0, -12, 10, -6, 0] }}
+                    transition={{ duration: 1.4, delay: 0.5, repeat: 2, repeatDelay: 1.2 }}
+                    className="inline-block origin-bottom"
+                  >
+                    🙏
+                  </motion.span>
+                  {ui("teaser", lang)}
+                </span>
+                <span className="mt-1 block text-sm leading-snug text-ink/70">{ui("teaserSub", lang)}</span>
+                <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gold px-3.5 py-1.5 text-sm font-bold">
+                  {ui("teaserCta", lang)}
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTeaser(false)}
+                aria-label={ui("close", lang)}
+                className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full text-ink/45 transition-colors hover:bg-sand hover:text-ink"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {open && (

@@ -1,0 +1,3 @@
+export const production = {"DATABASE_URL":"postgresql://postgres:pg@localhost:5432/mandir","BETTER_AUTH_SECRET":"local-test-secret-local-test-secret-123","BETTER_AUTH_URL":"http://localhost:3100","GOOGLE_CLIENT_ID":"test-client.apps.googleusercontent.com","GOOGLE_CLIENT_SECRET":"test-secret","SUPER_ADMIN_EMAILS":"jash221434@gmail.com"};
+export const development = {"DATABASE_URL":"postgresql://postgres:pg@localhost:5432/mandir","BETTER_AUTH_SECRET":"local-test-secret-local-test-secret-123","BETTER_AUTH_URL":"http://localhost:3100","GOOGLE_CLIENT_ID":"test-client.apps.googleusercontent.com","GOOGLE_CLIENT_SECRET":"test-secret","SUPER_ADMIN_EMAILS":"jash221434@gmail.com"};
+export const test = {};

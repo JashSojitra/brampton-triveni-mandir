@@ -1,0 +1,33 @@
+{
+  "app": {
+    "[project]/src/app/(site)/events/page": [],
+    "[project]/src/app/(site)/gallery/page": [],
+    "[project]/src/app/(site)/get-involved/page": [],
+    "[project]/src/app/(site)/halls/page": [],
+    "[project]/src/app/(site)/learn/page": [],
+    "[project]/src/app/(site)/our-story/page": [],
+    "[project]/src/app/(site)/page": [],
+    "[project]/src/app/(site)/services/page": [],
+    "[project]/src/app/(site)/stories/[slug]/page": [],
+    "[project]/src/app/(site)/stories/page": [],
+    "[project]/src/app/(site)/visit/page": [],
+    "[project]/src/app/(site)/world/page": [],
+    "[project]/src/app/_not-found/page": [],
+    "[project]/src/app/admin/(dash)/access/page": [],
+    "[project]/src/app/admin/(dash)/activity/page": [],
+    "[project]/src/app/admin/(dash)/classes/page": [],
+    "[project]/src/app/admin/(dash)/events/page": [],
+    "[project]/src/app/admin/(dash)/images/page": [],
+    "[project]/src/app/admin/(dash)/items/[id]/page": [],
+    "[project]/src/app/admin/(dash)/knowledge/page": [],
+    "[project]/src/app/admin/(dash)/page": [],
+    "[project]/src/app/admin/(dash)/popup/page": [],
+    "[project]/src/app/admin/(dash)/stories/[id]/page": [],
+    "[project]/src/app/admin/(dash)/stories/page": [],
+    "[project]/src/app/admin/(dash)/timers/page": [],
+    "[project]/src/app/admin/sign-in/page": []
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

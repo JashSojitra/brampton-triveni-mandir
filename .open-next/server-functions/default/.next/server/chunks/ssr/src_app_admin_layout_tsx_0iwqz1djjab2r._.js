@@ -1,0 +1,3 @@
+module.exports=[36102,a=>{"use strict";var b=a.i(7997);a.s(["default",0,function({children:a}){return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)("script",{dangerouslySetInnerHTML:{__html:"document.documentElement.classList.remove('is-loading')"}}),a]})},"metadata",0,{title:{default:"Admin",template:"%s | Mandir admin"},robots:{index:!1,follow:!1}}])},44067,function(a){a.n(a.i(36102))}];
+
+//# sourceMappingURL=src_app_admin_layout_tsx_0iwqz1djjab2r._.js.map

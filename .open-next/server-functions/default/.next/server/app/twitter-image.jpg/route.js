@@ -1,0 +1,12 @@
+var R=require("../../chunks/[turbopack]_runtime.js")("server/app/twitter-image.jpg/route.js")
+R.c("server/chunks/[root-of-the-server]__1jcrz-no6-7jl._.js")
+R.c("server/chunks/node_modules_next_dist_0_-2xzwmvoxok._.js")
+R.c("server/chunks/node_modules_next_dist_19h2w4m7qi00k._.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@opentelemetry_api_index_1flpc8x6dsfp6.js")
+R.c("server/chunks/node_modules_next_dist_2065r3gwqtl0u._.js")
+R.c("server/chunks/_1c6fn28xfoi8b._.js")
+R.c("server/chunks/node_modules_next_0mfo826eex_a5._.js")
+R.c("server/chunks/[root-of-the-server]__12uj0887q1ayr._.js")
+R.c("server/chunks/_next-internal_server_app_twitter-image_jpg_route_actions_mjs_0w4hxg43ledmg._.js")
+R.m(55245)
+module.exports=R.m(55245).exports
