@@ -20,7 +20,7 @@ async function Body({ searchParams }: { searchParams: Promise<{ id?: string }> }
           <>
             <h1 className={h1}>Popup</h1>
             <p className="mt-2 max-w-2xl text-ink/70">
-              One popup at a time: an event with a Register button, or an announcement everyone should see. Visitors see it once, a few seconds after they arrive, and it stays away for three days after they close it.
+              One popup at a time: an event with a Register button, or an announcement everyone should see. Visitors see it once per visit, a few seconds after they arrive. After they close it, it stays away until their next visit.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {all.map((p) => {
