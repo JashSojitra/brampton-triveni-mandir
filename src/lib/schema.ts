@@ -1,4 +1,5 @@
 import "server-only";
+import { onWorkers } from "./db";
 import { getMigrations } from "better-auth/db/migration";
 import { authOptions } from "./auth";
 import { directPool, pool, q } from "./db";
@@ -188,9 +189,12 @@ async function migrate() {
   await q(`INSERT INTO app_meta (key, value) VALUES ('schema_version', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [SCHEMA_VERSION]);
 }
 
-const g = globalThis as unknown as { __mandirSchema?: Promise<void> };
+const g = globalThis as unknown as { __mandirSchema?: Promise<void>; __mandirSchemaDone?: boolean };
 
 export function ensureSchema() {
+  if (g.__mandirSchemaDone) return Promise.resolve();
+  // Cloudflare can't share one in-flight promise between visitors, so it only remembers success
+  if (onWorkers) return migrate().then(() => { g.__mandirSchemaDone = true; });
   g.__mandirSchema ??= migrate().catch((e) => {
     g.__mandirSchema = undefined;
     throw e;

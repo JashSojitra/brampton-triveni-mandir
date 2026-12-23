@@ -1,7 +1,7 @@
 import "server-only";
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
-import { hasDb, pool } from "./db";
+import { hasDb, onWorkers, pool } from "./db";
 
 // Sign-in is Google only, so the mandir never stores or resets a password.
 export const isAuthConfigured = Boolean(
@@ -10,6 +10,7 @@ export const isAuthConfigured = Boolean(
 
 function baseURL() {
   if (process.env.BETTER_AUTH_URL) return process.env.BETTER_AUTH_URL;
+  if (process.env.SITE_URL) return process.env.SITE_URL;
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   return "http://localhost:3000";
 }
@@ -43,6 +44,8 @@ function create() {
 const g = globalThis as unknown as { __mandirAuth?: ReturnType<typeof create> };
 
 export function auth() {
+  // on Cloudflare every request needs its own database handle, so sign-in is set up per request
+  if (onWorkers) return create();
   g.__mandirAuth ??= create();
   return g.__mandirAuth;
 }

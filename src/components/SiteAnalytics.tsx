@@ -11,8 +11,9 @@ export default function SiteAnalytics() {
   const cf = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
   return (
     <>
-      <Analytics />
-      <SpeedInsights />
+      {/* Vercel's stats only work on Vercel; on Cloudflare, its own Web Analytics is switched on in the dashboard */}
+      {process.env.VERCEL && <Analytics />}
+      {process.env.VERCEL && <SpeedInsights />}
       {cf && <Script src="https://static.cloudflareinsights.com/beacon.min.js" strategy="afterInteractive" data-cf-beacon={JSON.stringify({ token: cf })} />}
     </>
   );
