@@ -4,7 +4,7 @@ import RiverThread from "@/components/RiverThread";
 import Gallery from "@/components/home/Gallery";
 import { settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Gallery", description: "Photos from programs, festivals and celebrations at Brampton Triveni Mandir." };
+export const metadata: Metadata = { title: "Gallery", alternates: { canonical: "/gallery" }, description: "Photos from programs, festivals and celebrations at Brampton Triveni Mandir." };
 
 export default function GalleryPage() {
   return (

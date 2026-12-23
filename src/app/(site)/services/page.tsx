@@ -8,7 +8,7 @@ import Services from "@/components/home/Services";
 import { wrapCls } from "@/lib/ui";
 import { settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Services", description: "Hall rentals, pujas and sanskars, Vivah Sanskar, jyotish, Mata Ji Chowki and program sponsorship at Brampton Triveni Mandir." };
+export const metadata: Metadata = { title: "Services", alternates: { canonical: "/services" }, description: "Hall rentals, pujas and sanskars, Vivah Sanskar, jyotish, Mata Ji Chowki and program sponsorship at Brampton Triveni Mandir." };
 
 export default function ServicesPage() {
   return (

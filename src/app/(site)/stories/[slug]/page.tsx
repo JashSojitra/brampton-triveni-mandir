@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return {
     title: s.title,
     description: s.excerpt || undefined,
+    alternates: { canonical: `/stories/${s.slug}` },
     openGraph: { type: "article", title: s.title, description: s.excerpt || undefined, images: s.cover ? [{ url: s.cover.url, width: s.cover.w, height: s.cover.h }] : undefined },
   };
 }

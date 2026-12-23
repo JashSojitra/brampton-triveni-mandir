@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://bramptontrivenimandir.com",
   ),
+  alternates: { canonical: "/" },
   title: {
     default: "Brampton Triveni Mandir and Community Centre",
     template: "%s | Brampton Triveni Mandir",
@@ -46,7 +47,16 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HinduTemple",
+  "@id": "https://bramptontrivenimandir.com/#mandir",
   name: settings.fullName,
+  alternateName: ["Brampton Triveni Mandir", "Triveni Mandir"],
+  url: "https://bramptontrivenimandir.com",
+  logo: "https://bramptontrivenimandir.com/apple-icon.png",
+  image: "https://bramptontrivenimandir.com/opengraph-image.jpg",
+  description:
+    "A Hindu mandir and community centre in Brampton, Ontario, open every day from 8 am to 9 pm, with daily aarti, weekly satsang and katha, festivals, Triveni Vidya classes, pujas and two halls for weddings and celebrations.",
+  isAccessibleForFree: true,
+  publicAccess: true,
   address: {
     "@type": "PostalAddress",
     streetAddress: "20 Daviselm Drive",
@@ -58,6 +68,10 @@ const jsonLd = {
   telephone: "+1-905-450-3451",
   email: settings.email,
   openingHours: "Mo-Su 08:00-21:00",
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "08:00", closes: "21:00" },
+  ],
+  hasMap: "https://maps.google.com/?q=20+Daviselm+Drive,+Brampton,+ON+L6X+0E6",
   sameAs: [settings.social.youtube, settings.social.instagram, settings.social.facebook],
 };
 

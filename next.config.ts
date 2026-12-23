@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       ...to("/", ["/forum", "/forum/:slug*", "/general-1", "/physical-health", "/shop", "/product-page/:slug*"]),
     ];
   },
+  // The temporary vercel.app address must never compete with the real domain on Google.
+  async headers() {
+    return [{ source: "/:path*", has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

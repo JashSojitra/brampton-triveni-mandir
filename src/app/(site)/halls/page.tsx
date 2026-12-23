@@ -8,7 +8,7 @@ import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Hall Rentals", description: "Book Hall Kailash or Hall Vaikunth at Brampton Triveni Mandir for weddings, receptions, birthdays and cultural events, with catering and Panditji available." };
+export const metadata: Metadata = { title: "Hall Rentals", alternates: { canonical: "/halls" }, description: "Book Hall Kailash or Hall Vaikunth at Brampton Triveni Mandir for weddings, receptions, birthdays and cultural events, with catering and Panditji available." };
 
 const faqs = [
   { q: "How much does a hall cost?", a: <>It depends on the date, the hall and what you&apos;d like included. Send a request below or call {settings.phone} and the bookings team will give you a quote.</> },

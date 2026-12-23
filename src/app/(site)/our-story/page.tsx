@@ -5,7 +5,7 @@ import Story from "@/components/home/Story";
 import Mandala from "@/components/home/Mandala";
 import Projects from "@/components/home/Projects";
 
-export const metadata: Metadata = { title: "Our Story", description: "The meaning of Triveni, our founders and spiritual leaders, Project Saundaryam and the 50 ft Shiva murti in Guyana." };
+export const metadata: Metadata = { title: "Our Story", alternates: { canonical: "/our-story" }, description: "The meaning of Triveni, our founders and spiritual leaders, Project Saundaryam and the 50 ft Shiva murti in Guyana." };
 
 export default function OurStoryPage() {
   return (

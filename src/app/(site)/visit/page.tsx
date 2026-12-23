@@ -8,7 +8,7 @@ import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Visit", description: "Hours, daily aarti times, directions and what to expect on your first visit to Brampton Triveni Mandir." };
+export const metadata: Metadata = { title: "Visit", alternates: { canonical: "/visit" }, description: "Hours, daily aarti times, directions and what to expect on your first visit to Brampton Triveni Mandir." };
 
 const faqs = [
   {

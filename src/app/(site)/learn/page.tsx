@@ -4,7 +4,7 @@ import RiverThread from "@/components/RiverThread";
 import { LearnLive as Learn } from "@/components/Live";
 import { settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Learn", description: "Triveni Vidya classes in music, dance, Hindi, Sanskrit, dharma, yoga and STEAM at Brampton Triveni Mandir." };
+export const metadata: Metadata = { title: "Learn", alternates: { canonical: "/learn" }, description: "Triveni Vidya classes in music, dance, Hindi, Sanskrit, dharma, yoga and STEAM at Brampton Triveni Mandir." };
 
 export default function LearnPage() {
   return (

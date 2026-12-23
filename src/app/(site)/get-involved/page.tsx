@@ -7,7 +7,7 @@ import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { settings } from "@/content/site";
 
-export const metadata: Metadata = { title: "Get Involved", description: "Donate, sponsor a program, volunteer, or join the youth and seniors groups at Brampton Triveni Mandir." };
+export const metadata: Metadata = { title: "Get Involved", alternates: { canonical: "/get-involved" }, description: "Donate, sponsor a program, volunteer, or join the youth and seniors groups at Brampton Triveni Mandir." };
 
 export default function GetInvolvedPage() {
   return (

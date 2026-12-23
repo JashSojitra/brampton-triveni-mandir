@@ -7,6 +7,7 @@ import { festivals, settings } from "@/content/site";
 import { wrapCls } from "@/lib/ui";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/stories" },
   title: "Stories",
   description: "Festivals and celebrations at Brampton Triveni Mandir, in words and photos: Maha Shivratri, Holi Mela, Navratri, Janmashtami and more.",
 };
