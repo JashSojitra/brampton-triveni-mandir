@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 /** Upcoming Bhajan Jams come from the flyers added in the dashboard, so this list updates (and empties) on its own. */
 async function UpcomingJams() {
   const { events } = await getWhatsOn();
-  const jams = events.filter((e) => /bhajan/i.test(`${e.title} ${e.tag ?? ""}`));
+  // "Bhajan" in the title or tag, or "Bhajan Jam" anywhere (so "Old Year's Night" with a Bhajan Jam description counts too)
+  const jams = events.filter((e) => /bhajan/i.test(`${e.title} ${e.tag ?? ""}`) || /bhajan\s*jam/i.test(e.detail ?? ""));
   if (!jams.length) {
     return <p className="text-ink/70">The next date will be announced soon. Sign up above and you&apos;ll be the first to know.</p>;
   }
