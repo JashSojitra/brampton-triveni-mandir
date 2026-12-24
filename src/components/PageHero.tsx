@@ -37,7 +37,8 @@ export default function PageHero({
         .timeline({ defaults: { ease: "expo.out" } })
         .fromTo(q(".ph-img"), { scale: 1.18 }, { scale: 1, duration: 2.2 }, 0)
         .fromTo(q(".ph-word > span"), { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.06 }, 0.1)
-        .fromTo(q(".ph-in"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, 0.35)
+        // slide only: fading from 0 would hold back the first paint of the intro text on phones
+        .fromTo(q(".ph-in"), { y: 20 }, { y: 0, duration: 1, stagger: 0.08 }, 0.35)
         .fromTo(q(".ph-river"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", stagger: 0.12 }, 0.2);
       if (!isLite()) gsap.to(q(".ph-img"), { yPercent: 12, ease: "none", scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true } });
     },

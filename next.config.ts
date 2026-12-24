@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       ...to("/events", ["/calendar", "/event-details-registration/:slug*", "/about-9"]),
       ...to("/get-involved", ["/donate", "/volunteer", "/youth-group", "/seniors-group", "/news-letter", "/support-us"]),
       ...to("/gallery", ["/gallery-03"]),
-      ...to("/", ["/forum", "/forum/:slug*", "/general-1", "/physical-health", "/shop", "/product-page/:slug*"]),
+      ...to("/", ["/forum", "/forum/:slug*", "/general-1", "/physical-health", "/shop", "/product-page/:slug*", "/category/:slug*", "/so/:slug*", "/post/:slug*", "/blog"]),
     ];
   },
   // The temporary vercel.app address must never compete with the real domain on Google.
