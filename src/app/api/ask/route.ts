@@ -15,7 +15,8 @@ import { knowledgeText } from "@/lib/knowledge";
  */
 
 const MODEL = "claude-haiku-5-5";
-const PER_VISITOR_PER_HOUR = 20;
+const PER_VISITOR_PER_HOUR = 10;
+const PER_VISITOR_PER_DAY = 25;
 
 const redisUrl = () => process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
 const redisToken = () => process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
@@ -47,8 +48,8 @@ export async function POST(request: Request) {
   let history: Turn[] = [];
   try {
     const body = (await request.json()) as { question?: string; history?: Turn[] };
-    question = (body.question ?? "").trim().slice(0, 400);
-    history = (body.history ?? []).filter((t) => (t.role === "user" || t.role === "assistant") && typeof t.text === "string").slice(-6);
+    question = (body.question ?? "").trim().slice(0, 300);
+    history = (body.history ?? []).filter((t) => (t.role === "user" || t.role === "assistant") && typeof t.text === "string").slice(-4);
   } catch {
     return Response.json({ mode: "scripted", reason: "invalid" }, { status: 400 });
   }
@@ -62,6 +63,8 @@ export async function POST(request: Request) {
   try {
     const perVisitor = await bump(`helpdesk:ip:${ip}:${now.toISOString().slice(0, 13)}`, 3600);
     if (perVisitor > PER_VISITOR_PER_HOUR) return Response.json({ mode: "scripted", reason: "visitor-limit" });
+    const perDay = await bump(`helpdesk:ipday:${ip}:${now.toISOString().slice(0, 10)}`, 86400);
+    if (perDay > PER_VISITOR_PER_DAY) return Response.json({ mode: "scripted", reason: "visitor-limit" });
     const used = await bump(`helpdesk:month:${month}`, 60 * 60 * 24 * 40);
     if (used > limit) return Response.json({ mode: "scripted", reason: "monthly-limit" });
   } catch {
@@ -69,7 +72,7 @@ export async function POST(request: Request) {
   }
 
   const messages = [
-    ...history.map((t) => ({ role: t.role, content: t.text.slice(0, 1200) })),
+    ...history.map((t) => ({ role: t.role, content: t.text.slice(0, 600) })),
     { role: "user" as const, content: question },
   ];
   // the conversation must start with the visitor
@@ -81,8 +84,8 @@ export async function POST(request: Request) {
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 400,
-        temperature: 0.2,
+        max_tokens: 300,
+        temperature: 0,
         system: [{ type: "text", text: `${HELPDESK_RULES}\n\n<mandir_information>\n${await knowledgeText()}\n</mandir_information>`, cache_control: { type: "ephemeral" } }],
         messages,
       }),

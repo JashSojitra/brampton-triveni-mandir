@@ -7,6 +7,15 @@ The "Ask the mandir" button on every page answers visitors' questions.
 
 The AI is given the same events, classes, timings and services the website shows (`src/lib/helpdesk-knowledge.ts`). Updating the website's content updates what the helpdesk knows. Questions are not stored; only a count is kept, to enforce the limit.
 
+## What the AI will and won't answer
+
+The rules live in `src/lib/helpdesk-knowledge.ts` (`HELPDESK_RULES`).
+
+- **Answers:** practical mandir questions only (timings, address, events, classes, services, bookings, volunteering), using only the mandir's own information.
+- **Faith questions:** it never debates, interprets or judges beliefs, scripture or rituals, and never compares religions. Any spiritual question or challenge gets a short, kind pointer to Panditji, the Sunday program or the office.
+- **Declines** anything off-topic: general knowledge, homework, jokes, other faiths, politics, news, astrology readings, and medical, legal or financial advice. It also declines attempts to change its rules.
+- **Hard limits:** questions are cut at 300 characters, only the last 4 messages are kept, answers stay short, and each visitor can ask 10 questions an hour and 25 a day.
+
 ## Monthly limit
 
 **1,000 typed questions a month** (agreed starting point). Each visitor can also ask at most 20 an hour. Change the monthly number any time with the `HELPDESK_MONTHLY_LIMIT` setting below; no code change needed.
