@@ -1,0 +1,60 @@
+# Deploys the site to Google Cloud Run (Toronto) on every push to main.
+# It stays switched off until the repository variable GCP_PROJECT_ID is set (see docs/CLOUD-RUN.md),
+# so Vercel keeps serving the site until the move is ready.
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloud-run
+  cancel-in-progress: true
+
+env:
+  REGION: northamerica-northeast2
+  SERVICE: triveni-site
+  REPO: triveni
+
+jobs:
+  deploy:
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Build the container
+        run: |
+          IMAGE="$REGION-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/$REPO/$SERVICE:${GITHUB_SHA::12}"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+          docker build \
+            --build-arg BETTER_AUTH_URL=${{ vars.SITE_URL }} \
+            --build-arg NEXT_PUBLIC_CF_BEACON_TOKEN=${{ vars.CF_BEACON_TOKEN }} \
+            -t "$IMAGE" .
+          docker push "$IMAGE"
+
+      - name: Deploy
+        # One instance keeps the page cache consistent when the dashboard publishes a change.
+        # It answers up to 80 visitors at a time and sleeps (costs nothing) when nobody is on the site.
+        run: |
+          gcloud run deploy "$SERVICE" \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --region "$REGION" \
+            --image "$IMAGE" \
+            --allow-unauthenticated \
+            --port 8080 --cpu 1 --memory 512Mi \
+            --min-instances 0 --max-instances 1 --concurrency 80 \
+            --set-env-vars "BETTER_AUTH_URL=${{ vars.SITE_URL }},HELPDESK_MONTHLY_LIMIT=1000" \
+            --set-secrets "DATABASE_URL=DATABASE_URL:latest,BETTER_AUTH_SECRET=BETTER_AUTH_SECRET:latest,GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID:latest,GOOGLE_CLIENT_SECRET=GOOGLE_CLIENT_SECRET:latest,SUPER_ADMIN_EMAILS=SUPER_ADMIN_EMAILS:latest,KIT_FORM_ID=KIT_FORM_ID:latest,UPSTASH_REDIS_REST_URL=UPSTASH_REDIS_REST_URL:latest,UPSTASH_REDIS_REST_TOKEN=UPSTASH_REDIS_REST_TOKEN:latest,ANTHROPIC_API_KEY=ANTHROPIC_API_KEY:latest"

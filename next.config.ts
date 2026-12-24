@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Google Cloud Run builds set BUILD_STANDALONE=1 to get a small self-contained server; Vercel builds are unchanged.
+  ...(process.env.BUILD_STANDALONE === "1" ? { output: "standalone" as const } : {}),
   cacheComponents: true,
   // Old Wix addresses keep working: Google rankings and shared links land on the new pages.
   async redirects() {

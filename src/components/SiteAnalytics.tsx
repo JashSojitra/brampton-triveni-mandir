@@ -9,10 +9,12 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
  */
 export default function SiteAnalytics() {
   const cf = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
+  // Vercel's scripts only exist on Vercel; on Google Cloud the Cloudflare beacon does the counting.
+  const onVercel = !!process.env.VERCEL;
   return (
     <>
-      <Analytics />
-      <SpeedInsights />
+      {onVercel && <Analytics />}
+      {onVercel && <SpeedInsights />}
       {cf && <Script src="https://static.cloudflareinsights.com/beacon.min.js" strategy="afterInteractive" data-cf-beacon={JSON.stringify({ token: cf })} />}
     </>
   );
