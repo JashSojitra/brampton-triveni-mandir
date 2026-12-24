@@ -20,7 +20,11 @@ const nextConfig: NextConfig = {
   },
   // The temporary vercel.app address must never compete with the real domain on Google.
   async headers() {
-    return [{ source: "/:path*", has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+    return [
+      { source: "/:path*", has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // newsletter bodies are loaded into Kit's editor, so Kit's site may fetch them; they stay out of search
+      { source: "/newsletter/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "https://app.kit.com" }, { key: "X-Robots-Tag", value: "noindex" }] },
+    ];
   },
   partialPrefetching: true,
   turbopack: {
