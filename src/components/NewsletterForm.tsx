@@ -27,8 +27,11 @@ function Burst() {
   );
 }
 
-/** Newsletter signup with clear states: sending, subscribed, or a helpful way forward. */
-export default function NewsletterForm({ light = true, compact = false }: { light?: boolean; compact?: boolean }) {
+/** Newsletter signup with clear states: sending, subscribed, or a helpful way forward.
+ *  list="bhajan" signs people up for Bhajan Jam alerts instead, and asks for a first name. */
+export default function NewsletterForm({ light = true, compact = false, list = "newsletter" }: { light?: boolean; compact?: boolean; list?: "newsletter" | "bhajan" }) {
+  const bhajan = list === "bhajan";
+  const [name, setName] = useState("");
   const [state, setState] = useState<State>("idle");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -47,7 +50,7 @@ export default function NewsletterForm({ light = true, compact = false }: { ligh
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, company: fd.get("company") }),
+        body: JSON.stringify({ email, name: bhajan ? name : undefined, list, company: fd.get("company") }),
       });
       const json = (await res.json()) as { ok: boolean; reason?: string };
       if (json.ok) {
@@ -78,7 +81,7 @@ export default function NewsletterForm({ light = true, compact = false }: { ligh
             </span>
             <p className="text-sm">
               <span className="block font-semibold">You&apos;re nearly subscribed</span>
-              We sent a confirmation link to {email}. Open it to start receiving the newsletter.
+              We sent a confirmation link to {email}. {bhajan ? "Open it and you\u2019ll hear about every Bhajan Jam." : "Open it to start receiving the newsletter."}
             </p>
           </motion.div>
         ) : state === "not-configured" ? (
@@ -96,12 +99,27 @@ export default function NewsletterForm({ light = true, compact = false }: { ligh
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <label htmlFor="nl-email" className={compact ? "sr-only" : "mb-2 block text-sm font-semibold"}>
-              Get the newsletter, twice a month
+            {bhajan && (
+              <>
+                <label htmlFor="bj-name" className="mb-2 block text-sm font-semibold">Your first name</label>
+                <input
+                  id="bj-name"
+                  type="text"
+                  autoComplete="given-name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="First name"
+                  maxLength={80}
+                  className={`mb-4 w-full rounded-full px-4 py-3 outline-none ring-1 transition-shadow focus:ring-2 ${field}`}
+                />
+              </>
+            )}
+            <label htmlFor={bhajan ? "bj-email" : "nl-email"} className={compact ? "sr-only" : "mb-2 block text-sm font-semibold"}>
+              {bhajan ? "Your email" : "Get the newsletter, twice a month"}
             </label>
             <div className="flex gap-2">
               <input
-                id="nl-email"
+                id={bhajan ? "bj-email" : "nl-email"}
                 type="email"
                 inputMode="email"
                 autoComplete="email"
@@ -120,6 +138,8 @@ export default function NewsletterForm({ light = true, compact = false }: { ligh
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink" aria-hidden />
                     <span className="sr-only">Subscribing</span>
                   </>
+                ) : bhajan ? (
+                  "Notify me"
                 ) : (
                   "Subscribe"
                 )}
