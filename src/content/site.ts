@@ -222,11 +222,11 @@ export const highlights = [
     key: "bhajan",
     name: "Bhajan Jamming",
     devanagari: "भजन संध्या",
-    when: "Dates on the WhatsApp channel",
+    when: "Dates by email and on WhatsApp",
     body: "An open night of bhajans with harmonium, dholak and tabla. Sing along, bring an instrument, or just sit back and soak it in.",
     image: "/img/p/highlights-bhajan-jamming-photo-1.webp",
     extra: ["/img/p/highlights-bhajan-jamming-photo-2.webp"],
-    actions: [{ label: "Get the next date", href: settings.social.whatsapp }],
+    actions: [{ label: "Get Bhajan Jam alerts", href: "/bhajan-jam" }],
   },
 ];
 

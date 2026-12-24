@@ -3,7 +3,7 @@ import { getStories } from "@/lib/stories";
 import type { MetadataRoute } from "next";
 
 const base = "https://bramptontrivenimandir.com";
-const routes = ["", "/visit", "/events", "/services", "/halls", "/learn", "/get-involved", "/stories", "/our-story", "/gallery", ...(features.world ? ["/world"] : [])];
+const routes = ["", "/visit", "/events", "/bhajan-jam", "/services", "/halls", "/learn", "/get-involved", "/stories", "/our-story", "/gallery", ...(features.world ? ["/world"] : [])];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = routes.map((r) => ({

@@ -43,7 +43,7 @@ function Sundarkand() {
           <div className="flex flex-wrap gap-3">
             {h.actions.map((a, i) => (
               <Magnetic key={a.label}>
-                <a href={a.href} target="_blank" rel="noreferrer" className={`btn ${i === 0 ? "btn-gold" : "btn-ghost-light"}`}>
+                <a href={a.href} {...(a.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className={`btn ${i === 0 ? "btn-gold" : "btn-ghost-light"}`}>
                   {a.label}
                 </a>
               </Magnetic>
@@ -97,7 +97,7 @@ function BhajanJam() {
           <p className="t-lede mt-6 max-w-lg text-ink/85">{h.body}</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <a href={h.actions[0].href} target="_blank" rel="noreferrer" className="btn btn-ink">
+          <a href={h.actions[0].href} {...(h.actions[0].href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="btn btn-ink">
             {h.actions[0].label}
           </a>
           <span className="text-sm text-ink/70">{h.when}</span>
