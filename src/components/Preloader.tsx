@@ -20,8 +20,10 @@ export default function Preloader() {
       (window as unknown as { __trivReady?: boolean }).__trivReady = true;
       window.dispatchEvent(new Event("triveni:ready"));
     };
-    // phones skip the veil: the page shows straight away
-    if (document.documentElement.classList.contains("lite") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+    // phones, and every page but home, skip the veil: the page shows straight away
+    // (CSS hides it before the first paint, see .preloader in globals.css)
+    const html = document.documentElement;
+    if (html.classList.contains("lite") || html.classList.contains("no-veil") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
 
     let loaded = 0;
     let shown = 0;

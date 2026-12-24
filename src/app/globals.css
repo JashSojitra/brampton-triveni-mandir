@@ -277,6 +277,16 @@ body {
 html.is-loading {
   overflow: hidden;
 }
+/* the veil is server-rendered; hide it before the first paint where it is skipped,
+   so phones never wait on a blank screen while the page's code loads */
+html.lite .preloader,
+html.no-veil .preloader {
+  display: none;
+}
+html.lite.is-loading,
+html.no-veil.is-loading {
+  overflow: visible;
+}
 
 /* page to page: a screen-sized veil lifts off the new page (cheap: one viewport layer) */
 .page-veil {
