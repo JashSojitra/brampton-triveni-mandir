@@ -65,7 +65,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative isolate block whitespace-nowrap rounded-full px-3 py-2 text-base font-semibold transition-colors ${
+                    className={`relative isolate block whitespace-nowrap rounded-full px-2 py-2 text-[15px] font-semibold transition-colors xl:px-3 xl:text-base ${
                       light ? (active ? "text-ink" : "text-ivory/90 hover:text-gold") : active ? "text-ivory" : "text-ink/85 hover:text-terra-deep"
                     }`}
                   >
