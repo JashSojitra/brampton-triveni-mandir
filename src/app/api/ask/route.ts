@@ -87,7 +87,6 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: 300,
-        temperature: 0,
         system: [{ type: "text", text: `${HELPDESK_RULES}\n\n<mandir_information>\n${await knowledgeText()}\n</mandir_information>`, cache_control: { type: "ephemeral" } }],
         messages,
       }),
