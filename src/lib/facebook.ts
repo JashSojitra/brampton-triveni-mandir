@@ -75,6 +75,8 @@ export type GalleryEvent = {
   /** total photos in the album, when Facebook says (the strip only shows the first few) */
   count?: number;
   photos: GalleryPhoto[];
+  /** copied into the site's own storage, so it no longer needs Instagram */
+  saved?: boolean;
 };
 
 type FbAlbum = { id: string; name?: string; link?: string; created_time?: string; updated_time?: string; count?: number; photos?: { data?: FbPhoto[] } };
@@ -179,7 +181,11 @@ export async function getAllGalleryEvents(): Promise<GalleryResult> {
   cacheTag("stories");
 
   const { instagramEvents } = await import("./instagram");
-  const [fb, ig] = await Promise.all([facebookEvents(), instagramEvents()]);
+  const { savedAlbums } = await import("./gallery-archive");
+  const [fb, igLive, saved] = await Promise.all([facebookEvents(), instagramEvents(), savedAlbums()]);
+  // a saved copy replaces the live one
+  const savedIds = new Set(saved.map((e) => e.id));
+  const ig = [...saved, ...igLive.filter((e) => !savedIds.has(e.id))];
   if (fb.length || ig.length) {
     // both can carry the same event; keep one per title and day
     const seen = new Set<string>();
@@ -191,7 +197,8 @@ export async function getAllGalleryEvents(): Promise<GalleryResult> {
         seen.add(key);
         return true;
       })
-      .slice(0, 30);
+      // live albums are the newest 30; saved albums all stay
+      .filter((e, i) => e.saved || i < 60);
     return { events, source: fb.length ? "facebook" : "instagram" };
   }
 

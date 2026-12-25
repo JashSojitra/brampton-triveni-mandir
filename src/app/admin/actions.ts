@@ -507,3 +507,38 @@ export async function resetInstagramReminder(): Promise<Result> {
     return `Reset. Next check on ${due}.`;
   });
 }
+
+export async function saveInstagramAlbum(id: string): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("editor");
+    const { saveInstagramPost } = await import("@/lib/gallery-archive");
+    const r = await saveInstagramPost(id, me.name);
+    await audit(me, "gallery.save", `ig-${id}`);
+    updateTag("gallery-source");
+    updateTag("gallery");
+    return `Saved "${r.title}" (${r.photos} photos).`;
+  });
+}
+
+export async function loadInstagramPage(after?: string) {
+  await requireRole("editor");
+  const { listInstagramPosts } = await import("@/lib/gallery-archive");
+  try {
+    return { ok: true as const, ...(await listInstagramPosts(after)) };
+  } catch (e) {
+    return { ok: false as const, message: e instanceof Error ? e.message : "Couldn't reach Instagram.", posts: [], next: null };
+  }
+}
+
+export async function renameGalleryAlbum(id: string, title: string): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("editor");
+    if (!title.trim()) throw new Error("Add a title.");
+    const { renameSavedAlbum } = await import("@/lib/gallery-archive");
+    await renameSavedAlbum(id, title);
+    await audit(me, "gallery.rename", id);
+    updateTag("gallery-source");
+    updateTag("gallery");
+    return "Renamed.";
+  });
+}

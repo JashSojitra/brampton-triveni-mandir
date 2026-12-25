@@ -4,7 +4,8 @@ import GalleryAdmin from "@/components/admin/GalleryAdmin";
 import { getAllGalleryEvents, hiddenGalleryIds } from "@/lib/facebook";
 import { instagramStatus } from "@/lib/instagram";
 import ConnectionCard from "@/components/admin/ConnectionCard";
-import { h1 } from "@/components/admin/ui";
+import Link from "next/link";
+import { h1, btn } from "@/components/admin/ui";
 
 export const metadata = { title: "Gallery" };
 
@@ -23,8 +24,12 @@ export default function Page() {
                   : "Albums appear here once the Instagram connection is working."}
               </p>
               <ConnectionCard ig={ig} />
+              <div className="mb-8 flex flex-wrap items-center gap-3">
+                <Link href="/admin/gallery/import" className={`${btn} btn-gold`}>Add older posts from Instagram</Link>
+                <span className="text-sm text-ink/65">The gallery picks up new posts by itself. Use this for anything from past years.</span>
+              </div>
               <GalleryAdmin
-                albums={events.map((e) => ({ id: e.id, title: e.title, date: e.date ?? null, count: e.count ?? e.photos.length, cover: e.photos[0]?.thumb ?? e.photos[0]?.src ?? "", link: e.link ?? null }))}
+                albums={events.map((e) => ({ id: e.id, title: e.title, date: e.date ?? null, count: e.count ?? e.photos.length, cover: e.photos[0]?.thumb ?? e.photos[0]?.src ?? "", link: e.link ?? null, saved: Boolean(e.saved) }))}
                 hidden={hidden}
               />
             </>

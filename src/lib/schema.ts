@@ -113,6 +113,17 @@ CREATE TABLE IF NOT EXISTS knowledge (
   updated_at timestamptz NOT NULL DEFAULT now(),
   updated_by text
 );
+CREATE TABLE IF NOT EXISTS gallery_albums (
+  id text PRIMARY KEY,
+  title text NOT NULL CHECK (length(title) BETWEEN 1 AND 200),
+  event_date timestamptz,
+  link text,
+  photos jsonb NOT NULL DEFAULT '[]',
+  source text NOT NULL DEFAULT 'instagram',
+  saved_at timestamptz NOT NULL DEFAULT now(),
+  saved_by text
+);
+CREATE INDEX IF NOT EXISTS gallery_albums_date ON gallery_albums (event_date DESC);
 `;
 
 // Bump this to swap the stored flyers for the bundled ones once (anything added in /admin is kept).
@@ -167,7 +178,7 @@ async function seed() {
 }
 
 // Bump when the tables change. While it matches, startup is one quick query instead of a full check.
-const SCHEMA_VERSION = "5";
+const SCHEMA_VERSION = "6";
 
 async function migrate() {
   const ready = await q<{ s: string | null; c: string | null }>(
