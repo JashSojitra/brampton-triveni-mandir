@@ -5,6 +5,7 @@ import { counts, listPopups } from "@/lib/admin-data";
 import { atLeast } from "@/lib/staff";
 import { torontoToday } from "@/lib/content";
 import { card, h1 } from "@/components/admin/ui";
+import { instagramStatus } from "@/lib/instagram";
 
 export const metadata = { title: "Overview" };
 
@@ -13,7 +14,7 @@ export default function Page() {
     <Suspense fallback={<AdminLoading />}>
       <Gate min="editor">
         {async (me) => {
-          const [c, popups] = await Promise.all([counts(), listPopups()]);
+          const [c, popups, ig] = await Promise.all([counts(), listPopups(), instagramStatus()]);
           const today = torontoToday();
           const live = popups.find((p) => p.active && (!p.ends_on || p.ends_on >= today));
           const tiles = [
@@ -25,6 +26,15 @@ export default function Page() {
             <>
               <h1 className={h1}>Namaste, {me.name.split(" ")[0]}</h1>
               <p className="mt-2 text-ink/70">Changes you save here show on the website straight away.</p>
+
+              {ig.connected && ig.needsRenewal && (
+                <div role="alert" className="mt-6 rounded-2xl bg-gold/20 p-5 ring-1 ring-gold/60">
+                  <p className="font-semibold">The Instagram connection for the gallery needs renewing</p>
+                  <p className="mt-1 text-sm text-ink/75">
+                    {ig.lastError ? "Instagram stopped accepting the key." : `It runs out in ${ig.daysLeft} days.`} Ask Jash to generate a new Instagram key and paste it into Vercel as IG_TOKEN. The gallery keeps showing the last photos until then.
+                  </p>
+                </div>
+              )}
 
               <div className="mt-8 grid gap-3 sm:grid-cols-3">
                 {tiles.map((t) => (

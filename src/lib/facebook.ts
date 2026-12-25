@@ -29,7 +29,7 @@ export async function getGalleryPhotos(limit = 24): Promise<{ photos: GalleryPho
 
   if (pageId && token) {
     try {
-      const url = new URL(`https://graph.facebook.com/v21.0/${pageId}/photos`);
+      const url = new URL(`https://graph.facebook.com/v27.0/${pageId}/photos`);
       url.searchParams.set("type", "uploaded");
       url.searchParams.set("fields", "name,link,created_time,images");
       url.searchParams.set("limit", String(limit));
@@ -98,7 +98,7 @@ function titleFrom(message?: string) {
 async function graph<T>(path: string, params: Record<string, string>): Promise<T | null> {
   const token = process.env.FB_PAGE_TOKEN;
   if (!token) return null;
-  const url = new URL(`https://graph.facebook.com/v21.0/${path}`);
+  const url = new URL(`https://graph.facebook.com/v27.0/${path}`);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   url.searchParams.set("access_token", token);
   try {
@@ -167,14 +167,28 @@ async function facebookEvents(): Promise<GalleryEvent[]> {
  * The Gallery page, grouped by event. Facebook when its key is set (refreshed every hour);
  * until then the photo stories written in /admin, then the bundled photos.
  */
-export async function getGalleryEvents(): Promise<{ events: GalleryEvent[]; source: "facebook" | "stories" | "local" }> {
+export async function getGalleryEvents(): Promise<{ events: GalleryEvent[]; source: "facebook" | "instagram" | "stories" | "local" }> {
   "use cache";
   cacheLife("hours");
   cacheTag("gallery");
   cacheTag("stories");
 
-  const fb = await facebookEvents();
-  if (fb.length) return { events: fb, source: "facebook" };
+  const { instagramEvents } = await import("./instagram");
+  const [fb, ig] = await Promise.all([facebookEvents(), instagramEvents()]);
+  if (fb.length || ig.length) {
+    // both can carry the same event; keep one per title and day
+    const seen = new Set<string>();
+    const events = [...fb, ...ig]
+      .sort((x, y) => (y.date ?? "").localeCompare(x.date ?? ""))
+      .filter((e) => {
+        const key = `${e.title.toLowerCase().slice(0, 24)}|${(e.date ?? "").slice(0, 10)}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .slice(0, 30);
+    return { events, source: fb.length ? "facebook" : "instagram" };
+  }
 
   const { getStories } = await import("./stories");
   const stories = (await getStories())
