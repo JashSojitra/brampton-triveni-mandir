@@ -28,7 +28,7 @@ export const imageGroups: ImageGroup[] = [
       { src: "/img/approach/back.webp", label: "Sky and land", where: ["Home opening scene"], note: "Wide landscape, about 16:9." },
       { src: "/img/approach/mandir.webp", label: "Mandir building cut-out", where: ["Home opening scene"], note: "Needs a see-through background (PNG or WebP)." },
       { src: "/img/approach/fore.webp", label: "Foreground strip", where: ["Home opening scene"], note: "A thin, wide strip with a see-through top." },
-      { src: "/img/p/opening-hall-seen-through-the-window.webp", label: "The hall, seen through the window", where: ["Home opening, after the zoom"] },
+      { src: "/img/p/opening-hall-kirtan.webp", label: "The hall during kirtan, seen through the window", where: ["Home opening, after the zoom"] },
     ],
   },
   {

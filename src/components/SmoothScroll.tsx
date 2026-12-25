@@ -21,13 +21,34 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
     if (window.location.hash) return;
     const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-    lenis?.scrollTo(0, { immediate: true, force: true });
-    window.scrollTo(0, 0);
+    const top = () => {
+      // stop any leftover wheel momentum first, or it carries the new page back down
+      lenis?.stop();
+      lenis?.scrollTo(0, { immediate: true, force: true });
+      lenis?.start();
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    };
+    top();
+    // the new page can still be swapping in (and growing) for a moment, so check again
+    let moved = false;
+    const mark = () => (moved = true);
+    window.addEventListener("wheel", mark, { passive: true, once: true });
+    window.addEventListener("touchstart", mark, { passive: true, once: true });
+    const timers = [50, 200, 500].map((ms) => window.setTimeout(() => !moved && window.scrollY > 0 && top(), ms));
     requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
+      if (!moved) top();
       ScrollTrigger.refresh();
     });
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("wheel", mark);
+      window.removeEventListener("touchstart", mark);
+    };
   }, [pathname]);
+
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  }, []);
 
   useEffect(() => {
     // phones scroll natively; smoothing only helps mouse wheels on capable computers
