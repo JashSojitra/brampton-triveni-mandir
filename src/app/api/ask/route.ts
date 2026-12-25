@@ -89,7 +89,9 @@ export async function POST(request: Request) {
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 300,
+        // short factual answers: no thinking, and room for Gurmukhi and Gujarati, which take more tokens
+        max_tokens: 600,
+        thinking: { type: "disabled" },
         system: [{ type: "text", text: `${HELPDESK_RULES}\n\n<mandir_information>\n${await knowledgeText()}\n</mandir_information>`, cache_control: { type: "ephemeral" } }],
         messages,
       }),
