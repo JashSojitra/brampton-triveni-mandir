@@ -24,7 +24,7 @@ export default function Page() {
               </p>
               <ConnectionCard ig={ig} />
               <GalleryAdmin
-                albums={events.map((e) => ({ id: e.id, title: e.title, date: e.date ?? null, count: e.count ?? e.photos.length, cover: e.photos[0]?.src ?? "", link: e.link ?? null }))}
+                albums={events.map((e) => ({ id: e.id, title: e.title, date: e.date ?? null, count: e.count ?? e.photos.length, cover: e.photos[0]?.thumb ?? e.photos[0]?.src ?? "", link: e.link ?? null }))}
                 hidden={hidden}
               />
             </>

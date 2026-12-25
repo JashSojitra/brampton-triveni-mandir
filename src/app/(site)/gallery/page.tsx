@@ -19,7 +19,7 @@ export default async function GalleryPage() {
       <RiverThread>
         <section aria-label="Photos by event" className="bg-ivory py-24 md:py-32">
           <div className={wrapCls}>
-            <EventGallery events={events} />
+            <EventGallery events={events.map((e) => ({ ...e, photos: e.photos.map(({ src, thumb, caption, link }) => ({ src, thumb, caption, link })) }))} />
           </div>
         </section>
       </RiverThread>
