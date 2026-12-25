@@ -62,3 +62,131 @@ export async function getGalleryPhotos(limit = 24): Promise<{ photos: GalleryPho
 
   return { photos: fallbackGallery.map((src) => ({ src })), source: "local" };
 }
+
+export type GalleryEvent = {
+  id: string;
+  title: string;
+  /** ISO date, used for sorting, the year filter and the date line */
+  date?: string;
+  link?: string;
+  linkLabel?: string;
+  /** total photos in the album, when Facebook says (the strip only shows the first few) */
+  count?: number;
+  photos: GalleryPhoto[];
+};
+
+type FbAlbum = { id: string; name?: string; link?: string; created_time?: string; updated_time?: string; count?: number; photos?: { data?: FbPhoto[] } };
+type FbAttachment = { media_type?: string; media?: { image?: { src: string; width: number; height: number } }; subattachments?: { data?: FbAttachment[] } };
+type FbPost = { id: string; message?: string; created_time?: string; permalink_url?: string; attachments?: { data?: FbAttachment[] } };
+
+// Facebook's own automatic albums hold mixed photos, so they don't count as events
+const SYSTEM_ALBUMS = /^(profile pictures|cover photos|timeline photos|mobile uploads|untitled album|instagram photos)$/i;
+
+const pickImage = (images: FbImage[] = []) => {
+  const sorted = [...images].sort((a, b) => a.width - b.width);
+  return sorted.find((i) => i.width >= 1000) ?? sorted[sorted.length - 1];
+};
+
+/** First line of a post, tidied into a title. */
+function titleFrom(message?: string) {
+  const line = message?.split("\n").map((l) => l.trim()).find(Boolean);
+  if (!line) return null;
+  const clean = line.replace(/[#@]\S+/g, "").replace(/\s+/g, " ").trim();
+  return clean.length > 90 ? `${clean.slice(0, 87).trimEnd()}…` : clean || null;
+}
+
+async function graph<T>(path: string, params: Record<string, string>): Promise<T | null> {
+  const token = process.env.FB_PAGE_TOKEN;
+  if (!token) return null;
+  const url = new URL(`https://graph.facebook.com/v21.0/${path}`);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  url.searchParams.set("access_token", token);
+  try {
+    const res = await fetch(url);
+    if (!res.ok) {
+      console.error("facebook:", path, res.status);
+      return null;
+    }
+    return (await res.json()) as T;
+  } catch (e) {
+    console.error("facebook:", path, e);
+    return null;
+  }
+}
+
+/** Albums and multi-photo posts from the Facebook Page, one group per event, newest first. */
+async function facebookEvents(): Promise<GalleryEvent[]> {
+  const pageId = process.env.FB_PAGE_ID;
+  if (!pageId || !process.env.FB_PAGE_TOKEN) return [];
+  const [albums, posts] = await Promise.all([
+    graph<{ data?: FbAlbum[] }>(`${pageId}/albums`, {
+      fields: "name,link,created_time,updated_time,count,photos.limit(12){images,name,link,created_time}",
+      limit: "40",
+    }),
+    graph<{ data?: FbPost[] }>(`${pageId}/posts`, {
+      fields: "message,created_time,permalink_url,attachments{media_type,media,subattachments.limit(12){media_type,media}}",
+      limit: "40",
+    }),
+  ]);
+
+  const events: GalleryEvent[] = [];
+  for (const a of albums?.data ?? []) {
+    if (!a.name || SYSTEM_ALBUMS.test(a.name.trim())) continue;
+    const photos = (a.photos?.data ?? [])
+      .map((p) => {
+        const img = pickImage(p.images);
+        return img ? { src: img.source, width: img.width, height: img.height, caption: titleFrom(p.name) ?? undefined, link: p.link } : null;
+      })
+      .filter(Boolean) as GalleryPhoto[];
+    if (photos.length) events.push({ id: `a-${a.id}`, title: a.name.trim(), date: a.created_time, link: a.link, linkLabel: "Full album on Facebook", count: a.count, photos });
+  }
+  for (const p of posts?.data ?? []) {
+    const title = titleFrom(p.message);
+    if (!title) continue;
+    const media = (p.attachments?.data ?? []).flatMap((a) => (a.subattachments?.data?.length ? a.subattachments.data : [a]));
+    const photos = media
+      .filter((m) => m.media_type === "photo" && m.media?.image)
+      .map((m) => ({ src: m.media!.image!.src, width: m.media!.image!.width, height: m.media!.image!.height, link: p.permalink_url }));
+    // a single photo is usually a flyer or a notice, not an event
+    if (photos.length >= 2) events.push({ id: `p-${p.id}`, title, date: p.created_time, link: p.permalink_url, linkLabel: "See the post", photos });
+  }
+
+  // an album and the post that announced it share their first photo; keep the album
+  const seen = new Set<string>();
+  return events
+    .sort((x, y) => (y.date ?? "").localeCompare(x.date ?? ""))
+    .filter((e) => {
+      const key = e.photos[0].src.split("?")[0];
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
+/**
+ * The Gallery page, grouped by event. Facebook when its key is set (refreshed every hour);
+ * until then the photo stories written in /admin, then the bundled photos.
+ */
+export async function getGalleryEvents(): Promise<{ events: GalleryEvent[]; source: "facebook" | "stories" | "local" }> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("gallery");
+  cacheTag("stories");
+
+  const fb = await facebookEvents();
+  if (fb.length) return { events: fb, source: "facebook" };
+
+  const { getStories } = await import("./stories");
+  const stories = (await getStories())
+    .map((s) => {
+      const photos: GalleryPhoto[] = [
+        ...(s.cover ? [{ src: s.cover.url, width: s.cover.w, height: s.cover.h }] : []),
+        ...s.photos.map((p) => ({ src: p.url, width: p.w, height: p.h, caption: p.caption })),
+      ];
+      return { id: `s-${s.id}`, title: s.title, date: s.eventDate ?? undefined, link: `/stories/${s.slug}`, linkLabel: "Read the story", photos } satisfies GalleryEvent;
+    })
+    .filter((e) => e.photos.length > 0);
+  if (stories.length) return { events: stories, source: "stories" };
+
+  return { events: [{ id: "local", title: "Moments from the Mandir", photos: fallbackGallery.map((src) => ({ src })) }], source: "local" };
+}
