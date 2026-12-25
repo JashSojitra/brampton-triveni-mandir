@@ -18,6 +18,8 @@ export function authOptions() {
   return {
     appName: "Brampton Triveni Mandir",
     baseURL: baseURL(),
+    // both addresses work while the domain moves (and the vercel.app one stays as a backup)
+    trustedOrigins: ["https://bramptontrivenimandir.com", "https://www.bramptontrivenimandir.com", "https://brampton-triveni-mandir.vercel.app"],
     secret: process.env.BETTER_AUTH_SECRET,
     database: pool(),
     socialProviders: {
