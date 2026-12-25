@@ -48,8 +48,10 @@ export async function POST(request: Request) {
 
   let question = "";
   let history: Turn[] = [];
+  let lang: string | null = null;
   try {
-    const body = (await request.json()) as { question?: string; history?: Turn[] };
+    const body = (await request.json()) as { question?: string; history?: Turn[]; lang?: string };
+    lang = ({ hi: "Hindi", gu: "Gujarati", pa: "Punjabi" } as Record<string, string>)[body.lang ?? ""] ?? null;
     question = (body.question ?? "").trim().slice(0, 300);
     history = (body.history ?? []).filter((t) => (t.role === "user" || t.role === "assistant") && typeof t.text === "string").slice(-4);
   } catch {
@@ -75,7 +77,8 @@ export async function POST(request: Request) {
 
   const messages = [
     ...history.map((t) => ({ role: t.role, content: t.text.slice(0, 600) })),
-    { role: "user" as const, content: question },
+    // a language chosen with the buttons wins over the keyboard the visitor typed with
+    { role: "user" as const, content: lang ? `${question}\n\n<reply_language>${lang}</reply_language>` : question },
   ];
   // the conversation must start with the visitor
   while (messages.length && messages[0].role !== "user") messages.shift();

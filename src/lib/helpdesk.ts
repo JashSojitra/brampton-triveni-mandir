@@ -29,6 +29,15 @@ export const LANGS: { id: Lang; label: string }[] = [
 
 /** The script someone typed in tells us their language. Latin text means English, unless the
  *  visitor picked a language with the buttons (then romanised Hindi etc. still gets that language). */
+/** Hindi, Gujarati or Punjabi typed in English letters ("aarti kab hai"). These go to the AI, which reads them better than the script. */
+export function looksTransliterated(text: string) {
+  const words = text.toLowerCase().match(/[a-z]+/g) ?? [];
+  const hits = words.filter((w) =>
+    /^(hai|hain|kab|kya|kaise|kitne|kitna|baje|kahan|kaha|mujhe|hum|aap|kar|karna|chahiye|milega|hoga|nahi|nahin|che|chhe|ketla|kyare|kya|kem|shu|tame|mane|kithe|kidda|milda|langar|kiddan|ki|haan|ji|tusi|sanu|vich|da|di|de|vage|samay|puja|karvi|aarti|kripya|bataiye|batao)$/.test(w),
+  ).length;
+  return words.length > 0 && hits >= 2 && hits / words.length >= 0.3;
+}
+
 export function detectLang(text: string, current: Lang, picked: boolean): Lang {
   if (/[઀-૿]/.test(text)) return "gu";
   if (/[਀-੿]/.test(text)) return "pa";

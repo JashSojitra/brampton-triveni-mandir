@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import type { WhatsOnItem } from "@/content/whatsOn";
-import { setLiveContent, answer, answerTopic, confidentAnswer, chips, detectLang, helloReply, LANGS, officeLinks, ui, type Lang, type Reply } from "@/lib/helpdesk";
+import { setLiveContent, answer, answerTopic, confidentAnswer, looksTransliterated, chips, detectLang, helloReply, LANGS, officeLinks, ui, type Lang, type Reply } from "@/lib/helpdesk";
 
 type Msg = { from: "me" | "desk"; reply: Reply; id: number };
 
@@ -106,7 +106,8 @@ export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; cla
   /** Typed questions go to the AI when it's switched on; otherwise, or on any problem, the scripted answer. */
   const askServer = async (q: string, l: Lang) => {
     // clear, simple questions get the scripted answer straight away, with no AI call
-    const quick = confidentAnswer(q, l);
+    // typed in English letters but not English, or a language chosen above: let the AI read it
+    const quick = looksTransliterated(q) ? null : confidentAnswer(q, l);
     if (quick) return push(q, quick);
     setMsgs((m) => [...m, { from: "me", reply: { text: q }, id: nextId.current++ }]);
     setTyping(true);
@@ -115,7 +116,7 @@ export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; cla
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 12000);
-      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history }), signal: ctrl.signal });
+      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history, lang: l }), signal: ctrl.signal });
       clearTimeout(timer);
       const data = (await res.json()) as { mode: "ai" | "scripted"; text?: string };
       if (data.mode === "ai" && data.text) {
