@@ -54,6 +54,7 @@ const allNav = [
   { label: "Learn", href: "/learn", hint: "Music, Dance, Language, Yoga" },
   { label: "Get Involved", href: "/get-involved", hint: "Donate, Sponsor, Volunteer" },
   { label: "Stories", href: "/stories", hint: "Festivals and Celebrations, in Photos" },
+  { label: "Gallery", href: "/gallery", hint: "Photos from Programs and Festivals" },
   { label: "Our Story", href: "/our-story", hint: "The Three Sangams" },
   { label: "3D World", href: "/world", hint: "Walk the Mandir, the Sangam and the Murti" },
 ];
