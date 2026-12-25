@@ -307,7 +307,7 @@ export default function Opening() {
 
         {/* the window into the mandir */}
         <div className="portal absolute inset-0 overflow-hidden opacity-0" style={{ clipPath: "inset(50%)" }} aria-hidden>
-          <Image src="/img/p/opening-hall-seen-through-the-window.webp" alt="" fill sizes="100vw" className="object-cover" />
+          <Image src="/img/p/opening-hall-kirtan.webp" alt="" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-night/10" />
         </div>
 

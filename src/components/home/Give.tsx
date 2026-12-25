@@ -28,11 +28,17 @@ export default function Give() {
             <ol className="mt-6 space-y-2 text-sm text-ivory/75">
               <li><span className="mr-2 font-display text-gold">1</span>Copy the email above</li>
               <li><span className="mr-2 font-display text-gold">2</span>Send an Interac e-Transfer from your bank app</li>
-              <li><span className="mr-2 font-display text-gold">3</span>Email the donations team your full name and address for a receipt</li>
+              <li><span className="mr-2 font-display text-gold">3</span>For a tax receipt, email the office your full name and address, or call reception</li>
             </ol>
-            <a href={`mailto:${settings.donationsEmail}?subject=Donation%20to%20Brampton%20Triveni%20Mandir`} className="btn btn-gold mt-6">
-              Email the donations team
-            </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={`mailto:${settings.email}?subject=${encodeURIComponent("Donation receipt")}`} className="btn btn-gold">
+                Email {settings.email}
+              </a>
+              <a href={settings.phoneHref} className="btn btn-ghost-light">
+                Call {settings.phone}
+              </a>
+            </div>
+            <p className="mt-4 text-sm text-ivory/65">Questions about a donation go to the office too.</p>
           </div>
 
           {/* Sponsor */}
