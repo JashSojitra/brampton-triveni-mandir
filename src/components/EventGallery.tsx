@@ -65,11 +65,11 @@ export default function EventGallery({ events }: { events: GalleryEvent[] }) {
             <li key={ev.id}>
               <button type="button" onClick={() => setAlbum(ev)} className="group block w-full text-left" aria-label={`Open album: ${ev.title}, ${total} photos`}>
                 <div className="grid aspect-[4/3] grid-cols-3 grid-rows-2 gap-1.5 overflow-hidden rounded-[1.2rem] bg-sand">
-                  {a && <img src={a.src} alt="" loading="lazy" className={`h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-river)] group-hover:scale-[1.04] ${b ? "col-span-2 row-span-2" : "col-span-3 row-span-2"}`} />}
-                  {b && <img src={b.src} alt="" loading="lazy" className={`h-full w-full object-cover ${c ? "" : "row-span-2"}`} />}
+                  {a && <img src={a.thumb ? a.thumb.replace("w=640", "w=960") : a.src} alt="" loading="lazy" decoding="async" className={`h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-river)] group-hover:scale-[1.04] ${b ? "col-span-2 row-span-2" : "col-span-3 row-span-2"}`} />}
+                  {b && <img src={b.thumb ? b.thumb.replace("w=640", "w=480") : b.src} alt="" loading="lazy" decoding="async" className={`h-full w-full object-cover ${c ? "" : "row-span-2"}`} />}
                   {c && (
                     <span className="relative block h-full w-full">
-                      <img src={c.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      <img src={c.thumb ? c.thumb.replace("w=640", "w=480") : c.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                       {total > 3 && <span className="absolute inset-0 grid place-items-center bg-night/55 font-semibold text-ivory">+{total - 3}</span>}
                     </span>
                   )}
@@ -136,7 +136,7 @@ export default function EventGallery({ events }: { events: GalleryEvent[] }) {
                 {album.photos.map((p, i) => (
                   <li key={p.src + i} className="break-inside-avoid">
                     <button type="button" onClick={() => setPhoto(i)} className="block w-full overflow-hidden rounded-xl bg-sand" aria-label={`Open photo ${i + 1} of ${album.photos.length}`}>
-                      <img src={p.src} alt={p.caption ?? ""} loading="lazy" className="block w-full transition-transform duration-700 hover:scale-[1.03]" />
+                      <img src={p.thumb ?? p.src} alt={p.caption ?? ""} loading="lazy" decoding="async" className="block w-full" />
                     </button>
                   </li>
                 ))}

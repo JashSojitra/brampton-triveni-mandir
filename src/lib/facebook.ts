@@ -3,6 +3,8 @@ import { fallbackGallery } from "@/content/site";
 
 export type GalleryPhoto = {
   src: string;
+  /** a small copy for grids; falls back to src */
+  thumb?: string;
   width?: number;
   height?: number;
   caption?: string;
@@ -229,4 +231,11 @@ export async function getGalleryEvents(): Promise<GalleryResult> {
   const [all, hidden] = await Promise.all([getAllGalleryEvents(), hiddenGalleryIds()]);
   const skip = new Set(hidden);
   return { ...all, events: all.events.filter((e) => !skip.has(e.id)) };
+}
+
+/** Instagram photo IDs mapped to their current (signed, changing) CDN address, for the /ig image route. */
+export async function instagramPhotoUrl(id: string): Promise<string | null> {
+  const { events } = await getAllGalleryEvents();
+  for (const e of events) for (const p of e.photos) if ((p as GalleryPhoto & { igId?: string }).igId === id) return (p as GalleryPhoto & { origin?: string }).origin ?? null;
+  return null;
 }

@@ -78,7 +78,7 @@ export async function instagramStatus() {
   };
 }
 
-type IgChild = { media_type: string; media_url?: string; thumbnail_url?: string };
+type IgChild = { id?: string; media_type: string; media_url?: string; thumbnail_url?: string };
 type IgMedia = IgChild & { id: string; caption?: string; permalink?: string; timestamp?: string; children?: { data?: IgChild[] } };
 
 // posts that announce something coming up are flyers, not photos from an event
@@ -107,7 +107,7 @@ export async function instagramEvents(): Promise<GalleryEvent[]> {
   const token = await instagramToken();
   if (!token) return [];
   try {
-    const fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}";
+    const fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}";
     // Instagram-login keys use graph.instagram.com; Meta system-user keys use graph.facebook.com with the account ID
     const base = token.startsWith("IG") ? `${API}/me/media` : `https://graph.facebook.com/v27.0/${process.env.IG_USER_ID ?? "17841448850773560"}/media`;
     const res = await fetch(`${base}?fields=${fields}&limit=50&access_token=${encodeURIComponent(token)}`);
@@ -129,10 +129,11 @@ export async function instagramEvents(): Promise<GalleryEvent[]> {
       if (PROMO.test(m.caption?.split("\n")[0] ?? "")) continue;
       const title = titleFrom(m.caption);
       if (!title) continue;
+      // Instagram serves originals up to 4096 px; the site shows resized copies from /ig/<id>, cached for a year
       const photos: GalleryPhoto[] = (m.children?.data ?? [])
-        .map((c) => (c.media_type === "IMAGE" ? c.media_url : c.thumbnail_url))
-        .filter((src): src is string => Boolean(src))
-        .map((src) => ({ src, link: m.permalink }));
+        .map((c) => ({ id: c.id, origin: c.media_type === "IMAGE" ? c.media_url : c.thumbnail_url }))
+        .filter((c): c is { id: string; origin: string } => Boolean(c.id && c.origin))
+        .map((c) => ({ src: `/ig/${c.id}?w=1600`, thumb: `/ig/${c.id}?w=640`, igId: c.id, origin: c.origin, link: m.permalink }));
       if (photos.length >= 2) events.push({ id: `ig-${m.id}`, title, date: m.timestamp, link: m.permalink, linkLabel: "See it on Instagram", photos });
     }
     return events;
