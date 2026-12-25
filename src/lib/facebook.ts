@@ -167,10 +167,13 @@ async function facebookEvents(): Promise<GalleryEvent[]> {
  * The Gallery page, grouped by event. Facebook when its key is set (refreshed every hour);
  * until then the photo stories written in /admin, then the bundled photos.
  */
-export async function getGalleryEvents(): Promise<{ events: GalleryEvent[]; source: "facebook" | "instagram" | "stories" | "local" }> {
+type GalleryResult = { events: GalleryEvent[]; source: "facebook" | "instagram" | "stories" | "local" };
+
+/** Every album, including ones hidden in /admin/gallery. Refetched from Instagram and Facebook every hour. */
+export async function getAllGalleryEvents(): Promise<GalleryResult> {
   "use cache";
   cacheLife("hours");
-  cacheTag("gallery");
+  cacheTag("gallery-source");
   cacheTag("stories");
 
   const { instagramEvents } = await import("./instagram");
@@ -203,4 +206,27 @@ export async function getGalleryEvents(): Promise<{ events: GalleryEvent[]; sour
   if (stories.length) return { events: stories, source: "stories" };
 
   return { events: [{ id: "local", title: "Moments from the Mandir", photos: fallbackGallery.map((src) => ({ src })) }], source: "local" };
+}
+
+/** Album IDs hidden from the public gallery in /admin/gallery. */
+export async function hiddenGalleryIds(): Promise<string[]> {
+  const { hasDb, q } = await import("./db");
+  if (!hasDb) return [];
+  try {
+    const [row] = await q<{ value: string }>(`SELECT value FROM app_meta WHERE key = 'gallery_hidden'`);
+    const ids = row ? JSON.parse(row.value) : [];
+    return Array.isArray(ids) ? ids.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+/** The public Gallery page: every album except the hidden ones. */
+export async function getGalleryEvents(): Promise<GalleryResult> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("gallery");
+  const [all, hidden] = await Promise.all([getAllGalleryEvents(), hiddenGalleryIds()]);
+  const skip = new Set(hidden);
+  return { ...all, events: all.events.filter((e) => !skip.has(e.id)) };
 }
