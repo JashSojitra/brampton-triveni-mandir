@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import Halls from "@/components/home/Halls";
-import HallRequestForm from "@/components/HallRequestForm";
 import HallDetails from "@/components/HallDetails";
 import Accordion from "@/components/ui/Accordion";
 import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { settings } from "@/content/site";
 
+const HALL_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScaxne3ca_JML2TuWRNa2BiVJknAkARZIGkHjjNbEuhj8JVMg/viewform";
+
 export const metadata: Metadata = { title: "Hall Rentals", alternates: { canonical: "/halls" }, description: "Book Hall Kailash or Hall Vaikunth at Brampton Triveni Mandir for weddings, receptions, birthdays and cultural events, with catering and Panditji available." };
 
 const faqs = [
-  { q: "How much does a hall cost?", a: <>It depends on the date, the hall and what you&apos;d like included. Send a request below or call {settings.phone} and the bookings team will give you a quote.</> },
-  { q: "Which hall fits my event?", a: <>Hall Vaikunth is the larger hall (10,000 sq ft) with a full 48 ft stage and bride and groom suites, ideal for weddings, mandaps and shows. Hall Kailash (6,500 sq ft) is bright and open, with three portable stages, great for receptions, birthdays and dinners. Not sure? Choose &ldquo;Not sure yet&rdquo; in the request and we&apos;ll suggest one.</> },
+  { q: "How much does a hall cost?", a: <>It depends on the date, the hall and what you&apos;d like included. Fill out the booking form below, call {settings.phone} or email {settings.email}, and the bookings team will give you a quote.</> },
+  { q: "Which hall fits my event?", a: <>Hall Vaikunth is the larger hall (10,000 sq ft) with a full 48 ft stage and bride and groom suites, ideal for weddings, mandaps and shows. Hall Kailash (6,500 sq ft) is bright and open, with three portable stages, great for receptions, birthdays and dinners. Not sure? Ask the bookings team and they&apos;ll suggest one.</> },
   { q: "What are the event timings?", a: <>Events are booked in 5-hour slots. You can start as early as 7 am, and every event must finish by 8 pm.</> },
   { q: "When can decorators and suppliers set up?", a: <>They get up to 2 hours to set up. For a morning event, they can come the evening before from 6 to 8 pm. For a later event, they can start as early as 7 am. Setup that runs past 2 hours costs extra, unless the hall is free.</> },
   { q: "Can we bring outside catering?", a: <>Yes, as long as all food is strictly vegetarian and there is no alcohol. The mandir doesn&apos;t provide disposables or utensils for outside catering. Catering can also be arranged through the mandir.</> },
@@ -37,9 +38,23 @@ export default function HallsPage() {
         <section id="request" aria-labelledby="request-head" className="scroll-mt-20 bg-ivory py-24 md:py-32">
           <div className={`${wrapCls} grid gap-12 md:grid-cols-12`}>
             <div className="md:col-span-5">
-              <SectionHead id="request-head" deva="उत्सव भवन" title="Request a Date" lede="Three quick steps. We'll reply about availability and pricing." />
+              <SectionHead id="request-head" deva="उत्सव भवन" title="Request a Date" lede="Pick whichever is easiest. The bookings team will reply about availability and pricing." />
             </div>
-            <div className="md:col-span-7"><HallRequestForm /></div>
+            <ul className="grid gap-4 md:col-span-7">
+              {[
+                { title: "Fill out the booking form", body: "Share your date, hall and guest count in a short Google Form.", href: HALL_FORM, label: "Open the form", external: true, primary: true },
+                { title: "Call the office", body: `Talk to the bookings team at ${settings.phone}.`, href: settings.phoneHref, label: `Call ${settings.phone}` },
+                { title: "Send an email", body: `Write to ${settings.email} with your date and event.`, href: `mailto:${settings.email}?subject=${encodeURIComponent("Hall booking request")}`, label: "Email the office" },
+              ].map((o) => (
+                <li key={o.title} className="flex flex-col gap-4 rounded-3xl bg-sand p-6 ring-1 ring-ink/10 sm:flex-row sm:items-center sm:justify-between md:p-7">
+                  <div>
+                    <h3 className="font-display text-2xl">{o.title}</h3>
+                    <p className="mt-1 text-ink/75">{o.body}</p>
+                  </div>
+                  <a href={o.href} {...(o.external ? { target: "_blank", rel: "noreferrer" } : {})} className={`btn shrink-0 ${o.primary ? "btn-gold" : "btn-ink"}`}>{o.label}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
         <section aria-labelledby="halls-faq" className="bg-sand py-24 md:py-32">
