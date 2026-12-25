@@ -36,12 +36,13 @@ export async function instagramToken(): Promise<string | null> {
   let stored = await readStored();
   // first run, or a new key was pasted into Vercel: start from it
   if (seed && (!stored || stored.seed !== seed)) {
-    stored = { token: seed, seed, refreshedAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 60 * 86_400_000).toISOString() };
+    const expires = seed.startsWith("IG") ? new Date(Date.now() + 60 * 86_400_000).toISOString() : "never";
+    stored = { token: seed, seed, refreshedAt: new Date().toISOString(), expiresAt: expires };
     await writeStored(stored).catch(() => {});
   }
   if (!stored) return null;
 
-  if (days(Date.now() - Date.parse(stored.refreshedAt)) >= 20) {
+  if (stored.token.startsWith("IG") && days(Date.now() - Date.parse(stored.refreshedAt)) >= 20) {
     try {
       const res = await fetch(`${API}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(stored.token)}`);
       const j = (await res.json()) as { access_token?: string; expires_in?: number; error?: { message?: string } };
@@ -63,7 +64,7 @@ export async function instagramToken(): Promise<string | null> {
 export async function instagramStatus() {
   const s = await readStored();
   if (!s && !process.env.IG_TOKEN) return { connected: false as const };
-  const expiresAt = s?.expiresAt ?? null;
+  const expiresAt = s?.expiresAt && s.expiresAt !== "never" ? s.expiresAt : null;
   const daysLeft = expiresAt ? Math.floor(days(Date.parse(expiresAt) - Date.now())) : null;
   return { connected: true as const, daysLeft, lastError: s?.lastError ?? null, needsRenewal: Boolean(s?.lastError) || (daysLeft !== null && daysLeft < 14) };
 }
@@ -84,8 +85,10 @@ export async function instagramEvents(): Promise<GalleryEvent[]> {
   const token = await instagramToken();
   if (!token) return [];
   try {
-    const url = `${API}/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}&limit=50&access_token=${encodeURIComponent(token)}`;
-    const res = await fetch(url);
+    const fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}";
+    // Instagram-login keys use graph.instagram.com; Meta system-user keys use graph.facebook.com with the account ID
+    const base = token.startsWith("IG") ? `${API}/me/media` : `https://graph.facebook.com/v27.0/${process.env.IG_USER_ID ?? "17841448850773560"}/media`;
+    const res = await fetch(`${base}?fields=${fields}&limit=50&access_token=${encodeURIComponent(token)}`);
     if (!res.ok) {
       console.error("instagram: media", res.status);
       return [];
