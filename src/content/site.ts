@@ -149,13 +149,17 @@ export const halls = [
   {
     name: "Hall Kailash",
     devanagari: "कैलाश",
-    summary: "A bright, open hall for weddings, receptions and large dinners, with its own stage and projector screens.",
+    summary: "A bright, open hall for weddings, receptions and large dinners, with three portable stages you can set up your way.",
+    specs: { size: "88 ft x 90 ft", area: "6,500 sq ft", ceiling: "18 ft", stage: "3 portable stages, 8 ft x 4 ft each" },
+    floorPlan: "/img/halls/kailash-floor-plan.webp",
     images: ["/img/p/halls-hall-kailash-photo-1.webp", "/img/p/halls-hall-kailash-photo-2.webp", "/img/p/halls-hall-kailash-photo-3.webp"],
   },
   {
     name: "Hall Vaikunth",
     devanagari: "वैकुण्ठ",
-    summary: "Our lower-level hall with a full stage, made for mandaps, cultural shows and celebrations of every size.",
+    summary: "Our larger hall with a full stage and bride and groom suites, made for mandaps, cultural shows and celebrations of every size.",
+    specs: { size: "88 ft x 112 ft", area: "10,000 sq ft", ceiling: "18 ft", stage: "Full stage, 48 ft x 25 ft" },
+    floorPlan: "/img/halls/vaikunth-floor-plan.webp",
     images: ["/img/p/halls-hall-vaikunth-photo-1.webp", "/img/p/halls-hall-vaikunth-photo-2.webp", "/img/p/halls-hall-vaikunth-photo-3.webp"],
   },
 ];
@@ -164,7 +168,7 @@ export const hallAmenities = [
   "Catering",
   "Sound system",
   "Projector screens",
-  "Dressing rooms",
+  "Bride and groom suites",
   "Elevator access",
   "Shoe and coat room",
   "Panditji for your puja",
