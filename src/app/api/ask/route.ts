@@ -93,7 +93,12 @@ export async function POST(request: Request) {
       }),
       cache: "no-store",
     });
-    if (!res.ok) return Response.json({ mode: "scripted", reason: "provider" });
+    if (!res.ok) {
+      // log the status and Anthropic's error type (never the key) so problems are easy to spot in Vercel's logs
+      const err = (await res.json().catch(() => null)) as { error?: { type?: string; message?: string } } | null;
+      console.error("helpdesk provider error", res.status, err?.error?.type, err?.error?.message?.slice(0, 200));
+      return Response.json({ mode: "scripted", reason: "provider" });
+    }
     const data = (await res.json()) as { content?: { type: string; text?: string }[] };
     const text = (data.content ?? [])
       .filter((c) => c.type === "text")
@@ -102,7 +107,8 @@ export async function POST(request: Request) {
       .trim();
     if (!text) return Response.json({ mode: "scripted", reason: "empty" });
     return Response.json({ mode: "ai", text });
-  } catch {
+  } catch (e) {
+    console.error("helpdesk provider unreachable", e instanceof Error ? e.message : e);
     return Response.json({ mode: "scripted", reason: "provider" });
   }
 }
