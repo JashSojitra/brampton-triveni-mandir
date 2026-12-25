@@ -495,3 +495,15 @@ export async function setGalleryHidden(id: string, hide: boolean): Promise<Resul
     return hide ? "Hidden from the gallery." : "Back on the gallery.";
   });
 }
+
+export async function resetInstagramReminder(): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("admin");
+    const { REMINDER_DAYS } = await import("@/lib/instagram");
+    const due = new Date(Date.now() + REMINDER_DAYS * 86_400_000).toISOString().slice(0, 10);
+    await q(`INSERT INTO app_meta (key, value) VALUES ('ig_reminder', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [due]);
+    await audit(me, "gallery.reminder_reset", due);
+    refresh();
+    return `Reset. Next check on ${due}.`;
+  });
+}

@@ -100,7 +100,7 @@ export default function EventGallery({ events }: { events: GalleryEvent[] }) {
             role="dialog"
             aria-modal="true"
             aria-label={album.title}
-            className="fixed inset-0 z-[60] overflow-y-auto bg-ivory"
+            className="fixed inset-0 z-[200] overflow-y-auto bg-ivory"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
@@ -149,7 +149,7 @@ export default function EventGallery({ events }: { events: GalleryEvent[] }) {
                   role="dialog"
                   aria-modal="true"
                   aria-label={`Photo ${photo + 1} of ${album.photos.length}`}
-                  className="fixed inset-0 z-[70] grid place-items-center bg-night/95 p-4"
+                  className="fixed inset-0 z-[210] grid place-items-center bg-night/95 p-4"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}

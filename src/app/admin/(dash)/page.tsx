@@ -27,6 +27,14 @@ export default function Page() {
               <h1 className={h1}>Namaste, {me.name.split(" ")[0]}</h1>
               <p className="mt-2 text-ink/70">Changes you save here show on the website straight away.</p>
 
+              {ig.connected && !ig.needsRenewal && ig.reminderSoon && (
+                <div className="mt-6 rounded-2xl bg-gold/20 p-5 ring-1 ring-gold/60">
+                  <p className="font-semibold">Time to check the Instagram connection</p>
+                  <p className="mt-1 text-sm text-ink/75">
+                    The gallery reminder is due {ig.reminderDaysLeft <= 0 ? "now" : `in ${ig.reminderDaysLeft} days`}. Ask Jash to check it, then reset the timer on the <Link href="/admin/gallery" className="underline">Gallery</Link> page.
+                  </p>
+                </div>
+              )}
               {ig.connected && ig.needsRenewal && (
                 <div role="alert" className="mt-6 rounded-2xl bg-gold/20 p-5 ring-1 ring-gold/60">
                   <p className="font-semibold">The Instagram connection for the gallery needs renewing</p>
