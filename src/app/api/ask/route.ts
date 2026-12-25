@@ -101,13 +101,16 @@ export async function POST(request: Request) {
       console.error("helpdesk provider error", res.status, err?.error?.type, err?.error?.message?.slice(0, 200));
       return Response.json({ mode: "scripted", reason: "provider" });
     }
-    const data = (await res.json()) as { content?: { type: string; text?: string }[] };
+    const data = (await res.json()) as { content?: { type: string; text?: string }[]; stop_reason?: string; usage?: { output_tokens?: number } };
     const text = (data.content ?? [])
       .filter((c) => c.type === "text")
       .map((c) => c.text)
       .join("")
       .trim();
-    if (!text) return Response.json({ mode: "scripted", reason: "empty" });
+    if (!text) {
+      console.error("helpdesk empty reply", data.stop_reason, data.usage?.output_tokens, (data.content ?? []).map((c) => c.type).join(","));
+      return Response.json({ mode: "scripted", reason: "empty" });
+    }
     return Response.json({ mode: "ai", text });
   } catch (e) {
     console.error("helpdesk provider unreachable", e instanceof Error ? e.message : e);
