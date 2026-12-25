@@ -72,12 +72,25 @@ export async function instagramStatus() {
 type IgChild = { media_type: string; media_url?: string; thumbnail_url?: string };
 type IgMedia = IgChild & { id: string; caption?: string; permalink?: string; timestamp?: string; children?: { data?: IgChild[] } };
 
+// posts that announce something coming up are flyers, not photos from an event
+const PROMO = /(around the corner|almost here|coming soon|join us|don.t miss|register|sign up|upcoming|tomorrow|tonight|election|check ?out|save the date|let.s welcome|see you|book now|rsvp)/i;
+
 function titleFrom(caption?: string) {
   const line = caption?.split("\n").map((l) => l.trim()).find((l) => l && !/^[#@]/.test(l));
   if (!line) return null;
-  const clean = line.replace(/[#@]\S+/g, "").replace(/\p{Extended_Pictographic}/gu, "").replace(/\s+/g, " ").trim();
+  let clean = line
+    .replace(/[#@]\S+/g, "")
+    .replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  // keep the first sentence when the line runs long
+  if (clean.length > 60) {
+    const first = clean.match(/^.{12,80}?[.!?](?=\s|$)/)?.[0];
+    if (first) clean = first;
+  }
+  clean = clean.replace(/[.\s]+$/, "");
   if (clean.length < 3) return null;
-  return clean.length > 90 ? `${clean.slice(0, 87).trimEnd()}…` : clean;
+  return clean.length > 80 ? `${clean.slice(0, 77).trimEnd()}…` : clean;
 }
 
 /** Instagram carousels (two or more photos) as gallery events, newest first. */
@@ -97,6 +110,7 @@ export async function instagramEvents(): Promise<GalleryEvent[]> {
     const events: GalleryEvent[] = [];
     for (const m of data) {
       if (m.media_type !== "CAROUSEL_ALBUM") continue;
+      if (PROMO.test(m.caption?.split("\n")[0] ?? "")) continue;
       const title = titleFrom(m.caption);
       if (!title) continue;
       const photos: GalleryPhoto[] = (m.children?.data ?? [])
