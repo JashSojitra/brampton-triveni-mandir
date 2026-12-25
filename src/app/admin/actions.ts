@@ -479,3 +479,19 @@ export async function signOutAction() {
   await auth().api.signOut({ headers: await headers() });
   redirect("/admin/sign-in");
 }
+
+/* ---------------- gallery ---------------- */
+
+export async function setGalleryHidden(id: string, hide: boolean): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("editor");
+    if (!/^[a-z]+-[\w-]{1,80}$/i.test(id)) throw new Error("That album wasn't found.");
+    const [row] = await q<{ value: string }>(`SELECT value FROM app_meta WHERE key = 'gallery_hidden'`);
+    const current: string[] = row ? JSON.parse(row.value) : [];
+    const next = hide ? [...new Set([...current, id])] : current.filter((x) => x !== id);
+    await q(`INSERT INTO app_meta (key, value) VALUES ('gallery_hidden', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify(next.slice(-500))]);
+    await audit(me, hide ? "gallery.hide" : "gallery.show", id);
+    updateTag("gallery");
+    return hide ? "Hidden from the gallery." : "Back on the gallery.";
+  });
+}
