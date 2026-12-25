@@ -273,7 +273,7 @@ export default function Opening() {
           </svg>
 
           {/* the name sits behind the shikharas */}
-          <div className="giant-wrap absolute inset-x-0 bottom-[49.5%] text-center">
+          <div className="giant-wrap absolute inset-x-0 bottom-[49.5%] text-center max-md:portrait:bottom-[59%]">
             <p className="in mb-[0.6cqw] text-[max(14px,1.15cqw)] font-semibold tracking-[0.02em] text-ivory/85">
               Brampton <span className="font-deva ml-2 text-gold-soft" lang="hi">{settings.devanagari}</span>
             </p>
