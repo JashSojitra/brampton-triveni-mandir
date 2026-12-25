@@ -97,8 +97,12 @@ export async function autoEntries(): Promise<AutoEntry[]> {
   }
 
   for (const s of services) add(`service:${slug(s.name)}`, "Pujas and services", s.name, `${s.note} Booked by calling or emailing the office. Prices are not published.`);
-  for (const h of halls) add(`hall:${slug(h.name)}`, "Halls", h.name, `${h.summary} Book through the request form on the Halls page or by contacting the office. Rates are not published.`);
+  for (const h of halls)
+    add(`hall:${slug(h.name)}`, "Halls", h.name, `${h.summary} Size ${h.specs.size} (${h.specs.area}), ceiling ${h.specs.ceiling}, stage: ${h.specs.stage}. Floor plan on the Halls page. Rates are not published.`);
   add("hall:amenities", "Halls", "Hall amenities", `${hallAmenities.join(", ")}.`);
+  add("hall:booking", "Halls", "How to book a hall", "Fill out the booking form linked on the Halls page, call the office at 905-450-3451, or email info@trivenimandir.ca. The bookings team replies about availability and pricing.");
+  add("hall:included", "Halls", "What a hall booking includes", "Included: venue rental, round tables set for 8 to 10 guests each, bridal room, podium on request. Add-ons: sound and video (in-house sound is required: 5 mics, 2 stage monitors, 8 main speakers; more can be added), three projector screens (bring a laptop with HDMI; hire the mandir operator or book a demo to show the stage camera), table cloths and chair covers, catering and utensils, the mandir's sound operator. Security is required for events over 100 guests, and paid police for high-risk events. A refundable security deposit applies.");
+  add("hall:timings", "Halls", "Hall timings, setup and catering", "Events are booked in 5-hour slots, starting from 7 am, and every event ends by 8 pm. Decorators get up to 2 hours to set up: the evening before from 6 to 8 pm for morning events, or from 7 am for later events; longer setup costs extra unless the hall is free. Outside catering is allowed if strictly vegetarian with no alcohol; the mandir doesn't provide disposables or utensils for it. Three extra parking areas are within a 5-minute walk.");
   for (const f of festivals) add(`festival:${slug(f.name)}`, "Festivals", f.name, `${f.season}. ${f.line} Dates are announced on WhatsApp and the website.`);
   const stories = await q<{ slug: string; title: string; excerpt: string; event_date: string | null }>(
     `SELECT slug, title, excerpt, to_char(event_date, 'FMMonth FMDD, YYYY') AS event_date FROM stories WHERE published ORDER BY event_date DESC NULLS LAST LIMIT 40`,
@@ -143,10 +147,18 @@ export async function syncKnowledge() {
 }
 
 /** What the assistant reads: every switched-on entry, grouped by section. */
+// Once per server start (so after every deploy), bring the automatic entries up to date with the site's content.
+let synced: Promise<unknown> | null = null;
+
 export async function knowledgeText(): Promise<string> {
   if (!hasDb) return mandirKnowledge();
   try {
     await ensureSchema();
+    synced ??= syncKnowledge().catch((e) => {
+      synced = null;
+      console.error("knowledge: sync failed", e);
+    });
+    await synced;
     let rows = await q<KnowledgeRow>(
       `SELECT * FROM knowledge WHERE enabled AND (expires_on IS NULL OR expires_on >= $1::date) ORDER BY sort, title`,
       [torontoToday()],
