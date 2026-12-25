@@ -91,6 +91,8 @@ export default function Footer() {
           <p>
             © {2026} {settings.fullName}
             <span aria-hidden> · </span>
+            <Link href="/privacy" className="underline-offset-4 transition-colors hover:text-ivory hover:underline">Privacy</Link>
+            <span aria-hidden> · </span>
             <Link href="/admin" prefetch={false} className="underline-offset-4 transition-colors hover:text-ivory hover:underline">Staff sign in</Link>
           </p>
           <a href={settings.developer.linkedin} target="_blank" rel="noreferrer" className="group inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 transition-colors hover:text-ivory">

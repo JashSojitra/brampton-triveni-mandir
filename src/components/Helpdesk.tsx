@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import type { WhatsOnItem } from "@/content/whatsOn";
-import { setLiveContent, answer, answerTopic, chips, detectLang, helloReply, LANGS, officeLinks, ui, type Lang, type Reply } from "@/lib/helpdesk";
+import { setLiveContent, answer, answerTopic, confidentAnswer, chips, detectLang, helloReply, LANGS, officeLinks, ui, type Lang, type Reply } from "@/lib/helpdesk";
 
 type Msg = { from: "me" | "desk"; reply: Reply; id: number };
 
@@ -105,6 +105,9 @@ export default function Helpdesk({ live }: { live?: { events: WhatsOnItem[]; cla
 
   /** Typed questions go to the AI when it's switched on; otherwise, or on any problem, the scripted answer. */
   const askServer = async (q: string, l: Lang) => {
+    // clear, simple questions get the scripted answer straight away, with no AI call
+    const quick = confidentAnswer(q, l);
+    if (quick) return push(q, quick);
     setMsgs((m) => [...m, { from: "me", reply: { text: q }, id: nextId.current++ }]);
     setTyping(true);
     const history = msgs.slice(1).slice(-6).map((m) => ({ role: m.from === "me" ? "user" : "assistant", text: m.reply.text }));

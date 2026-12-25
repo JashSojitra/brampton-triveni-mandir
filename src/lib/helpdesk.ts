@@ -464,19 +464,46 @@ function hits(keys: string[], { lower, words }: ReturnType<typeof normalise>) {
   return n;
 }
 
-/** Answer a typed question. */
-export function answer(text: string, l: Lang): Reply {
+function bestIntent(text: string) {
   const n = normalise(text);
-  let best: { intent: Intent; score: number } | null = null;
+  let best: { intent: Intent; score: number; hits: number } | null = null;
+  let topics = 0;
+  const scores: number[] = [];
   for (const intent of INTENTS) {
     const h = hits(intent.keys, n);
     if (!h) continue;
+    if (intent.id !== "greet" && intent.id !== "thanks") topics++;
     // greetings and thanks only win when nothing more useful matched
     const base = intent.id === "greet" || intent.id === "thanks" ? 0.5 : 1;
     const score = h * base * (intent.weight ?? 1);
-    if (!best || score > best.score) best = { intent, score };
+    scores.push(score);
+    if (!best || score > best.score) best = { intent, score, hits: h };
   }
+  const runnerUp = scores.sort((a, b) => b - a)[1] ?? 0;
+  return { best, topics, runnerUp, words: text.trim().split(/\s+/).length };
+}
+
+/** Answer a typed question. */
+export function answer(text: string, l: Lang): Reply {
+  const { best } = bestIntent(text);
   return best ? best.intent.answer(l, text) : fallback(l);
+}
+
+/**
+ * A scripted answer when the question clearly matches one topic, so the AI (and its cost) is saved for
+ * questions the script can't answer well. Returns null when the AI should answer.
+ */
+export function confidentAnswer(text: string, l: Lang): Reply | null {
+  const { best, topics, runnerUp, words } = bestIntent(text);
+  if (!best) return null;
+  const id = best.intent.id;
+  // dates of upcoming events change, so "when is the next..." questions go to the AI, which reads the current flyers
+  if (["events", "bhajan", "sundarkand", "chowki", "updates"].includes(id) && /\b(when|next|date|upcoming|this (week|month))\b/i.test(text)) return null;
+  // a plain "hi" or "thank you"
+  if ((id === "greet" || id === "thanks") && topics === 0 && words <= 6) return best.intent.answer(l, text);
+  // short questions where one topic clearly wins, like "aarti timings" or "where do I park"
+  if (words <= 8 && (topics === 1 || best.score >= runnerUp * 1.5)) return best.intent.answer(l, text);
+  return null;
 }
 
 /** Answer a topic button. */

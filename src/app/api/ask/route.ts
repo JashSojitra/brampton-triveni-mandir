@@ -18,8 +18,10 @@ const MODEL = "claude-haiku-5-5";
 const PER_VISITOR_PER_HOUR = 10;
 const PER_VISITOR_PER_DAY = 25;
 
-const redisUrl = () => process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
-const redisToken = () => process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+// Tolerates a value pasted from a .env file, like NAME="value", so a copy-paste slip doesn't switch the AI off.
+const clean = (v?: string) => v?.trim().replace(/^[A-Z_]+=/, "").replace(/^["']|["']$/g, "").trim() || undefined;
+const redisUrl = () => clean(process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL);
+const redisToken = () => clean(process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN);
 
 /** Increment a counter that expires on its own; returns the new count. */
 async function bump(key: string, ttlSeconds: number) {
@@ -40,7 +42,7 @@ async function bump(key: string, ttlSeconds: number) {
 type Turn = { role: "user" | "assistant"; text: string };
 
 export async function POST(request: Request) {
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = clean(process.env.ANTHROPIC_API_KEY);
   // without both a key and a counter we can't promise the monthly cap, so stay scripted
   if (!key || !redisUrl() || !redisToken()) return Response.json({ mode: "scripted", reason: "not-configured" });
 
@@ -85,13 +87,17 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: 300,
-        temperature: 0,
         system: [{ type: "text", text: `${HELPDESK_RULES}\n\n<mandir_information>\n${await knowledgeText()}\n</mandir_information>`, cache_control: { type: "ephemeral" } }],
         messages,
       }),
       cache: "no-store",
     });
-    if (!res.ok) return Response.json({ mode: "scripted", reason: "provider" });
+    if (!res.ok) {
+      // log the status and Anthropic's error type (never the key) so problems are easy to spot in Vercel's logs
+      const err = (await res.json().catch(() => null)) as { error?: { type?: string; message?: string } } | null;
+      console.error("helpdesk provider error", res.status, err?.error?.type, err?.error?.message?.slice(0, 200));
+      return Response.json({ mode: "scripted", reason: "provider" });
+    }
     const data = (await res.json()) as { content?: { type: string; text?: string }[] };
     const text = (data.content ?? [])
       .filter((c) => c.type === "text")
@@ -100,7 +106,8 @@ export async function POST(request: Request) {
       .trim();
     if (!text) return Response.json({ mode: "scripted", reason: "empty" });
     return Response.json({ mode: "ai", text });
-  } catch {
+  } catch (e) {
+    console.error("helpdesk provider unreachable", e instanceof Error ? e.message : e);
     return Response.json({ mode: "scripted", reason: "provider" });
   }
 }
