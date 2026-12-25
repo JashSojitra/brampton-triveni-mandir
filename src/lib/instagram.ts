@@ -1,0 +1,110 @@
+import "server-only";
+import { hasDb, q } from "./db";
+import type { GalleryEvent, GalleryPhoto } from "./facebook";
+
+/*
+ * Instagram API with Instagram Login. Its key lasts 60 days, so we renew it ourselves:
+ * the newest key is kept in app_meta and refreshed once it is 20 days old.
+ * IG_TOKEN in Vercel is only the starting key.
+ */
+
+const API = "https://graph.instagram.com";
+const KEY = "ig_token";
+
+type Stored = { token: string; seed?: string; refreshedAt: string; expiresAt: string; lastError?: string };
+
+async function readStored(): Promise<Stored | null> {
+  if (!hasDb) return null;
+  try {
+    const [row] = await q<{ value: string }>(`SELECT value FROM app_meta WHERE key = $1`, [KEY]);
+    return row ? (JSON.parse(row.value) as Stored) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeStored(s: Stored) {
+  if (!hasDb) return;
+  await q(`INSERT INTO app_meta (key, value) VALUES ($1, $2) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [KEY, JSON.stringify(s)]);
+}
+
+const days = (ms: number) => ms / 86_400_000;
+
+/** The current Instagram key, renewed when it is 20 or more days old. */
+export async function instagramToken(): Promise<string | null> {
+  const seed = process.env.IG_TOKEN?.trim();
+  let stored = await readStored();
+  // first run, or a new key was pasted into Vercel: start from it
+  if (seed && (!stored || stored.seed !== seed)) {
+    stored = { token: seed, seed, refreshedAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 60 * 86_400_000).toISOString() };
+    await writeStored(stored).catch(() => {});
+  }
+  if (!stored) return null;
+
+  if (days(Date.now() - Date.parse(stored.refreshedAt)) >= 20) {
+    try {
+      const res = await fetch(`${API}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(stored.token)}`);
+      const j = (await res.json()) as { access_token?: string; expires_in?: number; error?: { message?: string } };
+      if (res.ok && j.access_token) {
+        stored = { token: j.access_token, seed: stored.seed, refreshedAt: new Date().toISOString(), expiresAt: new Date(Date.now() + (j.expires_in ?? 5_184_000) * 1000).toISOString() };
+      } else {
+        stored = { ...stored, lastError: j.error?.message ?? `refresh failed (${res.status})` };
+        console.error("instagram: key renewal failed", res.status);
+      }
+      await writeStored(stored);
+    } catch (e) {
+      console.error("instagram: key renewal failed", e);
+    }
+  }
+  return stored.token;
+}
+
+/** For the admin overview and the reminder check. Never includes the key. */
+export async function instagramStatus() {
+  const s = await readStored();
+  if (!s && !process.env.IG_TOKEN) return { connected: false as const };
+  const expiresAt = s?.expiresAt ?? null;
+  const daysLeft = expiresAt ? Math.floor(days(Date.parse(expiresAt) - Date.now())) : null;
+  return { connected: true as const, daysLeft, lastError: s?.lastError ?? null, needsRenewal: Boolean(s?.lastError) || (daysLeft !== null && daysLeft < 14) };
+}
+
+type IgChild = { media_type: string; media_url?: string; thumbnail_url?: string };
+type IgMedia = IgChild & { id: string; caption?: string; permalink?: string; timestamp?: string; children?: { data?: IgChild[] } };
+
+function titleFrom(caption?: string) {
+  const line = caption?.split("\n").map((l) => l.trim()).find((l) => l && !/^[#@]/.test(l));
+  if (!line) return null;
+  const clean = line.replace(/[#@]\S+/g, "").replace(/\p{Extended_Pictographic}/gu, "").replace(/\s+/g, " ").trim();
+  if (clean.length < 3) return null;
+  return clean.length > 90 ? `${clean.slice(0, 87).trimEnd()}…` : clean;
+}
+
+/** Instagram carousels (two or more photos) as gallery events, newest first. */
+export async function instagramEvents(): Promise<GalleryEvent[]> {
+  const token = await instagramToken();
+  if (!token) return [];
+  try {
+    const url = `${API}/me/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}&limit=50&access_token=${encodeURIComponent(token)}`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      console.error("instagram: media", res.status);
+      return [];
+    }
+    const { data = [] } = (await res.json()) as { data?: IgMedia[] };
+    const events: GalleryEvent[] = [];
+    for (const m of data) {
+      if (m.media_type !== "CAROUSEL_ALBUM") continue;
+      const title = titleFrom(m.caption);
+      if (!title) continue;
+      const photos: GalleryPhoto[] = (m.children?.data ?? [])
+        .map((c) => (c.media_type === "IMAGE" ? c.media_url : c.thumbnail_url))
+        .filter((src): src is string => Boolean(src))
+        .map((src) => ({ src, link: m.permalink }));
+      if (photos.length >= 2) events.push({ id: `ig-${m.id}`, title, date: m.timestamp, link: m.permalink, linkLabel: "See it on Instagram", photos });
+    }
+    return events;
+  } catch (e) {
+    console.error("instagram: media", e);
+    return [];
+  }
+}
