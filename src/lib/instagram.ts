@@ -11,7 +11,7 @@ import type { GalleryEvent, GalleryPhoto } from "./facebook";
 const API = "https://graph.instagram.com";
 const KEY = "ig_token";
 
-type Stored = { token: string; seed?: string; refreshedAt: string; expiresAt: string; lastError?: string };
+type Stored = { token: string; seed?: string; refreshedAt: string; expiresAt: string; lastError?: string; checkedAt?: string };
 
 async function readStored(): Promise<Stored | null> {
   if (!hasDb) return null;
@@ -66,7 +66,16 @@ export async function instagramStatus() {
   if (!s && !process.env.IG_TOKEN) return { connected: false as const };
   const expiresAt = s?.expiresAt && s.expiresAt !== "never" ? s.expiresAt : null;
   const daysLeft = expiresAt ? Math.floor(days(Date.parse(expiresAt) - Date.now())) : null;
-  return { connected: true as const, daysLeft, lastError: s?.lastError ?? null, needsRenewal: Boolean(s?.lastError) || (daysLeft !== null && daysLeft < 14) };
+  const reminder = await reminderDue();
+  return {
+    connected: true as const,
+    daysLeft,
+    lastError: s?.lastError ?? null,
+    reminderDue: reminder.due,
+    reminderDaysLeft: reminder.daysLeft,
+    needsRenewal: Boolean(s?.lastError) || (daysLeft !== null && daysLeft < 14),
+    reminderSoon: reminder.daysLeft <= 14,
+  };
 }
 
 type IgChild = { media_type: string; media_url?: string; thumbnail_url?: string };
@@ -104,8 +113,15 @@ export async function instagramEvents(): Promise<GalleryEvent[]> {
     const res = await fetch(`${base}?fields=${fields}&limit=50&access_token=${encodeURIComponent(token)}`);
     if (!res.ok) {
       console.error("instagram: media", res.status);
+      // a rejected key (400/401/403) means the connection needs renewing; note it for the admin warning
+      if ([400, 401, 403].includes(res.status)) {
+        const s = await readStored();
+        if (s) await writeStored({ ...s, lastError: `Instagram refused the key (${res.status})` }).catch(() => {});
+      }
       return [];
     }
+    const s = await readStored();
+    if (s?.lastError) await writeStored({ ...s, lastError: undefined, checkedAt: new Date().toISOString() }).catch(() => {});
     const { data = [] } = (await res.json()) as { data?: IgMedia[] };
     const events: GalleryEvent[] = [];
     for (const m of data) {
@@ -124,4 +140,24 @@ export async function instagramEvents(): Promise<GalleryEvent[]> {
     console.error("instagram: media", e);
     return [];
   }
+}
+
+/* A check-in reminder Jash can reset from /admin/gallery. The key itself doesn't expire,
+   but Meta can still revoke it (a password change, an app review rule), so we look at it every so often. */
+export const REMINDER_DAYS = 180;
+
+export async function reminderDue(): Promise<{ due: string; daysLeft: number }> {
+  let due: string | null = null;
+  if (hasDb) {
+    try {
+      const [row] = await q<{ value: string }>(`SELECT value FROM app_meta WHERE key = 'ig_reminder'`);
+      due = row?.value ?? null;
+    } catch {}
+  }
+  if (!due) {
+    const stored = await readStored();
+    const from = stored?.refreshedAt ? Date.parse(stored.refreshedAt) : Date.now();
+    due = new Date(from + REMINDER_DAYS * 86_400_000).toISOString().slice(0, 10);
+  }
+  return { due, daysLeft: Math.ceil(days(Date.parse(`${due}T12:00:00`) - Date.now())) };
 }
