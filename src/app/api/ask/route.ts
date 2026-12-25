@@ -18,8 +18,10 @@ const MODEL = "claude-haiku-5-5";
 const PER_VISITOR_PER_HOUR = 10;
 const PER_VISITOR_PER_DAY = 25;
 
-const redisUrl = () => process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
-const redisToken = () => process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+// Tolerates a value pasted from a .env file, like NAME="value", so a copy-paste slip doesn't switch the AI off.
+const clean = (v?: string) => v?.trim().replace(/^[A-Z_]+=/, "").replace(/^["']|["']$/g, "").trim() || undefined;
+const redisUrl = () => clean(process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL);
+const redisToken = () => clean(process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN);
 
 /** Increment a counter that expires on its own; returns the new count. */
 async function bump(key: string, ttlSeconds: number) {
@@ -40,7 +42,7 @@ async function bump(key: string, ttlSeconds: number) {
 type Turn = { role: "user" | "assistant"; text: string };
 
 export async function POST(request: Request) {
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = clean(process.env.ANTHROPIC_API_KEY);
   // without both a key and a counter we can't promise the monthly cap, so stay scripted
   if (!key || !redisUrl() || !redisToken()) return Response.json({ mode: "scripted", reason: "not-configured" });
 
