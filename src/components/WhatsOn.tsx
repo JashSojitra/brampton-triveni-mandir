@@ -9,6 +9,7 @@ import Deva from "./ui/Deva";
 import { wrapCls } from "@/lib/ui";
 import * as bundled from "@/content/whatsOn";
 import type { WhatsOnItem } from "@/content/whatsOn";
+import { settings } from "@/content/site";
 
 // Frames never get wider or taller than these ratios; anything beyond sits on a blurred copy of itself.
 const MAX_RATIO = 1.9;
@@ -204,9 +205,17 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
           </div>
           {it.action &&
             (external ? (
-              <a href={it.action.href} target={it.action.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="btn btn-ink w-fit">
-                {it.action.label}
-              </a>
+              <div>
+                <a href={it.action.href} target={it.action.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="btn btn-ink w-fit">
+                  {it.action.label}
+                </a>
+                {it.action.href === settings.classForm && (
+                  <p className="mt-3 text-sm text-ink/65">
+                    Questions? <a href={settings.phoneHref} className="link-underline font-semibold text-ink">Call {settings.phone}</a> or{" "}
+                    <a href={`mailto:${settings.email}?subject=${encodeURIComponent(`Question about ${it.title}`)}`} className="link-underline font-semibold text-ink">email the office</a>
+                  </p>
+                )}
+              </div>
             ) : (
               <Link href={it.action.href} onClick={onClose} className="btn btn-ink w-fit">
                 {it.action.label}
@@ -242,7 +251,8 @@ export default function WhatsOn({
   only?: "events" | "classes";
   heading?: string;
 }) {
-  const { events, announcements, classes } = data ?? bundled;
+  const { events, announcements, classes: rawClasses } = data ?? bundled;
+  const classes = rawClasses.map(bundled.withClassForm);
   const allRows = [
     {
       id: `${id}-events`,

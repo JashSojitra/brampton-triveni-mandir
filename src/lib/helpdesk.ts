@@ -370,12 +370,16 @@ const INTENTS: Intent[] = [
           list +
           "\n" +
           t(
-            "To register or ask about fees, contact the office.",
-            "रजिस्टर करने या फ़ीस जानने के लिए कार्यालय से संपर्क करें।",
-            "નોંધણી કરવા અથવા ફી જાણવા કાર્યાલયનો સંપર્ક કરો.",
-            "ਰਜਿਸਟਰ ਕਰਨ ਜਾਂ ਫ਼ੀਸ ਜਾਣਨ ਲਈ ਦਫ਼ਤਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
+            "Register online with the class form. For fees or questions, contact the office.",
+            "कक्षा फ़ॉर्म से ऑनलाइन रजिस्टर करें। फ़ीस या प्रश्नों के लिए कार्यालय से संपर्क करें।",
+            "વર્ગ ફોર્મથી ઓનલાઇન નોંધણી કરો. ફી અથવા પ્રશ્નો માટે કાર્યાલયનો સંપર્ક કરો.",
+            "ਕਲਾਸ ਫ਼ਾਰਮ ਨਾਲ ਔਨਲਾਈਨ ਰਜਿਸਟਰ ਕਰੋ। ਫ਼ੀਸ ਜਾਂ ਸਵਾਲਾਂ ਲਈ ਦਫ਼ਤਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
           )[l],
-        links: [page(t("See all classes", "सभी कक्षाएँ देखें", "બધા વર્ગો જુઓ", "ਸਾਰੀਆਂ ਕਲਾਸਾਂ ਵੇਖੋ"), "/learn")(l), mailLink(l, "Class registration")],
+        links: [
+          { label: t("Register online", "ऑनलाइन रजिस्टर करें", "ઓનલાઇન નોંધણી", "ਔਨਲਾਈਨ ਰਜਿਸਟਰ ਕਰੋ")[l], href: settings.classForm },
+          page(t("See all classes", "सभी कक्षाएँ देखें", "બધા વર્ગો જુઓ", "ਸਾਰੀਆਂ ਕਲਾਸਾਂ ਵੇਖੋ"), "/learn")(l),
+          mailLink(l, "Class registration"),
+        ],
       };
     },
   },

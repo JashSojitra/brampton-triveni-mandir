@@ -29,7 +29,7 @@ export function mandirKnowledge(live?: { events: WhatsOnItem[]; announcements: W
     "## Announcements",
     ...announcements.map((a) => `- ${line([a.title, a.when, a.detail])}`),
     "",
-    "## Classes (Triveni Vidya). Fees are not published; the office shares them on registration.",
+    "## Classes (Triveni Vidya). Register online with the class form at https://forms.gle/8kGJLtxztRcrSFWo9 (also linked on the Learn page). Questions go to the office by phone or email. Fees are not published; the office shares them on registration.",
     ...classes.map((c) => `- ${line([c.title, c.when, c.detail])}`),
     "",
     "## Pujas and services. Booked by calling or emailing the office; prices are not published.",

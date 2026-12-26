@@ -24,7 +24,16 @@ export type WhatsOnItem = {
 };
 
 const call = { label: `Call ${settings.phone}`, href: settings.phoneHref };
-const register = { label: "Register by email", href: `mailto:${settings.email}?subject=Class%20registration` };
+const register = { label: "Register online", href: settings.classForm };
+
+/** Classes register through the office's Google Form. A card still pointing at the office email or phone
+ *  gets the form instead; a teacher's own link (e.g. Bollywood fitness with Garima) is kept. */
+export const classForm = { label: "Register online", href: settings.classForm };
+export function withClassForm(it: WhatsOnItem): WhatsOnItem {
+  const h = it.action?.href ?? "";
+  const office = !h || h.startsWith(`mailto:${settings.email}`) || h === settings.phoneHref || h.includes("forms.gle/8kGJLtxztRcrSFWo9");
+  return office ? { ...it, action: classForm } : it;
+}
 const yajman = { label: "Become a yajman", href: `mailto:${settings.email}?subject=Yajman` };
 const F = "/img/flyers/2027";
 
