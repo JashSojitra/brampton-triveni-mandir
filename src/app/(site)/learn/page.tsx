@@ -10,7 +10,8 @@ export default function LearnPage() {
   return (
     <>
       <PageHero deva="त्रिवेणी विद्या" title="Triveni Vidya" lede="Music, dance, language and dharma classes for children and adults, taught at the mandir by our community of teachers." image="/img/p/header-learn-page.webp">
-        <a href="#learn" className="btn btn-gold">See this season&apos;s classes</a>
+        <a href={settings.classForm} target="_blank" rel="noreferrer" className="btn btn-gold">Register online</a>
+        <a href="#learn" className="btn btn-ghost-light">See this season&apos;s classes</a>
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call the office</a>
       </PageHero>
       <RiverThread>
