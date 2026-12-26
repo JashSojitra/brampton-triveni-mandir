@@ -11,6 +11,8 @@ export const settings = {
   phone: "905-450-3451",
   phoneHref: "tel:+19054503451",
   email: "info@trivenimandir.ca",
+  /** Triveni Vidya class registration (Google Form the office already uses) */
+  classForm: "https://forms.gle/8kGJLtxztRcrSFWo9",
   volunteerEmail: "volunteers@trivenimandir.ca",
   donationsEmail: "donations@trivenimandir.ca",
   hours: { open: "8:00 am", close: "9:00 pm", label: "Open every day, 8 am to 9 pm" },

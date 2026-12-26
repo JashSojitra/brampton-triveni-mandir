@@ -6,7 +6,7 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { classes as groups, settings } from "@/content/site";
-import { classes as bundledClasses, type WhatsOnItem } from "@/content/whatsOn";
+import { classes as bundledClasses, withClassForm, type WhatsOnItem } from "@/content/whatsOn";
 
 
 // Classes the school teaches that don't have a current flyer, so the list stays complete without repeating a card.
@@ -46,9 +46,13 @@ function ClassCard({ c }: { c: WhatsOnItem }) {
         {c.detail && <p className="mt-2 text-base text-ink/70">{c.detail}</p>}
         {c.action && (
           <div className="mt-auto pt-5">
-            <a href={c.action.href} className="btn btn-gold">
+            <a href={c.action.href} {...(c.action.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="btn btn-gold">
               {c.action.label}
             </a>
+            <p className="mt-3 text-sm text-ink/65">
+              Questions? <a href={settings.phoneHref} className="link-underline font-semibold text-ink">Call {settings.phone}</a> or{" "}
+              <a href={`mailto:${settings.email}?subject=${encodeURIComponent(`Question about ${c.title}`)}`} className="link-underline font-semibold text-ink">email the office</a>
+            </p>
           </div>
         )}
       </div>
@@ -57,7 +61,8 @@ function ClassCard({ c }: { c: WhatsOnItem }) {
 }
 
 /** Triveni Vidya: every current class with its real schedule and how to register. */
-export default function Learn({ classes = bundledClasses }: { classes?: WhatsOnItem[] }) {
+export default function Learn({ classes: raw = bundledClasses }: { classes?: WhatsOnItem[] }) {
+  const classes = raw.map(withClassForm);
   const TAGS = ["All", ...Array.from(new Set(classes.map((c) => c.tag).filter(Boolean)))] as string[];
   const covered = new Set(Object.entries(COVERED).flatMap(([flyer, names]) => (classes.some((c) => c.title.includes(flyer)) ? names : [])));
   const alsoTaught = groups.flatMap((g) => g.items).filter((n) => !covered.has(n));
@@ -71,7 +76,7 @@ export default function Learn({ classes = bundledClasses }: { classes?: WhatsOnI
           id="learn"
           deva="कक्षाएँ"
           title="This Season's Classes"
-          lede="Times and teachers for every class running now. Most begin once enough students sign up, so register early. The office shares fees when you register."
+          lede="Times and teachers for every class running now. Register online with the class form; most classes begin once enough students sign up, so register early. The office shares fees when you register."
         />
 
         <LayoutGroup>
@@ -112,11 +117,12 @@ export default function Learn({ classes = bundledClasses }: { classes?: WhatsOnI
           <div className="mt-14 rounded-[1.6rem] bg-sand p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-8">
             <div>
               <p className="font-display text-xl font-extrabold">Also taught at Triveni Vidya</p>
-              <p className="mt-2 text-ink/70">{alsoTaught.join(", ")}. Ask the office for the next intake.</p>
+              <p className="mt-2 text-ink/70">{alsoTaught.join(", ")}. Register online to join the next intake, or ask the office.</p>
             </div>
-            <a href={`mailto:${settings.email}?subject=Triveni%20Vidya%20classes`} className="btn btn-ink mt-5 shrink-0 md:mt-0">
-              Email the office
-            </a>
+            <div className="mt-5 flex shrink-0 flex-wrap gap-3 md:mt-0">
+              <a href={settings.classForm} target="_blank" rel="noreferrer" className="btn btn-gold">Register online</a>
+              <a href={`mailto:${settings.email}?subject=Triveni%20Vidya%20classes`} className="btn btn-ink">Email the office</a>
+            </div>
           </div>
         )}
       </div>

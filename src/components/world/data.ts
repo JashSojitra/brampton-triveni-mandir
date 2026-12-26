@@ -45,7 +45,7 @@ export const WORLD_RADIUS = 44;
 // Newsstand: updates and newsletters from the mandir. Becomes a Sanity "news" type later.
 export const news = [
   { date: "December 2026", title: "Tirupati Balaji murti inauguration moves to winter", body: "The inauguration of the new Tirupati Balaji murti has been rescheduled. The new date will be shared on WhatsApp and here." },
-  { date: "December 2026", title: "Baal Shiksha 2026–2027 registration is open", body: "Register at reception, by email or by phone." },
+  { date: "December 2026", title: "Baal Shiksha 2026–2027 registration is open", body: "Register online with the class form, or ask at reception." },
   { date: "This season", title: "New music classes: guitar, violin and sitar", body: "Guitar and sitar on Wednesdays, violin on Tuesdays. See the notice board for times and fees." },
   { date: "Every Sunday", title: "Ask a question with Yudhishthir Ji", body: "Send your questions about Hinduism, spirituality, scriptures or traditions and they'll be answered during the Sunday program." },
   { date: "Ongoing", title: "Parking when the lot is full", body: "Extra parking at McClure School (recommended), David Suzuki School, Terramoto Park and the 8975 Chinguacousy Road plaza." },
