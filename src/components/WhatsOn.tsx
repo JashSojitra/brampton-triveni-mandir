@@ -156,7 +156,7 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
       role="dialog"
       aria-modal="true"
       aria-label={it.title}
-      className="fixed inset-0 z-[140] flex items-end justify-center bg-night/80 backdrop-blur-md md:items-center md:p-8"
+      className="fixed inset-0 z-[160] flex items-end justify-center bg-night/80 backdrop-blur-md md:items-center md:p-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

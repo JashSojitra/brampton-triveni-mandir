@@ -74,6 +74,8 @@ export async function autoEntries(): Promise<AutoEntry[]> {
   add("about:hours", "About the mandir", "Opening hours", `Open every day, ${settings.hours.open} to ${settings.hours.close}.`);
   add("about:online", "About the mandir", "Live stream and updates", `Programs are streamed live on YouTube: ${settings.social.youtube}. Updates on the WhatsApp channel: ${settings.social.whatsapp}. Sundarkand WhatsApp group: ${settings.sundarkandWhatsapp}.`);
 
+  add("about:sundarkand-path", "About the mandir", "Sundarkand Path text (read along)", `The Sundarkand Path can be read online in three languages. Always share all three links together: ${settings.sundarkandPdfs.map((p) => `${p.lang}: ${p.href}`).join(" | ")}.`);
+
   add("schedule:aarti", "Daily schedule", "Daily aarti", `Aarti every day: ${timers.aarti.map((a) => `${a.label} at ${fmtClock(a.time)}`).join(", ")}.`);
   for (const w of timers.weekly.filter((w) => w.on)) {
     add(`weekly:${slug(w.title)}`, "Weekly programs", w.title, join([`Every ${DAYS[w.dow]}, ${fmtClock(w.start)} to ${fmtClock(w.end)}`, weeklyPrograms.find((p) => p.title.toLowerCase() === w.title.toLowerCase())?.detail]) + ".");
