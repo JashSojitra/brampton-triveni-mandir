@@ -1,5 +1,6 @@
 "use client";
 
+import { useOnResult } from "./useOnce";
 import { useActionState, useEffect, useState } from "react";
 import { parseWhen } from "@/lib/parse-when";
 import Image from "next/image";
@@ -41,12 +42,13 @@ export default function ItemForm({ item, kind: startKind }: { item?: ItemRow | n
     setEndVal(p?.start ? p.end ?? "" : "");
   };
 
-  useEffect(() => {
-    if (!state) return;
-    toast({ title: state.ok ? "Saved" : "Not saved", body: state.message, tone: state.ok ? "success" : "error" });
-    if (state.ok) router.push(back(kind));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state]);
+  useOnResult(state, (s) => {
+    toast({ title: s.ok ? "Saved" : "Not saved", body: s.message, tone: s.ok ? "success" : "error" });
+    if (s.ok) {
+      router.refresh();
+      router.push(back(kind));
+    }
+  });
 
   const pick = (id: string) => {
     setPreset(id);

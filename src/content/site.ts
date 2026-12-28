@@ -24,6 +24,12 @@ export const settings = {
   hallBookingForm: "https://forms.gle/E4Gf3jBABxBFvazJ8",
   sundarkandWhatsapp: "https://chat.whatsapp.com/EMikK6kbCOY6xQDQV2SalV",
   sundarkandLyrics: "https://drive.google.com/file/d/1_Miym6Z-jY3-5Fz7hrNEh101MIJNcSK2/view?usp=sharing",
+  /** The Sundarkand Path text in all three languages. Always link all three together. */
+  sundarkandPdfs: [
+    { lang: "English", label: "English", href: "https://drive.google.com/file/d/1_Miym6Z-jY3-5Fz7hrNEh101MIJNcSK2/view?usp=sharing" },
+    { lang: "Hindi", label: "हिंदी", href: "https://www.scribd.com/document/685763217/Sunderkand-Path-Hindi" },
+    { lang: "Gujarati", label: "ગુજરાતી", href: "https://www.scribd.com/doc/6524571/SUNDARKAND-SUNDAR-KAND-SundarKand-sundar-kand-Sunderkand-SUNDERKAND-Sunder-Kand-IN-GUJARATI-Gujarati" },
+  ],
   social: {
     youtube: "https://www.youtube.com/@bramptontrivenimandir",
     instagram: "https://www.instagram.com/triveni_mandir/",
@@ -222,7 +228,9 @@ export const highlights = [
     extra: ["/img/p/highlights-sundarkand-path-photo-2.webp", "/img/p/highlights-sundarkand-path-photo-3.webp"],
     actions: [
       { label: "Join the Sundarkand group", href: settings.sundarkandWhatsapp },
-      { label: "Read the full path", href: settings.sundarkandLyrics },
+      { label: "Read the path in English", href: settings.sundarkandPdfs[0].href },
+      { label: "हिंदी में पढ़ें", href: settings.sundarkandPdfs[1].href },
+      { label: "ગુજરાતીમાં વાંચો", href: settings.sundarkandPdfs[2].href },
     ],
   },
   {

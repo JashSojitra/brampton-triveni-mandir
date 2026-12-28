@@ -170,7 +170,7 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
         onClick={(e) => e.stopPropagation()}
         className="grid max-h-[92svh] w-full max-w-5xl overflow-hidden rounded-t-[1.8rem] bg-ivory md:grid-cols-[1.25fr_1fr] md:rounded-[1.8rem]"
       >
-        <div className="relative min-h-[46svh] bg-night md:min-h-[70svh]">
+        <div className="relative min-h-[46svh] overflow-hidden bg-night md:min-h-[70svh]">
           {/* crossfade: the next flyer fades in over the current one, so the dark background never flashes */}
           <AnimatePresence initial={false}>
             <motion.div
@@ -181,7 +181,7 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
               exit={{ opacity: 1, zIndex: 0, transition: { duration: 0.3 } }}
               transition={{ duration: 0.3 }}
             >
-              <Image src={it.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-40" aria-hidden />
+              <Image src={it.image} alt="" fill sizes="12px" className="scale-125 object-cover opacity-40 blur-xl" aria-hidden />
               <Image src={it.image} alt={it.title} fill sizes="(min-width: 768px) 55vw, 100vw" className="object-contain p-3 md:p-6" />
             </motion.div>
           </AnimatePresence>
@@ -203,6 +203,15 @@ function Viewer({ items, index, onClose, onMove }: { items: WhatsOnItem[]; index
             {it.when && <p className="mt-2 font-bold text-terra-deep">{it.when}</p>}
             {it.detail && <p className="mt-4 text-ink/75">{it.detail}</p>}
           </div>
+          {/sundarkand/i.test(it.title) && /pdf|read along/i.test(`${it.title} ${it.tag ?? ""}`) && (
+            <div className="flex flex-wrap gap-2">
+              {settings.sundarkandPdfs.map((p) => (
+                <a key={p.lang} href={p.href} target="_blank" rel="noreferrer" className="btn btn-gold">
+                  {p.label}
+                </a>
+              ))}
+            </div>
+          )}
           {it.action &&
             (external ? (
               <div>

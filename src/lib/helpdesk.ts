@@ -335,7 +335,7 @@ const INTENTS: Intent[] = [
       )[l],
       links: [
         { label: t("Join the Sundarkand group", "सुंदरकांड ग्रुप से जुड़ें", "સુંદરકાંડ ગ્રુપમાં જોડાઓ", "ਸੁੰਦਰਕਾਂਡ ਗਰੁੱਪ ਨਾਲ ਜੁੜੋ")[l], href: settings.sundarkandWhatsapp },
-        { label: t("Lyrics", "पाठ", "પાઠ", "ਪਾਠ")[l], href: settings.sundarkandLyrics },
+        ...settings.sundarkandPdfs.map((p) => ({ label: `${t("Path", "पाठ", "પાઠ", "ਪਾਠ")[l]}: ${p.label}`, href: p.href })),
       ],
     }),
   },

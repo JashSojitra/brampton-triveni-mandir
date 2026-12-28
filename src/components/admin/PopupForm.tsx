@@ -1,5 +1,6 @@
 "use client";
 
+import { useOnResult } from "./useOnce";
 import { useActionState, useEffect, useState, useTransition } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -23,12 +24,10 @@ export default function PopupForm({ popup }: { popup: PopupRow | null }) {
   const [ctaHref, setCtaHref] = useState(popup?.cta_href ?? "");
   const isEvent = kind === "event";
 
-  useEffect(() => {
-    if (!state) return;
-    toast({ title: state.ok ? "Saved" : "Not saved", body: state.message, tone: state.ok ? "success" : "error" });
-    if (state.ok && !popup) router.push("/admin/popup");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state]);
+  useOnResult(state, (s) => {
+    toast({ title: s.ok ? "Saved" : "Not saved", body: s.message, tone: s.ok ? "success" : "error" });
+    if (s.ok && !popup) router.push("/admin/popup");
+  });
 
   return (
     <form action={action} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
