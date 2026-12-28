@@ -19,6 +19,7 @@ export function mandirKnowledge(live?: { events: WhatsOnItem[]; announcements: W
     `Programs are streamed live on YouTube: ${settings.social.youtube}`,
     `Updates on the WhatsApp channel: ${settings.social.whatsapp}`,
     `Sundarkand WhatsApp group: ${settings.sundarkandWhatsapp}`,
+    `Sundarkand Path text to read along. Whenever you mention it, give all three links: ${settings.sundarkandPdfs.map((p) => `${p.lang}: ${p.href}`).join(" | ")}`,
     "",
     "## Weekly programs",
     ...weeklyPrograms.map((p) => `- ${p.day}, ${p.time}: ${p.title}. ${p.detail}`),

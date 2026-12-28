@@ -1,5 +1,6 @@
 "use client";
 
+import { useOnResult } from "./useOnce";
 import { useActionState, useEffect, useState, useTransition } from "react";
 import Image from "next/image";
 import { decideRequest, setRole, type Result } from "@/app/admin/actions";
@@ -30,10 +31,7 @@ export default function AccessPanel({ requests, staff, roles, meId }: { requests
       const r = await fn();
       toast({ title: r.ok ? "Done" : "Didn't work", body: r.message, tone: r.ok ? "success" : "error" });
     });
-  useEffect(() => {
-    if (state) toast({ title: state.ok ? "Access updated" : "Not changed", body: state.message, tone: state.ok ? "success" : "error" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state]);
+  useOnResult(state, (s) => toast({ title: s.ok ? "Access updated" : "Not changed", body: s.message, tone: s.ok ? "success" : "error" }));
   const roleLabel = (r: Role) => roles.find((x) => x.value === r)!.label;
 
   return (
