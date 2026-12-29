@@ -84,6 +84,13 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+          <p className="mt-5 text-sm text-ivory/70">
+            <Link href="/events#calendar" className="link-underline">Add aarti times to your calendar</Link>
+          </p>
+          <p className="mt-2 text-sm text-ivory/70">
+            Our ashram in Guyana:{" "}
+            <a href={settings.guyana.url} target="_blank" rel="noreferrer" className="link-underline">badrinaath.com</a>
+          </p>
         </div>
 
         {/* kept clear of the floating back-to-top and helpdesk buttons on the right */}

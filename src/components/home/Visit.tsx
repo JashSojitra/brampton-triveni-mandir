@@ -1,5 +1,6 @@
 import SectionHead from "../ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
+import Link from "next/link";
 import { AartiDial } from "../AartiClock";
 import { settings } from "@/content/site";
 
@@ -47,6 +48,9 @@ export default function Visit({ next }: { next?: React.ReactNode }) {
         <div className="md:col-span-5">
           <AartiDial />
           <p className="mt-4 text-center text-sm text-ink/60">The ring fills through the day. Each dot is an aarti.</p>
+          <p className="mt-2 text-center text-sm">
+            <Link href="/events#calendar" className="link-underline font-semibold text-terra-deep">Get aarti times in your phone&apos;s calendar</Link>
+          </p>
           {next}
         </div>
       </div>

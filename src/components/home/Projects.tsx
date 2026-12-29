@@ -9,6 +9,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import SectionHead from "../ui/SectionHead";
 import AutoCarousel from "../ui/AutoCarousel";
 import { wrapCls } from "@/lib/ui";
+import { settings } from "@/content/site";
 import { saundaryamPhotos, shivaFinished, shivaJourney } from "@/content/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -119,6 +120,7 @@ export default function Projects() {
             <p className="t-lede mt-4 text-ink/75">
               Conceived by Pandit Munesh Dhanrajh for Badrinaath Ashram on the Essequibo Coast, and described as the largest Shiva murti in South America.
             </p>
+            <a href={settings.guyana.url} target="_blank" rel="noreferrer" className="btn btn-gold mt-6">Visit Badrinaath Ashram&apos;s website</a>
           </div>
 
           <div className="mt-14 grid gap-12 md:grid-cols-12">
@@ -162,6 +164,7 @@ export default function Projects() {
               <p className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-3 py-1 text-sm font-bold text-ink">Completed 2025</p>
               <h4 className="font-display t-1">The Finished Murti</h4>
               <p className="text-ivory/75">Fifty feet of Bhagwan Shiva at Badrinaath Ashram, Spring Garden, on the Essequibo Coast of Guyana.</p>
+              <a href={settings.guyana.url} target="_blank" rel="noreferrer" className="btn btn-gold mt-2 w-fit">Visit badrinaath.com</a>
             </div>
             <AutoCarousel photos={shivaFinished} label="Photos of the finished Shiva murti" className="min-h-[420px] md:col-span-7 md:min-h-[560px]" frameClassName="rounded-none" dark />
           </motion.div>

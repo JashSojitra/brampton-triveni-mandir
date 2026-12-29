@@ -23,6 +23,7 @@ async function body() {
     ["Donate, sponsor, volunteer", "/get-involved"],
     ["Stories from past festivals", "/stories"],
     ["Our story and spiritual leaders", "/our-story"],
+    ["Calendar feeds: aarti times (/calendar/aarti.ics) and programs and events (/calendar/programs.ics)", "/events#calendar"],
   ];
   return [
     mandirKnowledge(live),
