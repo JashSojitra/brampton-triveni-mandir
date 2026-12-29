@@ -55,15 +55,18 @@ export default function Story() {
 
         <div className="mt-32">
           <h3 data-sangam className="font-display t-2">Our Spiritual Leaders</h3>
-          <div className="mt-10 grid gap-10 sm:grid-cols-2 md:max-w-4xl">
+          <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 md:max-w-5xl md:gap-8">
             {leaders.map((l) => (
-              <figure key={l.name} className="group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[1.5rem] bg-sand">
-                  <Image src={l.image} alt={`Portrait of ${l.name}`} fill sizes="(min-width: 640px) 40vw, 90vw" className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-river)] group-hover:scale-105" />
+              <figure key={l.name} className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-sand shadow-[0_1px_0_rgba(59,42,34,0.06)] ring-1 ring-ink/10">
+                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-sand">
+                  <Image src={l.image} alt={`Portrait of ${l.name}`} fill sizes="(min-width: 1024px) 480px, (min-width: 640px) 45vw, 92vw" className="object-cover object-[50%_45%] transition-transform duration-[1.2s] ease-[var(--ease-river)] group-hover:scale-105" />
                 </div>
-                <figcaption className="mt-5">
-                  <span className="font-display block text-2xl">{l.name}</span>
-                  <span className="text-ink/65">{l.role}</span>
+                <figcaption className="flex min-w-0 flex-1 flex-col p-6 md:p-8">
+                  <span className="font-display block text-2xl leading-tight md:text-[1.7rem]">{l.name}</span>
+                  <span className="mt-1 text-ink/65">{l.role}</span>
+                  {l.bio?.map((b) => (
+                    <p key={b.slice(0, 24)} className="mt-4 break-words text-[1.05rem] leading-relaxed text-ink/80">{b}</p>
+                  ))}
                 </figcaption>
               </figure>
             ))}

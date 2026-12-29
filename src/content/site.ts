@@ -294,8 +294,8 @@ export const sponsorship = [
 ];
 
 // Photos for each step pop up as the timeline scrolls. Empty lists show a "photo coming soon" frame.
-// Swap in the exact photos when they arrive: add files to public/img/shiva and list them here.
-export type Photo = { src: string; alt: string };
+// Up to four photos per step; mark landscape ones as wide.
+export type Photo = { src: string; alt: string; /** landscape shots get a landscape frame */ wide?: boolean };
 
 export const shivaJourney: { year: string; text: string; photos: Photo[] }[] = [
   {
@@ -306,19 +306,27 @@ export const shivaJourney: { year: string; text: string; photos: Photo[] }[] = [
   {
     year: "2021",
     text: "The design goes to artisans in India. The murti is made in sections while Panditji refines the face, eyes, hands and feet.",
-    photos: [],
+    photos: [
+      { src: "/img/p/shiva-the-serene-face-before-raising.webp", alt: "The unpainted face of the murti, eyes closed" },
+      { src: "/img/p/shiva-steadying-the-face-section.webp", alt: "A worker steadying the face section, held by a forklift", wide: true },
+    ],
   },
   {
     year: "2023",
     text: "The murti arrives at Badrinaath Ashram in Spring Garden, Essequibo Coast.",
-    photos: [],
+    photos: [
+      { src: "/img/p/shiva-the-sections-at-spring-garden.webp", alt: "Sections of the murti lying on the sand at the ashram", wide: true },
+      { src: "/img/p/shiva-the-head-moved-by-forklift.webp", alt: "The head of the murti being moved by forklift", wide: true },
+    ],
   },
   {
     year: "2024",
     text: "Local Essequibo contractors begin raising it.",
     photos: [
+      { src: "/img/p/shiva-the-body-standing-on-its-base.webp", alt: "The body of the murti standing on its base, before the head was added" },
+      { src: "/img/p/shiva-a-crane-lifting-the-trishul.webp", alt: "A crane lifting the trishul up beside the murti" },
+      { src: "/img/p/shiva-the-trishul-set-in-place.webp", alt: "The top of the trishul being lowered into place" },
       { src: "/img/p/shiva-the-unpainted-murti-rising-inside-bamboo.webp", alt: "The unpainted murti rising inside bamboo scaffolding" },
-      { src: "/img/p/shiva-the-murti-on-its-base-with-scaffolding-a.webp", alt: "The murti on its base with scaffolding around it" },
     ],
   },
   {
@@ -347,8 +355,17 @@ export const saundaryamPhotos: Photo[] = [
   { src: "/img/p/saundaryam-devotees-gathered-in-the-redesigned-hall.webp", alt: "Devotees gathered in the redesigned hall" },
 ];
 
-export const leaders = [
-  { name: "Pandit Munesh Dhanrajh", role: "Founder and spiritual leader", image: "/img/p/leaders-pandit-munesh-dhanrajh.webp" },
+// Leave bio out until there is one; the portrait and role show on their own.
+export const leaders: { name: string; role: string; image: string; bio?: string[] }[] = [
+  {
+    name: "Pandit Munesh Dhanrajh",
+    role: "Founder and spiritual leader",
+    image: "/img/p/leaders-pandit-munesh-dhanrajh.webp",
+    bio: [
+      "He grew up learning panditai from his father, Pandit Dhanrajh Senior. At an early age he moved from Essequibo to Bartica to take charge of Bartica Triveni Mandir, named for the meeting of three rivers: the Cuyuni, the Mazaruni and the Essequibo.",
+      "In 2023 he opened Brampton Triveni Mandir in Canada, where he is the Spiritual Leader.",
+    ],
+  },
   { name: "Dr. Yudhishthir Dhanrajh", role: "Spiritual leader and jyotishi", image: "/img/p/leaders-dr-yudhishthir-dhanrajh.webp" },
 ];
 

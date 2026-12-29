@@ -10,9 +10,17 @@ import SectionHead from "../ui/SectionHead";
 import AutoCarousel from "../ui/AutoCarousel";
 import { wrapCls } from "@/lib/ui";
 import { settings } from "@/content/site";
-import { saundaryamPhotos, shivaFinished, shivaJourney } from "@/content/site";
+import { saundaryamPhotos, shivaFinished, shivaJourney, type Photo } from "@/content/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+/** Where the k-th photo of a step sits: alone it fills the frame, a pair overlaps, three or four make a loose collage. */
+function place(photos: Photo[], k: number) {
+  if (photos.length === 1) return "inset-0";
+  if (photos.length > 2) return ["left-0 top-0 h-[52%] w-[50%]", "right-0 top-[3%] h-[52%] w-[50%]", "bottom-[1%] left-[2%] h-[50%] w-[49%]", "bottom-[-2%] right-[1%] h-[50%] w-[49%]"][k];
+  if (photos[k].wide) return k === 0 ? "left-0 top-0 aspect-[4/3] w-[94%]" : "bottom-0 right-0 aspect-[16/10] w-[88%]";
+  return k === 0 ? "left-0 top-0 h-[78%] w-[72%]" : "bottom-0 right-0 h-[62%] w-[58%]";
+}
 
 /** The photos for the active year pop up in a stack; years without photos show a tidy placeholder. */
 function PhotoStage({ active }: { active: number }) {
@@ -24,11 +32,9 @@ function PhotoStage({ active }: { active: number }) {
           step.photos.map((ph, k) => (
             <motion.figure
               key={`${step.year}-${ph.src}`}
-              className={`absolute overflow-hidden rounded-[1.6rem] bg-sand shadow-[0_30px_60px_-25px_rgba(12,36,51,.55)] ring-4 ring-ivory ${
-                step.photos.length > 1 ? (k === 0 ? "left-0 top-0 h-[78%] w-[72%]" : "bottom-0 right-0 h-[62%] w-[58%]") : "inset-0"
-              }`}
-              initial={{ opacity: 0, scale: 0.8, rotate: k === 0 ? -6 : 6, y: 40 }}
-              animate={{ opacity: 1, scale: 1, rotate: k === 0 ? -2 : 3, y: 0 }}
+              className={`absolute overflow-hidden rounded-[1.6rem] bg-sand shadow-[0_30px_60px_-25px_rgba(12,36,51,.55)] ring-4 ring-ivory ${place(step.photos, k)}`}
+              initial={{ opacity: 0, scale: 0.8, rotate: k % 2 ? 6 : -6, y: 40 }}
+              animate={{ opacity: 1, scale: 1, rotate: k % 2 ? 2.5 : -2, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: -30, transition: { duration: 0.25 } }}
               transition={{ type: "spring", stiffness: 220, damping: 20, delay: k * 0.12 }}
             >
@@ -139,10 +145,10 @@ export default function Projects() {
                   <p className={`t-lede mt-3 max-w-md transition-opacity duration-500 ${i === active ? "opacity-100" : "opacity-55"}`}>{s.text}</p>
                   {/* on phones the photos sit inline with each year */}
                   {s.photos.length > 0 && (
-                    <div className="mt-5 flex gap-3 md:hidden">
+                    <div className="mt-5 grid grid-cols-2 gap-3 md:hidden">
                       {s.photos.map((ph) => (
-                        <div key={ph.src} className="relative aspect-[4/5] w-1/2 overflow-hidden rounded-2xl">
-                          <Image src={ph.src} alt={ph.alt} fill sizes="45vw" className="object-cover" />
+                        <div key={ph.src} className={`relative overflow-hidden rounded-2xl ${ph.wide ? "col-span-2 aspect-[16/10]" : s.photos.some((x) => x.wide) ? "col-span-2 aspect-square" : "aspect-[4/5]"}`}>
+                          <Image src={ph.src} alt={ph.alt} fill sizes={ph.wide ? "85vw" : "45vw"} className="object-cover" />
                         </div>
                       ))}
                     </div>
