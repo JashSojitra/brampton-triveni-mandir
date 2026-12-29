@@ -64,6 +64,9 @@ export default function Story() {
                 <figcaption className="mt-5">
                   <span className="font-display block text-2xl">{l.name}</span>
                   <span className="text-ink/65">{l.role}</span>
+                  {l.bio?.map((b) => (
+                    <p key={b.slice(0, 24)} className="mt-3 max-w-md text-ink/80">{b}</p>
+                  ))}
                 </figcaption>
               </figure>
             ))}
