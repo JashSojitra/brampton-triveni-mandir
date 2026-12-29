@@ -138,7 +138,7 @@ function Content({ id }: { id: string }) {
         <>
           <p className="text-ink/75">Badrinaath Ashram in Spring Garden, on the Essequibo Coast of Guyana, is home to the 50 ft Bhagwan Shiva murti conceived by Pandit Munesh Dhanrajh, founder of Brampton Triveni Mandir.</p>
           <p className="mt-3 text-sm text-ink/55">This building is a placeholder until photos of the ashram are added.</p>
-          <Actions items={[{ label: "Read our story", href: "/our-story", primary: true }]} />
+          <Actions items={[{ label: "Visit badrinaath.com", href: settings.guyana.url, primary: true }, { label: "Read our story", href: "/our-story" }]} />
         </>
       );
     case "shiva":
@@ -153,7 +153,7 @@ function Content({ id }: { id: string }) {
               </li>
             ))}
           </ol>
-          <Actions items={[{ label: "The full story", href: "/our-story", primary: true }]} />
+          <Actions items={[{ label: "The full story", href: "/our-story", primary: true }, { label: "Visit badrinaath.com", href: settings.guyana.url }]} />
         </>
       );
     default:

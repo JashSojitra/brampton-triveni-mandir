@@ -18,6 +18,8 @@ export function mandirKnowledge(live?: { events: WhatsOnItem[]; announcements: W
     `Daily aarti: ${settings.aarti.map((a) => `${a.label} at ${a.h > 12 ? a.h - 12 : a.h}:${String(a.m).padStart(2, "0")} ${a.h < 12 ? "am" : "pm"}`).join(", ")}.`,
     `Programs are streamed live on YouTube: ${settings.social.youtube}`,
     `Updates on the WhatsApp channel: ${settings.social.whatsapp}`,
+    `Calendar: people can subscribe to aarti times, or to weekly programs and events, in their own phone or computer calendar at https://bramptontrivenimandir.com/events#calendar (iPhone, Google Calendar and Outlook buttons). It updates by itself.`,
+    `Badrinaath Ashram in Guyana, home of the 50 ft Shiva murti, is part of the same mandir family: ${settings.guyana.url}`,
     `Sundarkand WhatsApp group: ${settings.sundarkandWhatsapp}`,
     `Sundarkand Path text to read along. Whenever you mention it, give all three links: ${settings.sundarkandPdfs.map((p) => `${p.lang}: ${p.href}`).join(" | ")}`,
     "",

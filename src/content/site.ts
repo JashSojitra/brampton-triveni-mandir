@@ -37,6 +37,8 @@ export const settings = {
     whatsapp: "https://whatsapp.com/channel/0029VaOqZUA47Xe5YdFSX70y",
     whatsappVolunteers: "https://whatsapp.com/channel/0029VbAmIKn9MF8zflrWkU2W",
   },
+  /** Badrinaath Ashram in Guyana, home of the 50 ft Shiva murti: the same mandir family. */
+  guyana: { name: "Badrinaath Ashram, Guyana", url: "https://www.badrinaath.com/" },
   developer: {
     name: "Jash Sojitra",
     linkedin: "https://www.linkedin.com/in/jashsojitra/",

@@ -8,6 +8,7 @@ import { WhatsOnLive as WhatsOn } from "@/components/Live";
 import WeeklyRhythm from "@/components/home/WeeklyRhythm";
 import FestivalRiver from "@/components/home/FestivalRiverLive";
 import { settings } from "@/content/site";
+import CalendarFeeds from "@/components/CalendarFeeds";
 
 export const metadata: Metadata = { title: "Events", alternates: { canonical: "/events" }, description: "Sundarkand Path, bhajan jamming, weekly satsang, monthly programs and festivals at Brampton Triveni Mandir." };
 
@@ -17,6 +18,7 @@ export default function EventsPage() {
       <PageHero deva="कार्यक्रम" title="Events and Festivals" lede="Sundarkand Path every month, bhajan nights, five weekly programs and festivals all year round." image="/img/p/header-events-page.webp">
         <a href="#sundarkand" className="btn btn-gold">Sundarkand Path</a>
         <a href="#bhajan" className="btn btn-ghost-light">Bhajan jamming</a>
+        <a href="#calendar" className="btn btn-ghost-light">Add to my calendar</a>
         <a href={settings.social.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost-light">Get updates on WhatsApp</a>
       </PageHero>
       <Suspense fallback={null}>
@@ -26,6 +28,7 @@ export default function EventsPage() {
         <WhatsOn id="coming-up" only="events" heading="Coming up at the mandir" />
         <Events />
         <WeeklyRhythm />
+        <CalendarFeeds />
         <FestivalRiver />
       </RiverThread>
     </>
