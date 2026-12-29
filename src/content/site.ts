@@ -331,7 +331,7 @@ export const shivaJourney: { year: string; text: string; photos: Photo[] }[] = [
   },
   {
     year: "2025",
-    text: "Grand inauguration on Magh Purnima, then a six-session Maha Shiv Puran Yajna led by Dr. Yudhishthir Dhanrajh.",
+    text: "Grand inauguration on Magh Purnima, then a six-session Maha Shivapuran Yajna led by Dr. Yudhishthir Dhanrajh.",
     photos: [
       { src: "/img/p/shiva-the-murti-being-painted-still-in-scaffol.webp", alt: "The murti being painted, still in scaffolding" },
       { src: "/img/p/shiva-the-finished-murti-under-strings-of-flag.webp", alt: "The finished murti under strings of flags at the inauguration" },
@@ -366,7 +366,16 @@ export const leaders: { name: string; role: string; image: string; bio?: string[
       "In 2023 he opened Brampton Triveni Mandir in Canada, where he is the Spiritual Leader.",
     ],
   },
-  { name: "Dr. Yudhishthir Dhanrajh", role: "Spiritual leader and jyotishi", image: "/img/p/leaders-dr-yudhishthir-dhanrajh.webp" },
+  {
+    name: "Dr. Yudhishthir Dhanrajh",
+    role: "Spiritual leader",
+    image: "/img/p/leaders-dr-yudhishthir-dhanrajh.webp",
+    bio: [
+      "Born and raised in Guyana, he carries the family's Purohit Parampara into its third generation as a katha vachak, jyotish acharya and spiritual leader. He is a Vyas like his grandfather, the late Pandit Dhanrajh Senior, and his father, Pandit Munesh Dhanrajh, who both trained him in Purohit Karma.",
+      "After a university degree in Biomedical Science, he studied Sanskrit, Jyotish and Dharma Shastra in Kashi, and the Shrimad Bhagwat Mahapuran in Vrindavan. He now serves at Brampton Triveni Mandir in Canada, where his kathas bring together Hindi, English, Sanskrit, bhajans and kirtan.",
+      "In February 2025 he was the officiating Vyas of the Maha Shivapuran Yajna for the inauguration of the 50 ft murti of Bhagwan Shiva at Badrinaath Ashram in Guyana, which took place on Magh Purnima.",
+    ],
+  },
 ];
 
 export const fallbackGallery = [
