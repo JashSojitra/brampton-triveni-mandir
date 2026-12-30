@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumb, hallVenues } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import Halls from "@/components/home/Halls";
@@ -28,6 +30,7 @@ const faqs = [
 export default function HallsPage() {
   return (
     <>
+      <JsonLd data={[breadcrumb("Hall Rentals", "/halls"), ...hallVenues()]} />
       <PageHero deva="उत्सव भवन" title="Hall Rentals" lede="Two halls for weddings, receptions, birthdays and shows, with catering, sound and a Panditji all under one roof." image="/img/p/header-halls-page.webp">
         <a href="#request" className="btn btn-gold">Request a date</a>
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call {settings.phone}</a>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumb } from "@/lib/seo";
 import { Suspense } from "react";
 import EventsJsonLd from "@/components/seo/EventsJsonLd";
 import PageHero from "@/components/PageHero";
@@ -15,6 +17,7 @@ export const metadata: Metadata = { title: "Events", alternates: { canonical: "/
 export default function EventsPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("Events", "/events")} />
       <PageHero deva="कार्यक्रम" title="Events and Festivals" lede="Sundarkand Path every month, bhajan nights, five weekly programs and festivals all year round." image="/img/p/header-events-page.webp">
         <a href="#sundarkand" className="btn btn-gold">Sundarkand Path</a>
         <a href="#bhajan" className="btn btn-ghost-light">Bhajan jamming</a>
