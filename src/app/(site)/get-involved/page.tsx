@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumb } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import Give from "@/components/home/Give";
@@ -12,6 +14,7 @@ export const metadata: Metadata = { title: "Get Involved", alternates: { canonic
 export default function GetInvolvedPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("Get Involved", "/get-involved")} />
       <PageHero deva="दान और सेवा" title="Get Involved" lede="Give, sponsor a program for someone you love, or join more than 1,500 volunteers who keep Triveni running." image="/img/p/header-get-involved-page.webp">
         <a href="#donate" className="btn btn-gold">Donate</a>
         <a href="#sponsor" className="btn btn-ghost-light">Sponsor</a>

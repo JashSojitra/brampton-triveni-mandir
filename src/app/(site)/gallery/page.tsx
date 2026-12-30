@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumb } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import EventGallery from "@/components/EventGallery";
@@ -12,6 +14,7 @@ export default async function GalleryPage() {
   const { events } = await getGalleryEvents();
   return (
     <>
+      <JsonLd data={breadcrumb("Gallery", "/gallery")} />
       <PageHero deva="झलकियाँ" title="Gallery" lede="Programs, festivals and celebrations from the Triveni family, event by event." image="/img/p/header-gallery-page.webp">
         <a href={settings.social.facebook} target="_blank" rel="noreferrer" className="btn btn-gold">Follow on Facebook</a>
         <a href={settings.social.instagram} target="_blank" rel="noreferrer" className="btn btn-ghost-light">Instagram</a>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumb } from "@/lib/seo";
 import Link from "next/link";
 import Image from "@/components/ui/SiteImage";
 import PageHero from "@/components/PageHero";
@@ -20,6 +22,7 @@ export default async function StoriesPage() {
   const [lead, ...rest] = stories;
   return (
     <>
+      <JsonLd data={breadcrumb("Stories", "/stories")} />
       <PageHero deva="कथाएँ और झलकियाँ" title="Stories" lede="Our festivals and celebrations, told in words and photos, so you can see what it's like before you come." image="/img/p/header-gallery-page.webp" />
       <section className="bg-ivory py-20 md:py-28">
         <div className={wrapCls}>

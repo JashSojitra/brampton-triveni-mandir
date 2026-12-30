@@ -7,12 +7,15 @@ import Accordion from "@/components/ui/Accordion";
 import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
 import { settings } from "@/content/site";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumb, faqPage } from "@/lib/seo";
 
 export const metadata: Metadata = { title: "Visit", alternates: { canonical: "/visit" }, description: "Hours, daily aarti times, directions and what to expect on your first visit to Brampton Triveni Mandir." };
 
 const faqs = [
   {
     q: "Where do I park?",
+    text: "Park in the mandir lot first. If it is full, use the McClure School lot at 50 Parity Road (recommended, about a 6 to 8 minute walk, enter from Chinguacousy Road at Exton Road), David Suzuki School at 45 Daviselm Drive opposite the mandir, Terramoto Park at 9056 Chinguacousy Road (enter only at the traffic lights), or the 8975 Chinguacousy Road plaza. Please don't park in fire routes or block driveways.",
     a: (
       <>
         <p>Park in the mandir lot first. If it&apos;s full, there&apos;s more parking close by:</p>
@@ -26,16 +29,22 @@ const faqs = [
       </>
     ),
   },
-  { q: "When is the mandir open?", a: <>Every day from 8 am to 9 pm. Aarti is at 8 am, 12 pm and 7 pm.</> },
-  { q: "Do I need to book to visit?", a: <>No. Walk in any time during opening hours for darshan. Pujas and hall bookings are arranged with the office.</> },
-  { q: "What should I know before coming in?", a: <>Please remove your shoes at the shoe room, dress modestly, and keep phones on silent in the mandir hall.</> },
-  { q: "Is there food?", a: <>Bhojan is shared after the weekly programs on Sunday, Monday, Tuesday and Purnima.</> },
-  { q: "How do I book a puja?", a: <>Call the office at <a className="link-underline font-semibold" href={settings.phoneHref}>{settings.phone}</a>. Pujas can be done at the mandir or at your home.</> },
+  { q: "When is the mandir open?", text: "Brampton Triveni Mandir is open every day from 8 am to 9 pm. Aarti is at 8 am, 12 pm and 7 pm.", a: <>Every day from 8 am to 9 pm. Aarti is at 8 am, 12 pm and 7 pm.</> },
+  { q: "Do I need to book to visit?", text: "No. Walk in any time during opening hours for darshan. Pujas and hall bookings are arranged with the office.", a: <>No. Walk in any time during opening hours for darshan. Pujas and hall bookings are arranged with the office.</> },
+  { q: "What should I know before coming in?", text: "Please remove your shoes at the shoe room, dress modestly, and keep phones on silent in the mandir hall.", a: <>Please remove your shoes at the shoe room, dress modestly, and keep phones on silent in the mandir hall.</> },
+  { q: "Is there food?", text: "Bhojan is shared after the weekly programs on Sunday, Monday, Tuesday and Purnima.", a: <>Bhojan is shared after the weekly programs on Sunday, Monday, Tuesday and Purnima.</> },
+  { q: "How do I book a puja?", text: "Call the mandir office at 905-450-3451 or email info@trivenimandir.ca. Pujas can be done at the mandir or at your home.", a: <>Call the office at <a className="link-underline font-semibold" href={settings.phoneHref}>{settings.phone}</a>. Pujas can be done at the mandir or at your home.</> },
+  { q: "How do I book a hall for a wedding or event?", text: "Send a booking request with the form on the Halls page, or call 905-450-3451. The mandir has two halls, Hall Kailash (6,500 sq ft) and Hall Vaikunth (10,000 sq ft). Rates are shared by the office.", a: <>Send a request with the <a className="link-underline font-semibold" href={settings.hallBookingForm} target="_blank" rel="noreferrer">hall booking form</a>, or call {settings.phone}. See both halls on the <a className="link-underline font-semibold" href="/halls">Halls page</a>.</> },
+  { q: "How do I register for classes?", text: "Register online with the Triveni Vidya class form on the Learn page. Classes include music, dance, Hindi, Sanskrit, Bhagavad Gita, yoga and STEAM. Questions go to the office at 905-450-3451.", a: <>Register with the <a className="link-underline font-semibold" href={settings.classForm} target="_blank" rel="noreferrer">class registration form</a>. All classes are on the <a className="link-underline font-semibold" href="/learn">Learn page</a>.</> },
+  { q: "Can I watch the programs online?", text: "Yes. Programs are streamed live on the mandir's YouTube channel.", a: <>Yes, programs are streamed live on <a className="link-underline font-semibold" href={settings.social.youtube} target="_blank" rel="noreferrer">YouTube</a>.</> },
+  { q: "How can I volunteer?", text: "Email volunteers@trivenimandir.ca to join the Triveni volunteer team. New volunteers can ask for an in-person orientation.", a: <>Email <span className="font-semibold">{settings.volunteerEmail}</span>. New volunteers can ask for an in-person orientation.</> },
+  { q: "How do I get aarti times in my calendar?", text: "Open the Events page and subscribe to the aarti calendar or the programs calendar with the iPhone, Google Calendar or Outlook button. It updates by itself.", a: <>Subscribe on the <a className="link-underline font-semibold" href="/events#calendar">Events page</a>. It updates by itself when times change.</> },
 ];
 
 export default function VisitPage() {
   return (
     <>
+      <JsonLd data={[breadcrumb("Visit", "/visit"), faqPage(faqs)]} />
       <PageHero deva="स्वागतम्" title="Plan Your Visit" lede="Open every day of the year. Walk in for darshan, stay for aarti, and share bhojan after the weekly programs." image="/img/approach/aerial.webp">
         <a href={settings.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-gold">Get directions</a>
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call {settings.phone}</a>

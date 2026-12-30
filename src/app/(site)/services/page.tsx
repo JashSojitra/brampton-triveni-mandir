@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumb, servicesCatalog } from "@/lib/seo";
 import Link from "next/link";
 import Image from "@/components/ui/SiteImage";
 import PageHero from "@/components/PageHero";
@@ -13,6 +15,7 @@ export const metadata: Metadata = { title: "Services", alternates: { canonical: 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={[breadcrumb("Services", "/services"), servicesCatalog()]} />
       <PageHero deva="सेवाएँ" title="Services" lede="Halls for your celebrations, pujas at the mandir or at home, jyotish, classes and more. Pick what you need below." image="/img/p/header-services-page.webp">
         <Link href="/halls" className="btn btn-gold">Book a Hall</Link>
         <a href={settings.phoneHref} className="btn btn-ghost-light">Call to book a puja</a>

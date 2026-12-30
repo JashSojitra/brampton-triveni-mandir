@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumb } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import Story from "@/components/home/Story";
@@ -10,6 +12,7 @@ export const metadata: Metadata = { title: "Our Story", alternates: { canonical:
 export default function OurStoryPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("Our Story", "/our-story")} />
       <PageHero deva="त्रिवेणी संगम" title="Our Story" lede="Triveni means the meeting of three rivers. Ours runs from Prayag in India, through Bartica in Guyana, to Brampton." image="/img/p/header-our-story-page.webp" />
       <RiverThread>
         <Story />
