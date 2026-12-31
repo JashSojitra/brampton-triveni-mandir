@@ -406,3 +406,27 @@ html.lite .preloader { display: none !important; }
 /* without frosted glass, the header needs a solid face so headings don't show through it */
 html.lite .header-solid { background-color: var(--color-ivory) !important; }
 html.lite .program-card { position: static !important; }
+
+/* New Year's Eve 2026 countdown (src/components/NewYearCountdown.tsx) */
+@keyframes nye-fall { 0% { transform: translate3d(0,-10vh,0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate3d(40px,115vh,0) rotate(540deg); opacity: 0.9; } }
+@keyframes nye-pop { 0% { transform: scale(1.6); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.92); opacity: 0.85; } }
+@keyframes nye-rise { 0% { transform: translateY(24px); opacity: 0; filter: blur(6px); } 100% { transform: none; opacity: 1; filter: none; } }
+@keyframes nye-glow { 0%, 100% { box-shadow: 0 10px 40px rgba(12,36,51,.35), 0 0 0 0 rgba(230,188,46,.45); } 50% { box-shadow: 0 10px 40px rgba(12,36,51,.35), 0 0 0 8px rgba(230,188,46,0); } }
+.nye-petal { animation: nye-fall linear infinite; }
+.nye-pop { animation: nye-pop 1s cubic-bezier(.2,.8,.2,1) both; }
+.nye-rise { animation: nye-rise 1s cubic-bezier(.2,.8,.2,1) both; }
+.nye-pill { animation: nye-glow 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .nye-petal, .nye-pop, .nye-rise, .nye-pill { animation: none; } }
+@keyframes nye-sway { 0%, 100% { transform: translateX(-18px); } 50% { transform: translateX(18px); } }
+@keyframes nye-flash { 0% { opacity: 0; } 8% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nye-wave { 0% { transform: translate(-50%,-50%) scale(0.2); opacity: 1; } 100% { transform: translate(-50%,-50%) scale(5); opacity: 0; } }
+@keyframes nye-out { 0%, 35% { transform: none; opacity: 1; } 70%, 100% { transform: translateY(-110%); opacity: 0; } }
+@keyframes nye-in { 0%, 35% { transform: translateY(110%); opacity: 0; } 70%, 100% { transform: none; opacity: 1; } }
+@keyframes nye-diya { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.08) translateY(-1px); filter: brightness(1.25); } }
+.nye-sway { animation: nye-sway ease-in-out infinite; }
+.nye-flash { animation: nye-flash 1.6s ease-out both; }
+.nye-wave { animation: nye-wave 1.8s cubic-bezier(.2,.7,.2,1) both; }
+.nye-out { animation: nye-out 1.8s cubic-bezier(.6,0,.2,1) both; }
+.nye-in { animation: nye-in 1.8s cubic-bezier(.6,0,.2,1) both; }
+.nye-diya { animation: nye-diya 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .nye-sway, .nye-flash, .nye-wave, .nye-diya { animation: none; } .nye-out { display: none; } .nye-in { animation: none; } }
