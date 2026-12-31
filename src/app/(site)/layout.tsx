@@ -12,6 +12,7 @@ import Preloader from "@/components/Preloader";
 import Cursor from "@/components/Cursor";
 import ScrollChrome from "@/components/ui/ScrollChrome";
 import EventPopup from "@/components/EventPopup";
+import NewYearCountdown from "@/components/NewYearCountdown";
 import { getImageMap, getPopup, getTimers } from "@/lib/content";
 import { SiteImagesProvider } from "@/components/SiteImages";
 import { TimerProvider } from "@/components/TimerSettings";
@@ -51,6 +52,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Suspense>
         <Popup />
       </Suspense>
+      <NewYearCountdown />
       <Cursor />
     </>
   );
