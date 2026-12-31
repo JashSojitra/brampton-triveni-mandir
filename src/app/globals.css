@@ -409,7 +409,7 @@ html.lite .program-card { position: static !important; }
 
 /* New Year's Eve 2026 countdown (src/components/NewYearCountdown.tsx) */
 @keyframes nye-fall { 0% { transform: translate3d(0,-10vh,0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate3d(40px,115vh,0) rotate(540deg); opacity: 0.9; } }
-@keyframes nye-pop { 0% { transform: scale(1.6); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.92); opacity: 0.85; } }
+@keyframes nye-pop { 0% { transform: scale(1.35); opacity: 0; filter: blur(8px); } 22% { transform: scale(1); opacity: 1; filter: none; } 100% { transform: scale(0.96); opacity: 1; } }
 @keyframes nye-rise { 0% { transform: translateY(24px); opacity: 0; filter: blur(6px); } 100% { transform: none; opacity: 1; filter: none; } }
 @keyframes nye-glow { 0%, 100% { box-shadow: 0 10px 40px rgba(12,36,51,.35), 0 0 0 0 rgba(230,188,46,.45); } 50% { box-shadow: 0 10px 40px rgba(12,36,51,.35), 0 0 0 8px rgba(230,188,46,0); } }
 .nye-petal { animation: nye-fall linear infinite; }

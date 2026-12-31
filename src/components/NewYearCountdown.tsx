@@ -97,7 +97,7 @@ function Diyas() {
 function Digit({ v, label }: { v: string; label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="font-display rounded-[1.4rem] bg-ivory/[0.07] px-3 py-2 text-[clamp(2.4rem,10vw,4.8rem)] font-semibold leading-none tabular-nums text-ivory ring-1 ring-gold/40 backdrop-blur-sm shadow-[0_0_50px_rgba(230,188,46,0.16)] md:px-5">
+      <div className="font-display rounded-[1.4rem] bg-ivory/[0.07] px-3 py-2 text-[clamp(2.4rem,min(9vw,13vh),7.5rem)] font-semibold leading-none tabular-nums text-ivory ring-1 ring-gold/40 backdrop-blur-sm shadow-[0_0_50px_rgba(230,188,46,0.16)] md:px-5">
         {v}
       </div>
       <span className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft/80">{label}</span>
@@ -154,6 +154,7 @@ export default function NewYearCountdown() {
 
   if (now === null || now < SHOW_FROM || now > SHOW_UNTIL) return null;
   const t = parts(left);
+  const portrait = window.innerHeight > window.innerWidth;
   
 
   const share = async () => {
@@ -191,11 +192,14 @@ export default function NewYearCountdown() {
       {open &&
         createPortal(
           <div role="dialog" aria-modal="true" aria-label="New Year countdown" className="fixed inset-0 z-[300] overflow-hidden bg-[#06141d] text-ivory">
-            {/* the hero scene at night: sky, fireworks behind the mandir, then the mandir and the trees */}
-            <div className="absolute bottom-0 left-1/2 aspect-[1672/941] w-[max(100vw,177.7svh)] -translate-x-1/2 max-md:portrait:w-[230vw]">
-              <Image src="/img/approach/back.webp" alt="" fill sizes="100vw" className="object-cover brightness-[0.45] saturate-[0.8] hue-rotate-[-8deg]" />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,#06141d_0%,rgba(8,26,38,.92)_22%,rgba(12,36,51,.55)_48%,rgba(12,36,51,.25)_70%)]" />
-              {done && <Fireworks intensity={1.3} finale={finale} density={0.8} skyTop={0.08} skyBottom={0.4} />}
+            {/* the hero scene at night, smaller and lower so the sky is big: sky photo, fireworks across the whole sky, then the mandir and trees */}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,#123448_0%,#0a1f2d_45%,#050f16_100%)]" />
+            <div className="absolute bottom-0 left-1/2 aspect-[1672/941] w-[min(92vw,150svh)] -translate-x-1/2 max-md:portrait:w-[185vw] [mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent),linear-gradient(180deg,transparent,#000_28%)] [mask-composite:intersect] max-md:portrait:[mask-image:linear-gradient(180deg,transparent,#000_30%)]">
+              <Image src="/img/approach/back.webp" alt="" fill sizes="100vw" className="object-cover brightness-[0.42] saturate-[0.8] hue-rotate-[-8deg]" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,#06141d_0%,rgba(8,26,38,.9)_25%,rgba(12,36,51,.5)_50%,rgba(12,36,51,.2)_72%)]" />
+            </div>
+            {done && <Fireworks intensity={1.4} finale={finale} density={0.9} skyTop={portrait ? 0.34 : 0.06} skyBottom={portrait ? 0.58 : 0.5} />}
+            <div className="absolute bottom-0 left-1/2 aspect-[1672/941] w-[min(92vw,150svh)] -translate-x-1/2 max-md:portrait:w-[185vw] [mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent),linear-gradient(180deg,transparent,#000_28%)] [mask-composite:intersect] max-md:portrait:[mask-image:linear-gradient(180deg,transparent,#000_30%)]">
               <div className="absolute left-[31.82%] top-[31.88%] h-[47.61%] w-[40.19%]">
                 <Image src="/img/approach/mandir.webp" alt="Brampton Triveni Mandir" fill sizes="45vw" className="object-contain brightness-[0.85] drop-shadow-[0_0_40px_rgba(243,220,140,0.25)]" />
               </div>
@@ -204,6 +208,13 @@ export default function NewYearCountdown() {
               </div>
             </div>
             {done && <Petals heavy={false} />}
+            {last10 && (
+              <div className="pointer-events-none absolute inset-0 z-[2] grid place-items-center bg-[radial-gradient(circle,rgba(6,20,29,0.85)_0%,rgba(6,20,29,0.55)_35%,rgba(6,20,29,0)_70%)]">
+                <div key={t.s} className="nye-pop font-display font-semibold leading-none text-gold text-[clamp(11rem,min(40vw,60vh),40rem)] [text-shadow:0_0_80px_rgba(230,188,46,0.7),0_0_200px_rgba(230,188,46,0.35),0_6px_0_#8a5443]">
+                  {t.s}
+                </div>
+              </div>
+            )}
             <Diyas />
             {done && (
               <div className="nye-rise absolute inset-x-0 bottom-[max(64px,9svh)] z-[2] flex justify-center gap-2 px-4 sm:gap-3 [animation-delay:1.2s]">
@@ -221,13 +232,9 @@ export default function NewYearCountdown() {
             <div className="relative z-[1] flex flex-col items-center px-5 pt-[max(56px,6svh)] text-center [text-shadow:0_2px_18px_rgba(6,20,29,0.9)] md:pt-[5svh]">
               {!done ? (
                 <>
-                  <p className="font-deva text-xl text-gold-soft md:text-2xl">नव वर्ष की शुभकामनाएँ</p>
-                  <h2 className="font-display mt-2 text-[clamp(1.6rem,4.2vw,3rem)] leading-tight">Counting down to 2027</h2>
-                  {last10 ? (
-                    <div key={t.s} className="nye-pop font-display mt-4 text-[clamp(6rem,22vw,11rem)] font-semibold leading-none text-gold [text-shadow:0_0_50px_rgba(230,188,46,0.55)]">
-                      {t.s}
-                    </div>
-                  ) : (
+                  <p className="font-deva text-[clamp(1.2rem,min(2.6vw,4.2vh),2.6rem)] text-gold-soft">नव वर्ष की शुभकामनाएँ</p>
+                  <h2 className="font-display mt-1 text-[clamp(1.7rem,min(5vw,7.5vh),4.6rem)] leading-tight">Counting down to 2027</h2>
+                  {!last10 && (
                     <div className="mt-6 flex items-start gap-2 md:gap-4">
                       <Digit v={pad(t.h)} label="hours" />
                       <span className="font-display mt-3 text-4xl text-gold/70 md:text-6xl">:</span>
@@ -240,15 +247,15 @@ export default function NewYearCountdown() {
                 </>
               ) : (
                 <>
-                  <p className="nye-rise font-deva text-[clamp(2rem,6.5vw,4.2rem)] leading-tight text-gold">हर हर महादेव</p>
-                  <h2 className="nye-rise font-display mt-1 text-[clamp(2.4rem,7vw,5rem)] font-semibold leading-[0.95] [animation-delay:0.4s]">
+                  <p className="nye-rise font-deva text-[clamp(2.2rem,min(6.5vw,10vh),7rem)] leading-tight text-gold [text-shadow:0_0_40px_rgba(230,188,46,0.45),0_2px_18px_rgba(6,20,29,0.9)]">हर हर महादेव</p>
+                  <h2 className="nye-rise font-display mt-1 text-[clamp(2.6rem,min(8vw,12.5vh),9rem)] font-semibold leading-[0.95] [animation-delay:0.4s]">
                     Happy New Year
                     <span className="relative mt-1 block h-[1.08em] overflow-hidden">
                       <span className="nye-out absolute inset-x-0 block text-ivory/50">2026</span>
                       <span className="nye-in block text-gold [text-shadow:0_0_36px_rgba(230,188,46,0.6),0_2px_0_#8a5443]">2027</span>
                     </span>
                   </h2>
-                  <p className="nye-rise mt-3 text-base text-ivory/90 md:text-lg [animation-delay:0.9s]">With love and blessings from the Triveni family 🙏</p>
+                  <p className="nye-rise mt-4 text-[clamp(1rem,min(2vw,3.2vh),2rem)] text-ivory/90 [animation-delay:0.9s]">With love and blessings from the Triveni family 🙏</p>
                 </>
               )}
             </div>
