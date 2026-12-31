@@ -110,6 +110,7 @@ export default function NewYearCountdown() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [finale, setFinale] = useState(0);
+  const [wish, setWish] = useState(false);
   const rang = useRef(false);
   const autoOpened = useRef(false);
 
@@ -117,7 +118,10 @@ export default function NewYearCountdown() {
     const offset = previewOffset();
     try { setHidden(sessionStorage.getItem(KEY) === "1"); } catch {}
     // links from the banners (?countdown) open the full-screen countdown straight away
-    if (new URLSearchParams(location.search).has("countdown")) setOpen(true);
+    const q = new URLSearchParams(location.search);
+    if (q.has("countdown")) setOpen(true);
+    // shared wish links (/new-year redirects to ?wish) open straight onto the celebration
+    if (q.has("wish")) { setWish(true); setOpen(true); }
     const tick = () => setNow(Date.now() + offset);
     tick();
     const id = setInterval(tick, 250);
@@ -125,8 +129,8 @@ export default function NewYearCountdown() {
   }, []);
 
   const left = now === null ? 0 : MIDNIGHT - now;
-  const done = now !== null && left <= 0;
-  const last10 = now !== null && left > 0 && left <= 10_000;
+  const done = now !== null && (left <= 0 || wish);
+  const last10 = !wish && now !== null && left > 0 && left <= 10_000;
 
   // open by itself for the final minute, and stay open for the celebration
   useEffect(() => {
@@ -154,7 +158,7 @@ export default function NewYearCountdown() {
     return () => { window.removeEventListener("keydown", k); document.documentElement.style.overflow = ""; };
   }, [open, close]);
 
-  if (now === null || now < SHOW_FROM || now > SHOW_UNTIL) return null;
+  if (now === null || (!wish && (now < SHOW_FROM || now > SHOW_UNTIL))) return null;
   const t = parts(left);
   const portrait = window.innerHeight > window.innerWidth;
   // the last ten seconds count 10 to 1, then go straight to the celebration (no 0)
@@ -162,7 +166,7 @@ export default function NewYearCountdown() {
   
 
   const share = async () => {
-    const data = { title: "Happy New Year from Triveni Mandir", text: "Har Har Mahadev! Happy New Year 2027 from the Triveni family 🪔", url: "https://bramptontrivenimandir.com" };
+    const data = { title: "Happy New Year from Triveni Mandir", text: "Har Har Mahadev! Happy New Year 2027 from the Triveni family 🪔", url: "https://bramptontrivenimandir.com/new-year" };
     try { if (navigator.share) await navigator.share(data); else await navigator.clipboard.writeText(`${data.text} ${data.url}`); } catch {}
   };
 
