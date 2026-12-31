@@ -22,28 +22,6 @@ function parts(ms: number) {
 const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const light = () => typeof document !== "undefined" && document.documentElement.classList.contains("lite");
 
-/** A soft temple bell, made in the browser, so there is no sound file to load. */
-function bell() {
-  try {
-    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ctx = new AC();
-    const now = ctx.currentTime;
-    [523.25, 1046.5, 1567.98, 2637].forEach((f, i) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = "sine";
-      o.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.exponentialRampToValueAtTime([0.35, 0.18, 0.1, 0.05][i], now + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 3.5 - i * 0.6);
-      o.connect(g).connect(ctx.destination);
-      o.start(now);
-      o.stop(now + 4);
-    });
-  } catch {
-    /* no sound is fine */
-  }
-}
 
 /** Marigold and rose petals drifting down. `heavy` is the midnight shower. */
 function Petals({ heavy }: { heavy: boolean }) {
@@ -146,7 +124,7 @@ export default function NewYearCountdown() {
     }
   }, [done, open]);
   useEffect(() => {
-    if (done && open && !rang.current) { rang.current = true; setFinale((f) => f + 1); bell(); }
+    if (done && open && !rang.current) { rang.current = true; setFinale((f) => f + 1); }
   }, [done, open]);
 
   const close = useCallback(() => setOpen(false), []);
@@ -226,7 +204,7 @@ export default function NewYearCountdown() {
             <Diyas />
             {done && (
               <div className="nye-rise absolute inset-x-0 bottom-[max(64px,9svh)] z-[2] flex justify-center gap-2 px-4 sm:gap-3 [animation-delay:1.2s]">
-                <button onClick={() => { setFinale((f) => f + 1); bell(); }} className="btn btn-gold shadow-[0_8px_30px_rgba(6,20,29,0.5)] max-sm:!px-4 max-sm:!py-2.5 max-sm:text-sm">More fireworks 🎆</button>
+                <button onClick={() => setFinale((f) => f + 1)} className="btn btn-gold shadow-[0_8px_30px_rgba(6,20,29,0.5)] max-sm:!px-4 max-sm:!py-2.5 max-sm:text-sm">More fireworks 🎆</button>
                 <button onClick={share} className="btn btn-ghost-light bg-night/60 backdrop-blur max-sm:!px-4 max-sm:!py-2.5 max-sm:text-sm">Share the wishes</button>
               </div>
             )}
