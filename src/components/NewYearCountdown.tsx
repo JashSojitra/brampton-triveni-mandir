@@ -247,7 +247,7 @@ export default function NewYearCountdown() {
                       <Digit v={pad(t.s)} label="seconds" />
                     </div>
                   )}
-                  <p className="mt-5 text-sm text-ivory/75 md:text-base">with the Triveni family, Brampton 🪔</p>
+                  <p className="mt-5 text-sm text-ivory/75 md:text-base">with the Triveni family</p>
                 </>
               ) : (
                 <>
