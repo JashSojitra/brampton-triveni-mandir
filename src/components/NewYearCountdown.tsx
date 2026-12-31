@@ -116,6 +116,8 @@ export default function NewYearCountdown() {
   useEffect(() => {
     const offset = previewOffset();
     try { setHidden(sessionStorage.getItem(KEY) === "1"); } catch {}
+    // links from the banners (?countdown) open the full-screen countdown straight away
+    if (new URLSearchParams(location.search).has("countdown")) setOpen(true);
     const tick = () => setNow(Date.now() + offset);
     tick();
     const id = setInterval(tick, 250);
