@@ -155,6 +155,8 @@ export default function NewYearCountdown() {
   if (now === null || now < SHOW_FROM || now > SHOW_UNTIL) return null;
   const t = parts(left);
   const portrait = window.innerHeight > window.innerWidth;
+  // the last ten seconds count 10 to 1, then go straight to the celebration (no 0)
+  const finalSec = Math.ceil(left / 1000);
   
 
   const share = async () => {
@@ -210,8 +212,8 @@ export default function NewYearCountdown() {
             {done && <Petals heavy={false} />}
             {last10 && (
               <div className="pointer-events-none absolute inset-0 z-[2] grid place-items-center bg-[radial-gradient(circle,rgba(6,20,29,0.85)_0%,rgba(6,20,29,0.55)_35%,rgba(6,20,29,0)_70%)]">
-                <div key={t.s} className="nye-pop font-display font-semibold leading-none text-gold text-[clamp(11rem,min(40vw,60vh),40rem)] [text-shadow:0_0_80px_rgba(230,188,46,0.7),0_0_200px_rgba(230,188,46,0.35),0_6px_0_#8a5443]">
-                  {t.s}
+                <div key={finalSec} className="nye-pop font-display font-semibold leading-none text-gold text-[clamp(11rem,min(40vw,60vh),40rem)] [text-shadow:0_0_80px_rgba(230,188,46,0.7),0_0_200px_rgba(230,188,46,0.35),0_6px_0_#8a5443]">
+                  {finalSec}
                 </div>
               </div>
             )}
