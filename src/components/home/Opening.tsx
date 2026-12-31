@@ -1,5 +1,6 @@
 "use client";
 
+import HeroFireworks from "@/components/home/HeroFireworks";
 import { useRef, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import Image from "@/components/ui/SiteImage";
@@ -265,6 +266,8 @@ export default function Opening() {
           <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-[30%] scrim-down scrim-hero max-md:portrait:block" />
           {/* dusk wash over the sky so the light type reads */}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,24,36,.8)_0%,rgba(12,36,51,.4)_30%,rgba(12,36,51,0)_52%)]" />
+          {/* New Year 2027: fireworks behind the mandir for the first week */}
+          <HeroFireworks />
 
           <svg className="rivers pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1672 941" aria-hidden>
             <path className="river" d="M-40,140 C220,120 420,250 640,250 C800,250 900,270 978,312" fill="none" stroke="#3e94b8" strokeWidth="3.2" strokeLinecap="round" />
