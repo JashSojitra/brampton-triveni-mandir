@@ -68,7 +68,7 @@ export default function TvForm({ initial }: { initial: TvConfig }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 id="tv-flyers" className="font-display text-2xl">Flyers</h2>
-            <p className={hint}>Each one fills the screen. Set the last day and it comes down on its own. You can pick several images at once.</p>
+            <p className={hint}>Extra 16:9 flyers just for the TVs. They play right after the event flyers. Set the last day and each one comes down on its own.</p>
           </div>
           <label className={`${btn} btn-gold cursor-pointer ${busy ? "opacity-60" : ""}`}>
             {busy ? "Uploading" : "+ Add flyers"}
@@ -108,7 +108,7 @@ export default function TvForm({ initial }: { initial: TvConfig }) {
             })}
           </ul>
         ) : (
-          <p className="mt-5 rounded-xl bg-ivory p-5 text-ink/60">No flyers yet. Add your 16:9 flyers and they&apos;ll play between the built-in slides.</p>
+          <p className="mt-5 rounded-xl bg-ivory p-5 text-ink/60">No TV flyers yet. Event and class flyers from the website already play on their own; add extra 16:9 flyers here.</p>
         )}
       </section>
 
@@ -140,14 +140,8 @@ export default function TvForm({ initial }: { initial: TvConfig }) {
           <input id="tv-sec" type="number" min={5} max={60} value={t.seconds} onChange={(e) => change({ ...t, seconds: Number(e.target.value) })} className={`${cell} mt-2 w-28`} />
         </div>
         <div>
-          <label htmlFor="tv-mix" className={label}>How flyers play</label>
-          <p className={hint}>Mixing them in means each flyer comes round more than once per loop.</p>
-          <select id="tv-mix" value={t.mix} onChange={(e) => change({ ...t, mix: Number(e.target.value) })} className={`${cell} mt-2`}>
-            <option value={0}>All together, after the welcome</option>
-            <option value={1}>One after every built-in slide</option>
-            <option value={2}>One after every two built-in slides</option>
-            <option value={3}>One after every three built-in slides</option>
-          </select>
+          <p className={label}>Order on the TV</p>
+          <p className={hint}>Clock, coming-up dates, event flyers, then your TV flyers, classes, Sundarkand and the rest. Each screen is switched on or off above.</p>
         </div>
       </section>
 

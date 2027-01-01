@@ -36,6 +36,12 @@ export const TV_LINKS = {
   classForm: settings.classForm,
   hallForm: settings.hallBookingForm,
   events: `${SITE}/events`,
+  musicForm: "https://docs.google.com/forms/d/e/1FAIpQLSczE7BN0t_HCQmT_Y1z6W5b1c3GgsEj4BwbRxfuxpoWosB-SQ/viewform",
+  steam: "https://inspirely.education/collections/triveni-mandir-steam-program-for-children",
+  sundarkandEn: settings.sundarkandPdfs[0].href,
+  sundarkandHi: settings.sundarkandPdfs[1].href,
+  sundarkandGu: settings.sundarkandPdfs[2].href,
+  learn: `${SITE}/learn`,
 };
 
 async function qrSvg(text: string) {
@@ -49,6 +55,8 @@ export async function getTvData(): Promise<TvData> {
   const [{ events, announcements, classes: raw }, timers, config] = await Promise.all([getWhatsOn(), getTimers(), getTvConfig()]);
   const classes = raw.map(withClassForm);
   const links = new Set<string>(Object.values(TV_LINKS));
+  [...events, ...announcements].forEach((e) => links.add(tvLink(e, "/events")));
+  classes.forEach((c) => links.add(tvLink(c, "/learn")));
   const qr: Record<string, string> = {};
   await Promise.all([...links].map(async (l) => (qr[l] = await qrSvg(l))));
   return { events, notices: announcements, classes, timers, config, qr, at: Date.now() };

@@ -13,16 +13,26 @@ export type TvFlyer = {
 };
 
 export const TV_BUILTINS = [
-  { id: "welcome", name: "Welcome", note: "The mandir at dusk, live clock and opening hours" },
-  { id: "coming", name: "Coming up", note: "The next six events, straight from the Events page" },
-  { id: "whatsapp", name: "WhatsApp channel", note: "Big QR code and four steps to follow" },
+  { id: "welcome", name: "Clock and what's next", note: "Big clock, next aarti and the next program. Shows twice per loop" },
+  { id: "coming", name: "Coming up", note: "All upcoming event dates on one screen, from the Events page" },
+  { id: "eventFlyers", name: "Event flyers", note: "Each event and notice flyer from the Events page, one by one" },
+  { id: "whatsapp", name: "WhatsApp channel", note: "Phone preview and QR code" },
+  { id: "classes", name: "Classes overview", note: "Every class from the Classes page, with a QR to register" },
+  { id: "classFlyers", name: "Class flyers", note: "Each class flyer from the Classes page, one by one" },
+  { id: "music", name: "Music classes", note: "Singing and harmonium, Saraswati Mandali, dholak and tabla" },
+  { id: "dance", name: "Dance classes", note: "Bollywood, Kathak and Bharatanatyam" },
+  { id: "yoga", name: "Yoga", note: "Kids and adults, Saturday mornings" },
+  { id: "steam", name: "STEAM class", note: "Robotics and coding with Inspirely STEAM Education" },
+  { id: "baal", name: "Baal Shiksha", note: "The five-year program for children" },
+  { id: "sundarkand", name: "Sundarkand Path", note: "This year's dates (from Timers) and QR codes for the path in three languages" },
   { id: "week", name: "Daily aarti and weekly programs", note: "From the Timers page" },
   { id: "unite", name: "Together we unite through", note: "Puja, kirtan, pravachan and sewa" },
-  { id: "classes", name: "Classes", note: "Class names from the Classes page, with a QR to register" },
-  { id: "services", name: "Services", note: "Halls, marriage signing, Gita pravachan and astrology" },
+  { id: "marriage", name: "Registered marriage signing", note: "" },
+  { id: "gita", name: "Bhagwad Gita pravachan", note: "For funerals and shradh karma programs" },
+  { id: "astrology", name: "Astrology", note: "Birth chart readings with Dr. Yudhishthir Dhanrajh" },
   { id: "halls", name: "Hall bookings", note: "Kailash and Vaikunth, with a QR to the booking form" },
-  { id: "volunteer", name: "Volunteer", note: "Steps and QR codes for the form and channel" },
-  { id: "website", name: "Our website", note: "QR code to the website" },
+  { id: "volunteer", name: "Volunteer", note: "Photos, steps and QR codes" },
+  { id: "website", name: "Our website", note: "Phone preview and QR code" },
   { id: "place", name: "There is a place for you", note: "Closing photo collage" },
 ] as const;
 export type TvBuiltin = (typeof TV_BUILTINS)[number]["id"];
@@ -37,7 +47,7 @@ export type TvConfig = {
   mix: number;
 };
 
-export const defaultTv: TvConfig = { flyers: [], off: [], seconds: 12, mix: 2 };
+export const defaultTv: TvConfig = { flyers: [], off: [], seconds: 12, mix: 0 };
 
 const day = (v: unknown) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "");
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");

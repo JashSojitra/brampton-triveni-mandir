@@ -9,7 +9,7 @@ import type { TimerSettings } from "@/content/timers";
 export type Special = { title: string; startsAt: string; endsAt?: string };
 
 type Slot = { title: string; start: number; end: number; special: boolean };
-type Next = Slot & { now: number };
+export type Next = Slot & { now: number };
 
 const TZ = "America/Toronto";
 
@@ -29,7 +29,7 @@ function toronto(y: number, mo: number, d: number, hm: string) {
   return guess - offset(guess - offset(guess));
 }
 
-function upcoming(specials: Special[], t: TimerSettings, now: number): Next | null {
+export function upcoming(specials: Special[], t: TimerSettings, now: number): Next | null {
   const list: Slot[] = specials.map((s) => {
     const start = Date.parse(s.startsAt);
     return { title: s.title, start, end: s.endsAt ? Date.parse(s.endsAt) : start + 2 * 36e5, special: true };
@@ -71,7 +71,7 @@ function useNext(specials: Special[]) {
   return n;
 }
 
-function when(start: number, now: number) {
+export function when(start: number, now: number) {
   const d = new Date(start);
   const sameDay = (a: number, b: number) => new Date(a).toLocaleDateString("en-CA", { timeZone: TZ }) === new Date(b).toLocaleDateString("en-CA", { timeZone: TZ });
   const time = d.toLocaleTimeString("en-CA", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).replace(/\./g, "").replace(":00", "");
@@ -79,7 +79,7 @@ function when(start: number, now: number) {
   if (sameDay(start, now + 864e5)) return `Tomorrow, ${time}`;
   return `${d.toLocaleDateString("en-CA", { timeZone: TZ, weekday: "short", month: "short", day: "numeric" })}, ${time}`;
 }
-function countdown(n: Next) {
+export function countdown(n: Next) {
   if (n.start <= n.now) return "Happening now";
   const m = Math.round((n.start - n.now) / 60000);
   if (m < 1) return "Starting now";
