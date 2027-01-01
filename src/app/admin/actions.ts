@@ -6,6 +6,7 @@ import { pool, q } from "@/lib/db";
 import { audit, requireRole, getMe, ROLES, type Role } from "@/lib/staff";
 import type { Kind } from "@/lib/content";
 import { cleanTimers } from "@/content/timers";
+import { cleanTv } from "@/content/tv";
 import { isImageSlot } from "@/content/images";
 import { syncKnowledge, SECTIONS } from "@/lib/knowledge";
 
@@ -222,6 +223,19 @@ export async function saveTimers(raw: unknown): Promise<Result> {
     updateTag("timers");
     await refreshKnowledge();
     return "Saved. The clocks on the site use the new times now.";
+  });
+}
+
+/* ---------------- mandir TVs ---------------- */
+
+export async function saveTv(raw: unknown): Promise<Result> {
+  return wrap(async () => {
+    const me = await requireRole("editor");
+    const clean = cleanTv(raw);
+    await q(`INSERT INTO app_meta (key, value) VALUES ('tv', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`, [JSON.stringify(clean)]);
+    await audit(me, "Updated the TV slideshow", `${clean.flyers.length} flyers`);
+    updateTag("tv");
+    return "Saved. The TVs pick it up within five minutes.";
   });
 }
 

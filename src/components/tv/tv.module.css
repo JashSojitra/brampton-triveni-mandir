@@ -1,0 +1,224 @@
+/* Plain CSS (no Tailwind layers) so older TV browsers still draw it. Everything is laid out on a 1920x1080 stage that is scaled to the screen. */
+
+.root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0c2433;
+  cursor: none;
+  z-index: 50;
+}
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  margin: -540px 0 0 -960px;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  font-family: "Mukta", system-ui, sans-serif;
+  color: #3b2a22;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.slide.show {
+  opacity: 1;
+}
+
+.display {
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  margin: 0;
+}
+.deva {
+  font-family: "Rozha One", "Noto Serif Devanagari", serif;
+  color: #ab725f;
+  line-height: 1.1;
+}
+.ivory { background: #fbf7ec; }
+.sand { background: #f2ead6; }
+.night { background: #0c2433; color: #fbf7ec; }
+.night .deva { color: #f3dc8c; }
+.gold { background: #e6bc2e; }
+
+/* reveal: children with .up rise in, staggered by --d */
+.up {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.show .up {
+  animation: up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(0.25s + var(--d, 0) * 0.12s);
+}
+@keyframes up {
+  to { opacity: 1; transform: none; }
+}
+/* slow drift on photos */
+.drift {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.show .drift {
+  animation: drift var(--dur, 14s) linear forwards;
+}
+@keyframes drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09); }
+}
+.lite .drift, .lite .show .up { animation: none; opacity: 1; transform: none; }
+.lite .up { opacity: 1; transform: none; }
+.lite .slide { transition-duration: 0.4s; }
+
+/* the three rivers: a thin stripe used as the signature across slides */
+.rivers {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: linear-gradient(90deg, #3e94b8 0 33.3%, #8ca43e 33.3% 66.6%, #e6bc2e 66.6% 100%);
+}
+
+/* top bar on information slides: logo on the left, clock on the right */
+.top {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+.brand small {
+  display: block;
+  font-family: "Mukta", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.brand img { width: 74px; height: 74px; }
+.clock {
+  text-align: right;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.clock b {
+  display: block;
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: 1px;
+}
+
+/* footer line on information slides */
+.foot {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  bottom: 40px;
+  display: flex;
+  gap: 48px;
+  font-size: 24px;
+  font-weight: 500;
+  opacity: 0.75;
+  z-index: 3;
+}
+
+.body {
+  position: absolute;
+  left: 96px;
+  right: 96px;
+  top: 190px;
+  bottom: 110px;
+}
+
+.qrBox {
+  background: #fbf7ec;
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 30px 60px -30px rgba(12, 36, 51, 0.45);
+  display: inline-block;
+  text-align: center;
+}
+.qrBox svg { display: block; width: 100%; height: auto; }
+.qrBox p {
+  margin: 14px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0c2433;
+}
+
+.chip {
+  display: inline-block;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: #e6bc2e;
+  color: #0c2433;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.card {
+  border-radius: 36px;
+  overflow: hidden;
+  position: relative;
+}
+.arch {
+  clip-path: url(#arch-clip);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 10px;
+  background: rgba(251, 247, 236, 0.55);
+  z-index: 5;
+  transform-origin: 0 50%;
+}
+
+/* a flyer shown exactly as designed, over a soft blurred copy of itself */
+.flyerBg {
+  position: absolute;
+  inset: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  object-fit: cover;
+  filter: blur(50px) brightness(0.45) saturate(1.2);
+}
+.lite .flyerBg { display: none; }
+.flyer {
+  position: absolute;
+  object-fit: contain;
+  border-radius: 26px;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7);
+}

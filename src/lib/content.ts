@@ -5,6 +5,7 @@ import { ensureSchema } from "./schema";
 import * as bundled from "@/content/whatsOn";
 import type { FeaturedPopup, WhatsOnItem } from "@/content/whatsOn";
 import { cleanTimers, defaultTimers, type TimerSettings } from "@/content/timers";
+import { cleanTv, defaultTv, type TvConfig } from "@/content/tv";
 
 export type Kind = "event" | "notice" | "class";
 
@@ -152,6 +153,22 @@ export async function getTimers(): Promise<TimerSettings> {
   } catch (e) {
     console.error("timers: using defaults", e);
     return defaultTimers;
+  }
+}
+
+/** What the mandir TVs show. Cached until someone saves /admin/tv. */
+export async function getTvConfig(): Promise<TvConfig> {
+  "use cache";
+  cacheTag("tv");
+  cacheLife("hours");
+  if (!hasDb) return defaultTv;
+  try {
+    await ensureSchema();
+    const [row] = await q<{ value: string }>(`SELECT value FROM app_meta WHERE key = 'tv'`);
+    return row ? cleanTv(JSON.parse(row.value)) : defaultTv;
+  } catch (e) {
+    console.error("tv: using defaults", e);
+    return defaultTv;
   }
 }
 

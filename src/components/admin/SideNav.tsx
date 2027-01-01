@@ -15,6 +15,7 @@ const ICONS: Record<string, string> = {
   popup: "M4 5h16v11H8l-4 4zM8 9h8M8 12h5",
   access: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c0-3.3 3.6-6 8-6s8 2.7 8 6",
   activity: "M3 12h4l3-8 4 16 3-8h4",
+  tv: "M3 5h18v12H3zM8 21h8M12 17v4",
   timers: "M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2.5 2.5M9 2h6",
   stories: "M5 4h14v16H5zM8.5 8h7M8.5 11.5h7M8.5 15h4",
   gallery: "M3 7h4v13H3zM9 4h12v16H9zM9 15l3.5-3.5 3 3 2-2L21 16",
