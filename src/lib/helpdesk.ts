@@ -404,13 +404,14 @@ const INTENTS: Intent[] = [
     weight: 3,
     answer: (l) => ({
       text: t(
-        `We'd love your help. Email ${settings.volunteerEmail} or join the volunteers' WhatsApp channel.`,
-        `आपकी सेवा का स्वागत है। ${settings.volunteerEmail} पर ईमेल करें या स्वयंसेवकों के WhatsApp चैनल से जुड़ें।`,
-        `તમારી સેવાનું સ્વાગત છે. ${settings.volunteerEmail} પર ઇમેઇલ કરો અથવા સ્વયંસેવકોની WhatsApp ચેનલમાં જોડાઓ.`,
-        `ਤੁਹਾਡੀ ਸੇਵਾ ਦਾ ਸੁਆਗਤ ਹੈ। ${settings.volunteerEmail} 'ਤੇ ਈਮੇਲ ਕਰੋ ਜਾਂ ਵਲੰਟੀਅਰਾਂ ਦੇ WhatsApp ਚੈਨਲ ਨਾਲ ਜੁੜੋ।`,
+        `We'd love your help! Sign up once on the volunteer form, watch the short orientation video, then come to any program and check in at reception. Sign in and out in the log book each time if you need hours.`,
+        `आपकी सेवा का स्वागत है! एक बार स्वयंसेवक फ़ॉर्म भरें, छोटा ओरिएंटेशन वीडियो देखें, फिर किसी भी कार्यक्रम में आकर रिसेप्शन पर बताएँ। घंटे चाहिए तो हर बार लॉग बुक में आने और जाने का समय लिखें।`,
+        `તમારી સેવાનું સ્વાગત છે! એક વાર સ્વયંસેવક ફોર્મ ભરો, ટૂંકો ઓરિએન્ટેશન વીડિયો જુઓ, પછી કોઈપણ કાર્યક્રમમાં આવીને રિસેપ્શન પર જણાવો. કલાકો જોઈએ તો દર વખતે લોગ બુકમાં આવવા-જવાનો સમય લખો.`,
+        `ਤੁਹਾਡੀ ਸੇਵਾ ਦਾ ਸੁਆਗਤ ਹੈ! ਇੱਕ ਵਾਰ ਵਲੰਟੀਅਰ ਫ਼ਾਰਮ ਭਰੋ, ਛੋਟੀ ਓਰੀਐਂਟੇਸ਼ਨ ਵੀਡੀਓ ਦੇਖੋ, ਫਿਰ ਕਿਸੇ ਵੀ ਪ੍ਰੋਗਰਾਮ ਵਿੱਚ ਆ ਕੇ ਰਿਸੈਪਸ਼ਨ 'ਤੇ ਦੱਸੋ। ਘੰਟੇ ਚਾਹੀਦੇ ਹੋਣ ਤਾਂ ਹਰ ਵਾਰ ਲੌਗ ਬੁੱਕ ਵਿੱਚ ਆਉਣ-ਜਾਣ ਦਾ ਸਮਾਂ ਲਿਖੋ।`,
       )[l],
       links: [
-        { label: L.email[l], href: `mailto:${settings.volunteerEmail}?subject=Volunteering` },
+        { label: "Volunteer form", href: settings.volunteerForm },
+        { label: "Orientation", href: "/get-involved#orientation" },
         { label: "WhatsApp", href: settings.social.whatsappVolunteers },
       ],
     }),

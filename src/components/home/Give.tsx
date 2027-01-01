@@ -68,8 +68,11 @@ export default function Give() {
               <a href={settings.social.whatsappVolunteers} target="_blank" rel="noreferrer" className="btn btn-ink">
                 Join the volunteer channel
               </a>
-              <a href={`mailto:${settings.volunteerEmail}?subject=Question%20about%20volunteering`} className="btn bg-ivory text-ink hover:bg-white">
-                Email the volunteer team
+              <a href={settings.volunteerForm} target="_blank" rel="noreferrer" className="btn bg-ivory text-ink hover:bg-white">
+                Sign up to volunteer
+              </a>
+              <a href="/get-involved#orientation" className="btn bg-ivory/60 text-ink hover:bg-white">
+                Watch the orientation
               </a>
             </div>
           </div>

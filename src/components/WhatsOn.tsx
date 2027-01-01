@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, Fragment } from "react";
 import { createPortal } from "react-dom";
 import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
@@ -251,7 +251,10 @@ export default function WhatsOn({
   only,
   heading = "What's On at Triveni",
   data,
+  between,
 }: {
+  /** shown between the events strip and the classes strip */
+  between?: React.ReactNode;
   /** live content from the admin dashboard; the bundled content when the database isn't connected */
   data?: { events: WhatsOnItem[]; announcements: WhatsOnItem[]; classes: WhatsOnItem[] };
   id?: string;
@@ -302,7 +305,10 @@ export default function WhatsOn({
         </h2>
       </div>
       {rows.map((r, ri) => (
-        <Row key={r.id} id={r.id} title={r.title} hint={r.hint} items={r.items} more={r.more} solo={!!only} onOpen={(i) => setOpen({ row: ri, i })} />
+        <Fragment key={r.id}>
+          <Row id={r.id} title={r.title} hint={r.hint} items={r.items} more={r.more} solo={!!only} onOpen={(i) => setOpen({ row: ri, i })} />
+          {ri === 0 && between && <div className="my-12 md:my-16">{between}</div>}
+        </Fragment>
       ))}
       {mounted &&
         createPortal(<AnimatePresence>{open && <Viewer items={rows[open.row].items} index={open.i} onClose={close} onMove={move} />}</AnimatePresence>, document.body)}

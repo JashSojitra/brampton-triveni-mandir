@@ -14,6 +14,7 @@ export const settings = {
   /** Triveni Vidya class registration (Google Form the office already uses) */
   classForm: "https://forms.gle/8kGJLtxztRcrSFWo9",
   volunteerEmail: "volunteers@trivenimandir.ca",
+  volunteerForm: "https://docs.google.com/forms/d/e/1FAIpQLSffrKwwZdGqCluQxdo1eHbRv3fq63c95BkdbfUNPkoV4jRqSA/viewform",
   donationsEmail: "donations@trivenimandir.ca",
   hours: { open: "8:00 am", close: "9:00 pm", label: "Open every day, 8 am to 9 pm" },
   aarti: [

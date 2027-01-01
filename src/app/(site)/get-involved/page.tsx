@@ -4,6 +4,7 @@ import { breadcrumb } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import RiverThread from "@/components/RiverThread";
 import Give from "@/components/home/Give";
+import VolunteerGuide from "@/components/VolunteerGuide";
 import NewsletterForm from "@/components/NewsletterForm";
 import SectionHead from "@/components/ui/SectionHead";
 import { wrapCls } from "@/lib/ui";
@@ -22,6 +23,7 @@ export default function GetInvolvedPage() {
       </PageHero>
       <RiverThread>
         <Give />
+        <VolunteerGuide />
         <section aria-labelledby="groups" className="bg-ivory py-24 md:py-32">
           <div className={`${wrapCls} grid grid-cols-1 gap-6 md:grid-cols-2`}>
             <div className="md:col-span-2"><SectionHead id="groups" deva="दान और सेवा" title="Groups to Join" /></div>
