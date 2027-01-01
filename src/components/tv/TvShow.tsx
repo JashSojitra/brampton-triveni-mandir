@@ -121,6 +121,7 @@ function Welcome({ data, dur }: { data: TvData; dur: number }) {
     <div className={s.night} style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 72% 100%, #1b4a63 0%, #0c2433 55%, #071824 100%)" }}>
       <div style={{ position: "absolute", right: -40, bottom: 0, width: 1240, height: 698 }}>
         <Photo src="/img/approach/back.webp" dur={dur} style={{ position: "absolute", inset: 0, WebkitMaskImage: "linear-gradient(90deg,transparent,#000 22%)", maskImage: "linear-gradient(90deg,transparent,#000 22%)", opacity: 0.55 }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#0c2433 0%,rgba(12,36,51,.6) 18%,rgba(12,36,51,0) 45%)" }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/approach/mandir.webp" alt="" style={{ position: "absolute", left: "31.82%", top: "31.88%", width: "40.19%", height: "47.61%", objectFit: "contain", filter: "drop-shadow(0 0 50px rgba(243,220,140,.35))" }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
