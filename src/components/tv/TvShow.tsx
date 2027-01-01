@@ -243,7 +243,7 @@ function Welcome({ data, dur, events }: { data: TvData; dur: number; events: Wha
     <Slate bg={s.night} style={{ background: "radial-gradient(ellipse at 80% 20%, #1b4a63 0%, #0c2433 55%, #071824 100%)" }}>
       <div style={{ position: "absolute", right: 0, top: 0, width: 1000, height: 640 }}>
         <Photo src="/img/approach/back.webp" dur={dur} w={1920} style={{ position: "absolute", inset: 0, opacity: 0.5, WebkitMaskImage: "linear-gradient(90deg,transparent,#000 35%)", maskImage: "linear-gradient(90deg,transparent,#000 35%)" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg,#0c2433 0%,rgba(12,36,51,0) 40%),linear-gradient(180deg,#0c2433 0%,rgba(12,36,51,0) 30%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,#123a50 0%,rgba(18,58,80,.85) 12%,rgba(12,36,51,0) 45%),linear-gradient(0deg,#0c2433 0%,rgba(12,36,51,0) 40%),linear-gradient(180deg,#0c2433 0%,rgba(12,36,51,0) 30%)" }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/approach/mandir.webp" alt="" style={{ position: "absolute", left: 330, top: 130, width: 600, height: 400, objectFit: "contain", filter: "drop-shadow(0 0 60px rgba(243,220,140,.3))" }} />
       </div>
