@@ -217,8 +217,8 @@ const DateBlock = ({ d, size = 120 }: { d: Date; size?: number }) => (
 
 /* ---------- slides ---------- */
 
-/** The first screen: a big clock, the next aarti and what's on next, readable from the back of the hall. */
-function Welcome({ data, dur, events }: { data: TvData; dur: number; events: WhatsOnItem[] }) {
+/** The first screen. One thing at a time, biggest first: the time, then the next aarti, then what's on. */
+function Welcome({ data, events }: { data: TvData; dur: number; events: WhatsOnItem[] }) {
   const now = useNow(10000);
   const [next, setNext] = useState<Next | null>(null);
   const [ts, setTs] = useState(0);
@@ -234,19 +234,24 @@ function Welcome({ data, dur, events }: { data: TvData; dur: number; events: Wha
   }, [events, data.timers]);
   const a = now ? nextAarti(data, now) : null;
   const open = now ? now.getHours() >= 8 && now.getHours() < 21 : false;
-  // the next big event with a flyer, unless it's already the "up next" card
+  // the next big event with a flyer, unless it's already the first row
   const special = ts ? events.find((e) => e.startsAt && Date.parse(e.endsAt ?? e.startsAt) > ts && e.title !== next?.title) : undefined;
   const sp: Next | null = special ? { title: special.title, start: Date.parse(special.startsAt!), end: Date.parse(special.endsAt ?? special.startsAt!) + 72e5, special: true, now: ts } : null;
-  const live = next && next.start <= next.now;
+  const live = !!next && next.start <= next.now;
+  const until = next ? new Date(next.end).toLocaleTimeString("en-CA", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).replace(/\./g, "").replace(":00", "") : "";
+  const pill = (t: string, dark?: boolean) => (
+    <span style={{ display: "inline-block", padding: "6px 22px", borderRadius: 999, background: dark ? C.night : C.gold, color: dark ? C.gold : C.night, fontSize: 30, fontWeight: 800, whiteSpace: "nowrap" }}>{t}</span>
+  );
 
   return (
-    <Slate bg={s.night} style={{ background: "radial-gradient(ellipse at 80% 20%, #1b4a63 0%, #0c2433 55%, #071824 100%)" }}>
-      <div style={{ position: "absolute", right: 0, top: 0, width: 1000, height: 640 }}>
-        <Photo src="/img/approach/back.webp" dur={dur} w={1920} style={{ position: "absolute", inset: 0, opacity: 0.5, WebkitMaskImage: "linear-gradient(90deg,transparent,#000 35%)", maskImage: "linear-gradient(90deg,transparent,#000 35%)" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,#123a50 0%,rgba(18,58,80,.85) 12%,rgba(12,36,51,0) 45%),linear-gradient(0deg,#0c2433 0%,rgba(12,36,51,0) 40%),linear-gradient(180deg,#0c2433 0%,rgba(12,36,51,0) 30%)" }} />
+    <div style={{ position: "absolute", inset: 0, background: C.night, color: C.ivory }}>
+      {/* the mandir, fading into the night on the left and the bottom */}
+      <div style={{ position: "absolute", right: 0, top: 0, width: 1040, height: 700 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/approach/mandir.webp" alt="" style={{ position: "absolute", left: 330, top: 130, width: 600, height: 400, objectFit: "contain", filter: "drop-shadow(0 0 60px rgba(243,220,140,.3))" }} />
+        <img src={img("/img/newsletter/2026-thanks/mandir.jpg", 1200)} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "60% 40%", display: "block" }} />
+        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(90deg,${C.night} 0%,rgba(12,36,51,.75) 18%,rgba(12,36,51,0) 55%),linear-gradient(0deg,${C.night} 0%,rgba(12,36,51,0) 45%),linear-gradient(180deg,rgba(12,36,51,.7) 0%,rgba(12,36,51,0) 25%)` }} />
       </div>
+
       <div className={s.top} style={{ color: C.ivory }}>
         <div className={s.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -256,65 +261,70 @@ function Welcome({ data, dur, events }: { data: TvData; dur: number; events: Wha
       </div>
 
       {now && (
-        <div style={{ position: "absolute", left: 96, top: 170 }}>
-          <Up><div className={s.deva} style={{ fontSize: 50 }}>स्वागत है · Welcome</div></Up>
-          <Up d={1}><div className={s.display} style={{ fontSize: 230, letterSpacing: "-0.04em", lineHeight: 0.95, marginTop: 10 }}>{clockText(now)}</div></Up>
-          <Up d={2}>
-            <div style={{ display: "flex", alignItems: "center", gap: 28, marginTop: 18, fontSize: 44 }}>
-              <span>{now.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" })}</span>
-              <span style={{ padding: "8px 26px", borderRadius: 999, background: open ? C.leaf : C.terra, fontSize: 34, fontWeight: 700 }}>
-                {open ? "Open now, until 9 pm" : "Closed. Opens at 8 am"}
-              </span>
-            </div>
+        <>
+          <Up style={{ position: "absolute", left: 96, top: 190 }}>
+            <div className={s.deva} style={{ fontSize: 44 }}>स्वागत है</div>
           </Up>
-        </div>
+          <Up d={1} style={{ position: "absolute", left: 90, top: 250 }}>
+            <div className={s.display} style={{ fontSize: 250, letterSpacing: "-0.045em", lineHeight: 0.9 }}>{clockText(now)}</div>
+          </Up>
+          <Up d={1.5} style={{ position: "absolute", left: 96, top: 500, display: "flex", alignItems: "center", gap: 26 }}>
+            <span style={{ fontSize: 42, fontWeight: 500, opacity: 0.85 }}>{now.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" })}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 12, fontSize: 32, fontWeight: 700, color: open ? "#b9d46a" : C.goldSoft }}>
+              <span style={{ width: 16, height: 16, borderRadius: "50%", background: open ? C.leaf : C.terra }} />
+              {open ? "Open until 9 pm" : "Closed. Opens at 8 am"}
+            </span>
+          </Up>
+        </>
       )}
 
-      <div style={{ position: "absolute", left: 96, right: 96, bottom: 70, height: 330, display: "grid", gridTemplateColumns: sp ? "1fr 1fr 1.25fr" : "1fr 1.5fr", gap: 30 }}>
+      <div style={{ position: "absolute", left: 96, right: 96, top: 640, bottom: 56, display: "grid", gridTemplateColumns: "600px 1fr", gap: 32 }}>
         {a && (
-          <Up d={3} style={{ height: "100%" }}>
-            <div className={s.card} style={{ height: "100%", background: C.gold, color: C.night, padding: "34px 40px", display: "flex", gap: 26 }}>
-              <Flame size={130} />
+          <Up d={2.5} style={{ height: "100%" }}>
+            <div className={s.card} style={{ height: "100%", background: C.gold, color: C.night, padding: "34px 44px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 34, fontWeight: 800 }}>
+                <Flame size={70} /> {a.tomorrow ? "First aarti tomorrow" : "Next aarti"}
+              </div>
               <div>
-                <div style={{ fontSize: 32, fontWeight: 700 }}>{a.tomorrow ? "First aarti tomorrow" : "Next aarti"}</div>
-                <div className={s.display} style={{ fontSize: 100, marginTop: 8 }}>{fmtClock(a.time)}</div>
-                <div style={{ fontSize: 30, marginTop: 6 }}>{a.label}</div>
-                <div style={{ fontSize: 42, fontWeight: 800, marginTop: 10 }}>{a.left}</div>
+                <div className={s.display} style={{ fontSize: 150, lineHeight: 0.9 }}>{fmtClock(a.time)}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 18 }}>
+                  <span style={{ fontSize: 32, fontWeight: 600 }}>{a.label}</span>
+                  {pill(a.left, true)}
+                </div>
               </div>
             </div>
           </Up>
         )}
-        {next && (
-          <Up d={4} style={{ height: "100%" }}>
-            <div className={s.card} style={{ height: "100%", background: "rgba(251,247,236,.08)", border: "2px solid rgba(251,247,236,.14)", padding: "34px 40px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 32, fontWeight: 700, color: C.goldSoft }}>
-                <Icon name="bell" bg="rgba(230,188,46,.18)" size={60} /> {live ? "Happening now" : "Up next at the mandir"}
+        <Up d={3.5} style={{ height: "100%" }}>
+          <div className={s.card} style={{ height: "100%", background: C.ivory, color: C.ink, padding: "30px 40px", display: "flex", flexDirection: "column" }}>
+            <div style={{ fontSize: 34, fontWeight: 800, color: C.terraDeep }}>Today at the mandir</div>
+            {next && (
+              <div style={{ display: "flex", alignItems: "center", gap: 26, padding: "18px 0", borderBottom: sp ? "2px solid rgba(59,42,34,.12)" : "none", flex: sp ? undefined : 1 }}>
+                <Icon name="bell" size={76} bg={live ? C.leaf : C.night} fg={live ? C.ivory : C.gold} />
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontSize: 26, fontWeight: 700, color: live ? "#5f7a1c" : C.terraDeep }}>{live ? "Happening now" : "Up next"}</div>
+                  <div className={s.display} style={{ fontSize: 58, marginTop: 2 }}>{next.title}</div>
+                </div>
+                {pill(live ? `Until ${until}` : `${whenText(next.start, next.now)}`)}
               </div>
-              <div className={s.display} style={{ fontSize: next.title.length > 18 ? 62 : 76, marginTop: 20 }}>{next.title}</div>
-              <div style={{ fontSize: 34, marginTop: 10, color: "rgba(251,247,236,.8)" }}>
-                {live ? `Until ${new Date(next.end).toLocaleTimeString("en-CA", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).replace(/\./g, "")}` : whenText(next.start, next.now)}
+            )}
+            {sp && special && (
+              <div style={{ display: "flex", alignItems: "center", gap: 26, paddingTop: 18 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img(special.image, 384)} alt="" style={{ width: 76, height: 104, objectFit: "cover", objectPosition: "top", borderRadius: 14, flexShrink: 0 }} />
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontSize: 26, fontWeight: 700, color: C.terraDeep }}>Next special event</div>
+                  <div className={s.display} style={{ fontSize: 50, marginTop: 2 }}>{special.title}</div>
+                  <div style={{ fontSize: 28, marginTop: 2 }}>{whenText(sp.start, sp.now)}</div>
+                </div>
+                {pill(countdown(sp), true)}
               </div>
-              {!live && <div style={{ display: "inline-block", marginTop: 18, padding: "6px 24px", borderRadius: 999, background: C.gold, color: C.night, fontSize: 36, fontWeight: 800 }}>{countdown(next)}</div>}
-            </div>
-          </Up>
-        )}
-        {sp && special && (
-          <Up d={5} style={{ height: "100%" }}>
-            <div className={s.card} style={{ height: "100%", background: C.ivory, color: C.ink, display: "flex" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img(special.image, 640)} alt="" style={{ width: 240, height: "100%", objectFit: "cover", objectPosition: "top" }} />
-              <div style={{ padding: "30px 34px", minWidth: 0 }}>
-                <div style={{ fontSize: 30, fontWeight: 700, color: C.terraDeep }}>Next special event</div>
-                <div className={s.display} style={{ fontSize: special.title.length > 18 ? 50 : 62, marginTop: 12 }}>{special.title}</div>
-                <div style={{ fontSize: 30, marginTop: 10 }}>{whenText(sp.start, sp.now)}</div>
-                <div style={{ display: "inline-block", marginTop: 16, padding: "6px 22px", borderRadius: 999, background: C.night, color: C.gold, fontSize: 32, fontWeight: 800 }}>{countdown(sp)}</div>
-              </div>
-            </div>
-          </Up>
-        )}
+            )}
+          </div>
+        </Up>
       </div>
       <div className={s.rivers} />
-    </Slate>
+    </div>
   );
 }
 
@@ -454,148 +464,88 @@ function WhatsApp({ data, links, events }: { data: TvData; links: Links; events:
   );
 }
 
-function Classes({ data, links, items }: { data: TvData; links: Links; items: WhatsOnItem[] }) {
-  const list = items.slice(0, 10);
+/** One class for the TV: a flyer from the Classes page, or a class from the program guide shown with a photo. */
+type TvClass = { key: string; title: string; when: string; image?: string; photo?: boolean; link: string; icon?: string };
+
+const CLASS_EXTRAS: Record<"music" | "dance" | "yoga" | "steam", (l: Links) => TvClass[]> = {
+  music: (l) => [{ key: "music", title: "Music classes", when: "Singing and harmonium, Saraswati Mandali, dholak and tabla", image: "/img/tv/music-mandali.webp", photo: true, link: l.musicForm }],
+  dance: (l) => [
+    { key: "bollywood", title: "Bollywood dance", when: "Wednesdays: ages 5 to 9 at 6 pm, ages 10 to 16 at 7 pm, ladies at 8 pm", image: "/img/tv/dance-bollywood.webp", photo: true, link: l.classForm },
+    { key: "bharatanatyam", title: "Bharatanatyam", when: "New students: Fridays, 5:30 to 6:30 pm. Minimum age 5", image: "/img/tv/dance-bharatanatyam.webp", photo: true, link: l.classForm },
+  ],
+  yoga: (l) => [{ key: "yoga", title: "Yoga", when: "Saturdays: adults 8:45 am, kids 10 am. Bring a mat. Seniors 60+ free", image: "/img/tv/yoga-kids.webp", photo: true, link: l.classForm }],
+  steam: (l) => [{ key: "steam", title: "STEAM class", when: "Ages 7 to 14. Robotics, coding, Python and AI with Inspirely", icon: "robot", link: l.steam }],
+};
+
+function ClassPicture({ c, height }: { c: TvClass; height: number }) {
+  if (c.icon)
+    return (
+      <div style={{ height, borderRadius: 22, background: `radial-gradient(ellipse at 70% 30%,#1b4a63 0%,${C.night} 70%)`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20 }}>
+        <Icon name={c.icon} size={150} bg={C.gold} fg={C.night} />
+        <div style={{ display: "flex", gap: 12 }}>
+          {["code", "chip", "brain"].map((n) => <Icon key={n} name={n} size={62} bg="rgba(251,247,236,.1)" fg={C.goldSoft} />)}
+        </div>
+      </div>
+    );
+  return (
+    <div style={{ height, borderRadius: 22, overflow: "hidden", background: C.sand, boxShadow: "0 24px 50px -30px rgba(12,36,51,.6)" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={img(c.image!, 640)} alt="" style={{ width: "100%", height: "100%", objectFit: c.photo ? "cover" : "contain", display: "block" }} />
+    </div>
+  );
+}
+
+/** The class index: every class on one screen, then the classes four at a time. */
+function Classes({ data, links, items }: { data: TvData; links: Links; items: TvClass[] }) {
+  const cols = Math.min(8, Math.max(5, Math.ceil(items.length / 2)));
+  const list = items.slice(0, cols * 2);
   return (
     <Slate bg={s.ivory}>
       <Top data={data} />
-      <div className={s.body} style={{ right: 500 }}>
-        <Title deva="त्रिवेणी विद्या" size={88}>Classes for every age</Title>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: "22px 20px", marginTop: 30 }}>
+      <div className={s.body} style={{ right: 470 }}>
+        <Title deva="त्रिवेणी विद्या" size={84}>Classes for every age</Title>
+        <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols},1fr)`, gap: "22px 16px", marginTop: 26 }}>
           {list.map((c, i) => (
-            <Up key={c.id ?? c.title} d={2 + i * 0.35}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img(c.image, 384)} alt="" style={{ width: "100%", height: 250, objectFit: "cover", objectPosition: "top", borderRadius: 20, display: "block", boxShadow: "0 20px 40px -24px rgba(12,36,51,.6)" }} />
-              <div className={s.display} style={{ fontSize: 26, marginTop: 10, lineHeight: 1.1 }}>{c.title}</div>
-              {c.when && <div style={{ fontSize: 19, color: C.terraDeep, fontWeight: 600, marginTop: 2, lineHeight: 1.2 }}>{c.when}</div>}
+            <Up key={c.key} d={2 + i * 0.25}>
+              <ClassPicture c={c} height={cols > 6 ? 210 : 250} />
+              <div className={s.display} style={{ fontSize: cols > 6 ? 22 : 26, marginTop: 10, lineHeight: 1.1 }}>{c.title}</div>
             </Up>
           ))}
         </div>
       </div>
-      <div style={{ position: "absolute", right: 96, top: 250, width: 360 }}>
-        <Up d={3}><Qr svg={data.qr[links.classForm]} label="Scan to register" size={316} /></Up>
-        <Up d={4}><p style={{ fontSize: 30, marginTop: 26, lineHeight: 1.35 }}>Questions? Ask at reception or call {settings.phone}.</p></Up>
+      <div style={{ position: "absolute", right: 96, top: 250, width: 330 }}>
+        <Up d={3}><Qr svg={data.qr[links.classForm]} label="Scan to register" size={286} /></Up>
+        <Up d={4}><p style={{ fontSize: 28, marginTop: 24, lineHeight: 1.35 }}>Each class comes up next, with its own code. Questions? Call {settings.phone}.</p></Up>
       </div>
       <div className={s.rivers} />
     </Slate>
   );
 }
 
-function Music({ data, links, dur }: { data: TvData; links: Links; dur: number }) {
-  const three = [
-    { t: "Singing and Harmonium", src: "/img/tv/music-singing.webp", size: 360 },
-    { t: "Saraswati Mandali", src: "/img/tv/music-mandali.webp", size: 420 },
-    { t: "Dholak and Tabla", src: "/img/tv/music-tabla.webp", size: 360 },
-  ];
-  return (
-    <Slate bg={s.ivory} style={{ background: `linear-gradient(180deg,${C.ivory} 0%,${C.ivory} 64%,${C.gold} 64%)` }}>
-      <Top data={data} />
-      <div className={s.body}>
-        <Title deva="त्रिवेणी विद्यापीठ" size={100}>Music classes</Title>
-        <div style={{ display: "flex", gap: 56, marginTop: 30, alignItems: "flex-end" }}>
-          {three.map((x, i) => (
-            <Up key={x.t} d={2 + i} style={{ textAlign: "center", width: 420 }}>
-              <Photo src={x.src} dur={dur} w={640} className={s.circle} style={{ width: x.size, height: x.size, margin: "0 auto" }} />
-              <div className={s.display} style={{ fontSize: 42, marginTop: 18, color: C.night }}>{x.t}</div>
-            </Up>
-          ))}
-          <Up d={5} style={{ marginLeft: "auto" }}><Qr svg={data.qr[links.musicForm]} label="Scan to register" size={250} /></Up>
-        </div>
-      </div>
-      <div className={s.rivers} />
-    </Slate>
-  );
-}
-
-function Dance({ data, dur, items }: { data: TvData; dur: number; items: WhatsOnItem[] }) {
-  const kathak = items.find((c) => /kathak/i.test(c.title));
-  const cols = [
-    { t: "Bollywood", src: "/img/tv/dance-bollywood.webp", rows: ["Ages 5 to 9: Wednesdays, 6 to 7 pm", "Ages 10 to 16: Wednesdays, 7 to 8 pm", "Ladies: Wednesdays, 8 to 9 pm", "New students join the first Wednesday of each month"] },
-    { t: "Kathak", src: "/img/tv/dance-kathak.webp", rows: kathak?.when ? [kathak.when, "Minimum age 5", "New students join the first Sunday of each month"] : ["Juniors: Sundays, 3:30 to 4:15 pm", "Seniors: Sundays, 4:15 to 5 pm", "New students join the first Sunday of each month"] },
-    { t: "Bharatanatyam", src: "/img/tv/dance-bharatanatyam.webp", rows: ["Current students: Thursdays, 5 to 8 pm", "New students: Fridays, 5:30 to 6:30 pm", "Minimum age 5"] },
-  ];
-  return (
-    <Slate bg={s.sand}>
-      <Top data={data} />
-      <div className={s.body}>
-        <Title deva="नृत्य" size={92}>Dance classes</Title>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 44, marginTop: 30 }}>
-          {cols.map((c, i) => (
-            <Up key={c.t} d={2 + i} style={{ display: "flex", gap: 26 }}>
-              <Photo src={c.src} dur={dur} w={640} className={s.arch} style={{ width: 230, height: 560, flexShrink: 0 }} />
-              <div style={{ paddingTop: 140 }}>
-                <div className={s.display} style={{ fontSize: 48 }}>{c.t}</div>
-                {c.rows.map((r) => <p key={r} style={{ fontSize: 26, lineHeight: 1.3, marginTop: 12 }}>{r}</p>)}
-              </div>
-            </Up>
-          ))}
-        </div>
-      </div>
-      <Foot />
-      <div className={s.rivers} />
-    </Slate>
-  );
-}
-
-function Yoga({ data, dur }: { data: TvData; dur: number }) {
+function ClassGroup({ data, group, page, pages }: { data: TvData; group: TvClass[]; page: number; pages: number }) {
   return (
     <Slate bg={s.ivory}>
       <Top data={data} />
-      <div className={s.body} style={{ right: 900 }}>
-        <Title deva="योग" size={104}>Yoga on Saturday mornings</Title>
-        <div style={{ display: "grid", gap: 22, marginTop: 36 }}>
-          <Up d={2}>
-            <div className={s.card} style={{ background: C.sand, padding: "26px 32px", display: "flex", gap: 24, alignItems: "center" }}>
-              <Icon name="people" bg={C.leaf} fg={C.ivory} />
-              <div><div className={s.display} style={{ fontSize: 46 }}>Yoga for adults</div><div style={{ fontSize: 32, marginTop: 4 }}>Saturdays, 8:45 to 9:45 am</div><div style={{ fontSize: 26, color: C.terraDeep, fontWeight: 700 }}>Seniors 60+ join free</div></div>
-            </div>
-          </Up>
-          <Up d={3}>
-            <div className={s.card} style={{ background: C.sand, padding: "26px 32px", display: "flex", gap: 24, alignItems: "center" }}>
-              <Icon name="heart" bg={C.ganga} fg={C.ivory} />
-              <div><div className={s.display} style={{ fontSize: 46 }}>Yoga for kids</div><div style={{ fontSize: 32, marginTop: 4 }}>Saturdays, 10 to 11 am</div></div>
-            </div>
-          </Up>
-          <Up d={4}><div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 34, fontWeight: 600 }}><Icon name="mat" size={64} /> Bring a yoga mat</div></Up>
-        </div>
-      </div>
-      <Up d={1} style={{ position: "absolute", left: 1060, top: 190, width: 680, height: 510 }}><Photo src="/img/tv/yoga-kids.webp" dur={dur} className={s.card} style={{ width: "100%", height: "100%" }} /></Up>
-      <Up d={2} style={{ position: "absolute", right: 60, top: 470, width: 280, height: 560 }}><Photo src="/img/tv/yoga-adults.webp" dur={dur} className={s.card} style={{ width: "100%", height: "100%", border: `10px solid ${C.ivory}` }} /></Up>
-      <div className={s.rivers} />
-    </Slate>
-  );
-}
-
-function Steam({ data, links }: { data: TvData; links: Links }) {
-  const topics = [{ icon: "robot", t: "Robotics" }, { icon: "code", t: "Coding basics" }, { icon: "chip", t: "Python" }, { icon: "brain", t: "AI and machine learning" }];
-  return (
-    <Slate bg={s.night} style={{ background: "radial-gradient(ellipse at 85% 30%,#174a63 0%,#0c2433 55%)" }}>
-      <svg width="1920" height="1080" style={{ position: "absolute", inset: 0, opacity: 0.14 }} aria-hidden>
-        {Array.from({ length: 14 }).map((_, i) => (
-          <g key={i}>
-            <path d={`M${1100 + i * 60} 0 v${200 + (i % 4) * 90} h${(i % 2 ? 1 : -1) * 80} v900`} stroke={C.gold} strokeWidth="3" fill="none" />
-            <circle cx={1100 + i * 60 + (i % 2 ? 80 : -80)} cy={200 + (i % 4) * 90} r="8" fill={C.gold} />
-          </g>
-        ))}
-      </svg>
-      <Top data={data} light />
-      <div className={s.body} style={{ right: 560 }}>
-        <Up><span className={s.chip}>Ages 7 to 14</span></Up>
-        <Title size={110} d={0.5}>STEAM class</Title>
-        <Up d={2}><p style={{ fontSize: 36, marginTop: 10, color: C.goldSoft }}>Offered by Inspirely STEAM Education</p></Up>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginTop: 44 }}>
-          {topics.map((x, i) => (
-            <Up key={x.t} d={3 + i * 0.5}>
-              <div style={{ display: "flex", alignItems: "center", gap: 22, background: "rgba(251,247,236,.08)", borderRadius: 28, padding: "22px 26px" }}>
-                <Icon name={x.icon} bg={C.gold} fg={C.night} />
-                <span className={s.display} style={{ fontSize: 40 }}>{x.t}</span>
+      <div className={s.body} style={{ top: 160 }}>
+        <Up>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 24 }}>
+            <h2 className={s.display} style={{ fontSize: 64 }}>Classes at Triveni</h2>
+            <span style={{ fontSize: 28, fontWeight: 700, color: C.terraDeep }}>{page} of {pages}</span>
+          </div>
+        </Up>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 36, marginTop: 24 }}>
+          {group.map((c, i) => (
+            <Up key={c.key} d={1 + i * 0.6}>
+              <ClassPicture c={c} height={430} />
+              <div className={s.display} style={{ fontSize: 38, marginTop: 16, lineHeight: 1.05 }}>{c.title}</div>
+              <div style={{ fontSize: 24, marginTop: 6, color: C.terraDeep, fontWeight: 600, lineHeight: 1.25, height: 62, overflow: "hidden" }}>{c.when}</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 10 }}>
+                <div style={{ width: 118, height: 118, background: C.ivory, borderRadius: 14, padding: 8, boxShadow: "0 10px 30px -18px rgba(12,36,51,.6)" }} dangerouslySetInnerHTML={{ __html: data.qr[c.link] ?? "" }} />
+                <span style={{ fontSize: 24, fontWeight: 700 }}>Scan to<br />register</span>
               </div>
             </Up>
           ))}
         </div>
-      </div>
-      <div style={{ position: "absolute", right: 110, top: 300 }}>
-        <Up d={3}><Qr svg={data.qr[links.steam]} label="Register online" size={360} /></Up>
       </div>
       <div className={s.rivers} />
     </Slate>
@@ -875,20 +825,19 @@ function Volunteer({ data, links, dur }: { data: TvData; links: Links; dur: numb
 }
 
 function Website({ data, links }: { data: TvData; links: Links }) {
-  const feats = [{ icon: "calendar", t: "Events and festival dates" }, { icon: "book", t: "Classes and registration" }, { icon: "hall", t: "Hall bookings" }, { icon: "play", t: "Live streams of programs" }];
+  const feats = [{ icon: "calendar", t: "Upcoming events and festivals" }, { icon: "book", t: "Register for classes" }, { icon: "hall", t: "Book a hall" }, { icon: "play", t: "Watch programs live" }];
   return (
     <Slate bg={s.night} style={{ background: "radial-gradient(ellipse at 80% 50%, #1b4a63 0%, #0c2433 60%)" }}>
       <Top data={data} light />
       <div className={s.body} style={{ right: 1010 }}>
-        <Up><span className={s.chip}>Our new website</span></Up>
-        <Title size={92} d={0.5}>The whole mandir in your pocket</Title>
+        <Up><span className={s.chip}>bramptontrivenimandir.com</span></Up>
+        <Title size={92} d={0.5}>Everything Triveni, on our website</Title>
         <div style={{ marginTop: 28, display: "grid", gap: 14 }}>
           {feats.map((f, i) => (
             <Up key={f.t} d={2 + i * 0.5}><div style={{ display: "flex", alignItems: "center", gap: 22, fontSize: 34, fontWeight: 600 }}><Icon name={f.icon} bg="rgba(230,188,46,.16)" size={66} /> {f.t}</div></Up>
           ))}
         </div>
-        <Up d={5}><p className={s.display} style={{ fontSize: 44, marginTop: 30, color: C.goldSoft }}>bramptontrivenimandir.com</p></Up>
-        <Up d={5.5}><p style={{ fontSize: 30, marginTop: 6, opacity: 0.8 }}>Instagram @triveni_mandir</p></Up>
+                <Up d={5.5}><p style={{ fontSize: 30, marginTop: 6, opacity: 0.8 }}>Instagram @triveni_mandir</p></Up>
       </div>
       <div style={{ position: "absolute", left: 960, top: 330 }}>
         <Up d={3}><Qr svg={data.qr[links.site]} label="Scan to visit" size={330} /></Up>
@@ -1011,6 +960,12 @@ export default function TvShow({ initial, links }: { initial: TvData; links: Lin
       .filter((f: TvFlyer) => flyerLive(f, today()))
       .map((f) => ({ key: `tv-${f.id}`, dur: sec + 3, images: [img(f.image)], node: () => <FullFlyer image={f.image} w={f.w} h={f.h} title={f.title} /> }));
     const baal = classes.find((c) => /baal|shiksha/i.test(c.title));
+    // the website's classes plus the program guide classes that aren't on it yet, four to a screen
+    const allClasses: TvClass[] = [
+      ...classes.map((c) => ({ key: c.id ?? c.title, title: c.title, when: c.when ?? "", image: c.image, link: linkFor(c, "/learn") })),
+      ...(["music", "dance", "yoga", "steam"] as const).filter((id) => on(id)).flatMap((id) => CLASS_EXTRAS[id](links)),
+    ];
+    const groups: TvClass[][] = on("classFlyers") ? Array.from({ length: Math.ceil(allClasses.length / 4) }, (_, k) => allClasses.slice(k * 4, k * 4 + 4)) : [];
     const dated = [...events, ...notices];
 
     const out: Slide[] = [
@@ -1020,12 +975,8 @@ export default function TvShow({ initial, links }: { initial: TvData; links: Lin
       ...tvFlyers,
       ...many("eventFlyers", notices, (it) => <SiteFlyer it={it} data={data} label="Notice" qrLabel="Scan for details" link={linkFor(it, "/events")} />),
       ...one("whatsapp", () => <WhatsApp data={data} links={links} events={events} />),
-      ...one("classes", () => <Classes data={data} links={links} items={classes} />, classes.length > 0),
-      ...many("classFlyers", classes, (it) => <SiteFlyer it={it} data={data} label="Class" qrLabel="Scan to register" link={linkFor(it, "/learn")} />),
-      ...one("music", (d) => <Music data={data} links={links} dur={d} />),
-      ...one("dance", (d) => <Dance data={data} dur={d} items={classes} />),
-      ...one("yoga", (d) => <Yoga data={data} dur={d} />),
-      ...one("steam", () => <Steam data={data} links={links} />),
+      ...one("classes", () => <Classes data={data} links={links} items={allClasses} />, allClasses.length > 0),
+      ...groups.map((g, k) => ({ key: `classes-${k}`, dur: sec + 8, images: g.filter((c) => c.image).map((c) => img(c.image!, 640)), node: () => <ClassGroup data={data} group={g} page={k + 1} pages={groups.length} /> })),
       ...one("baal", (d) => <Baal data={data} dur={d} link={baal ? linkFor(baal, "/learn") : links.classForm} />),
       ...one("welcome", (d) => <Welcome data={data} dur={d} events={dated} />, true, "welcome-2"),
       ...one("sundarkand", () => <Sundarkand data={data} links={links} />, data.timers.series.length > 0),
